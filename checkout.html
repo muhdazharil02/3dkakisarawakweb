@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Checkout | 3DKaki Sarawak</title>
+<meta name="description" content="Complete your 3DKaki Sarawak order with verified postcode-based shipping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#10a957;--ink:#111;--muted:#666;--paper:#f6f6f5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fafafa}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.topnote{height:31px;background:#101010;color:#e4e4e4;font-size:11px;display:flex;justify-content:center;align-items:center}
+.topnote a{color:#78d99b;margin-left:5px}
+.page-head{padding:36px 6% 24px;background:#fff;border-bottom:1px solid #eee}
+.crumb{font-size:11.5px;color:#777;margin-bottom:10px}
+.crumb a:hover{color:var(--green)}
+.page-head h1{font:700 clamp(26px,3.2vw,38px) Manrope,sans-serif;letter-spacing:-1.2px;margin:0 0 6px}
+.page-head p{margin:0;color:var(--muted);font-size:13.5px}
+.wrap{max-width:1200px;margin:28px auto 72px;padding:0 6%;display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid #eaeaea;border-radius:6px;padding:24px}
+.panel h2{font:700 18px Manrope,sans-serif;margin:0 0 14px;letter-spacing:-.4px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:600;color:#333}
+.field input,.field textarea{border:1px solid #d5d5d5;border-radius:4px;padding:10px 12px;font-size:13px;background:#fff;color:#111}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.order-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.order-item small{display:block;color:#777;margin-top:2px;font-size:11.5px}
+.btn-primary{width:100%;border:0;background:#111;color:#fff;padding:13px 18px;border-radius:4px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-primary:hover:not(:disabled){background:var(--green)}
+.btn-primary:disabled{background:#bdbdbd;cursor:not-allowed}
+.btn-secondary{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd;background:#fff;color:#111;padding:9px 14px;border-radius:4px;font-size:12.5px;font-weight:600}
+.btn-secondary:hover{border-color:#111}
+.test-note{margin-top:12px;padding:10px 12px;border-radius:4px;background:#f5f5f3;color:#555;font-size:11.5px;line-height:1.45}
+.empty-box{max-width:560px;margin:56px auto;text-align:center;background:#fff;border:1px solid #eaeaea;border-radius:6px;padding:42px 28px}
+.empty-box h2{font:700 22px Manrope,sans-serif;margin:0 0 8px}
+.empty-box p{color:#666;font-size:13.5px;margin:0 0 20px}
+.confirm-box{margin-top:16px;padding:16px;border-radius:5px;background:#f1fbf5;border:1px solid #bce8cd;color:#14532d;font-size:13px;line-height:1.55}
+.confirm-box h3{margin:0 0 6px;font:700 16px Manrope,sans-serif}
+.footer{background:#0d0d0d;color:#ddd;padding:34px 6% 22px;font-size:11px}
+.footbottom{max-width:1200px;margin:auto;display:flex;justify-content:space-between;color:#888;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:0 16px}.field-grid{grid-template-columns:1fr}.page-head{padding:26px 16px 20px}}
+</style>
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="shipping/shipping.css">
+<script src="nav.js" defer></script>
+</head>
+<body>
+<div class="topnote">Local development checkout · Postcode-based shipping verification <a href="store.html#cart">Back to cart →</a></div>
+<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="printers.html">All 3D Printers</a><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="store.html?filament=PLA#products">Filament</a><div class="submenu"><div class="nested-parent"><a href="store.html?filament=PLA#products">PLA</a><div class="submenu nested-menu"><a href="pla-basic.html">PLA Basic</a><a href="pla-matte.html">PLA Matte</a><a href="pla-silk-plus.html">PLA Silk+</a></div></div><div class="nested-parent"><a href="store.html?filament=PETG#products">PETG</a><div class="submenu nested-menu"><a href="petg-basic.html">PETG Basic</a></div></div><a href="abs.html">ABS</a><a href="tpu-95a-hf.html">TPU 95A HF</a><a href="filament-guide.html">Filament Guide</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="index.html#footer">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart">♧ <span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="printers.html">All 3D Printers</a><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="pla-basic.html">PLA Basic</a><a href="pla-matte.html">PLA Matte</a><a href="pla-silk-plus.html">PLA Silk+</a><a href="petg-basic.html">PETG Basic</a><a href="abs.html">ABS</a><a href="tpu-95a-hf.html">TPU 95A HF</a><a href="filament-guide.html">Filament Guide</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="index.html#footer">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
+
+<section class="page-head">
+  <div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="store.html#cart">Cart</a> &nbsp;›&nbsp; Checkout</div>
+  <h1>Checkout</h1>
+  <p>Review your verified shipping method and order summary before confirming.</p>
+</section>
+
+<main id="checkout-root"></main>
+
+<footer class="footer">
+  <div class="footbottom">
+    <span>© 2026 3DKaki Sarawak</span>
+    <span>Local Development Mode · No real payment transactions</span>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer>
+
+<script src="shipping/shipping-rates.config.js"></script>
+<script src="shipping/postcode-coverage.config.js"></script>
+<script src="shipping/shipping-eligibility.js"></script>
+<script src="shipping/shipping-calculator.js"></script>
+<script src="shipping/shipping-state.js"></script>
+<script src="shipping/whatsapp.js"></script>
+<script src="shipping/shipping-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CATALOG_PRICES = {
+    'bambu lab a2l': 2099,
+    'bambu lab a2l combo': 2599,
+    'bambu lab a1 mini': 999,
+    'bambu lab a1 mini combo': 1499,
+    'bambu lab a1': 1299,
+    'bambu lab a1 combo': 1899,
+    'bambu lab p2s': 2599,
+    'bambu lab p2s combo': 3699,
+    'bambu lab x2d': 3599,
+    'bambu lab x2d ams combo': 4699,
+    'bambu lab p1s': 1699,
+    'bambu lab h2d': 4999,
+    'bambu lab x1 carbon': 2799,
+    'pla basic filament': 89,
+    'pla matte filament': 89,
+    'petg hf filament': 89,
+    'support for pla': 99,
+    'ams lite': 599,
+    'textured pei build plate': 99,
+    'hotend assembly': 119,
+    "maker's supply starter kit": 89,
+    "maker's supply fastener set": 39,
+    'a1 nozzle wiper': 19,
+    'p1 series hotend': 109,
+    'bambu lab s1 3d scanner': 7999,
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n) {
+    return 'RM ' + (Number(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2 });
+  }
+
+  function getCartItems() {
+    var cart = JSON.parse(localStorage.getItem('3dkaki-cart') || '{}');
+    var cartPrices = JSON.parse(localStorage.getItem('3dkaki-cart-prices') || '{}');
+    return Object.keys(cart)
+      .filter(function (k) { return Number(cart[k]) > 0; })
+      .map(function (name) {
+        var price = typeof cartPrices[name] === 'number'
+          ? cartPrices[name]
+          : (CATALOG_PRICES[name.toLowerCase()] || 0);
+        return { name: name, qty: Number(cart[name]), price: price };
+      });
+  }
+
+  var root = document.querySelector('#checkout-root');
+  var items = getCartItems();
+
+  if (items.length === 0) {
+    root.innerHTML =
+      '<div class="empty-box">' +
+      '<h2>Your cart is empty</h2>' +
+      '<p>Add products to your cart and verify your postcode before proceeding to checkout.</p>' +
+      '<a class="btn-secondary" href="store.html">← Browse Store</a>' +
+      '</div>';
+    return;
+  }
+
+  root.innerHTML =
+    '<div class="wrap">' +
+    '  <section class="panel">' +
+    '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
+    '      <h2 style="margin:0">1. Shipping &amp; Postcode Verification</h2>' +
+    '      <a class="btn-secondary" href="store.html#cart">← Edit Cart</a>' +
+    '    </div>' +
+    '    <div id="checkout-shipping"></div>' +
+    '    <hr style="border:0;border-top:1px solid #eee;margin:20px 0">' +
+    '    <h2>2. Customer Details</h2>' +
+    '    <form id="checkout-form">' +
+    '      <div class="field-grid">' +
+    '        <div class="field"><label for="cust-name">Full Name</label><input id="cust-name" type="text" required placeholder="e.g. Ahmad Razak"></div>' +
+    '        <div class="field"><label for="cust-phone">Phone / WhatsApp Number</label><input id="cust-phone" type="tel" required placeholder="e.g. 012-345 6789"></div>' +
+    '        <div class="field full"><label for="cust-email">Email Address</label><input id="cust-email" type="email" required placeholder="you@example.com"></div>' +
+    '        <div class="field full" id="delivery-address-wrap" style="display:none"><label for="cust-address">Delivery Address</label><textarea id="cust-address" rows="2" placeholder="Street address, city, state"></textarea></div>' +
+    '        <div class="field full"><label for="cust-notes">Order Notes (optional)</label><input id="cust-notes" type="text" placeholder="Preferred pickup time or collection notes"></div>' +
+    '      </div>' +
+    '      <button type="submit" class="btn-primary" id="place-order-btn" disabled>Verify postcode to confirm order</button>' +
+    '      <div class="test-note">Local testing mode: submitting this form generates a local order summary only and does not process real payments.</div>' +
+    '    </form>' +
+    '    <div id="order-confirm"></div>' +
+    '  </section>' +
+    '  <aside class="panel">' +
+    '    <h2>Order Summary</h2>' +
+    '    <div id="checkout-items"></div>' +
+    '    <div id="checkout-summary"></div>' +
+    '  </aside>' +
+    '</div>';
+
+  var itemsEl = document.querySelector('#checkout-items');
+  var summaryEl = document.querySelector('#checkout-summary');
+  var shippingEl = document.querySelector('#checkout-shipping');
+  var placeOrderBtn = document.querySelector('#place-order-btn');
+  var addressWrap = document.querySelector('#delivery-address-wrap');
+  var addressInput = document.querySelector('#cust-address');
+  var form = document.querySelector('#checkout-form');
+  var confirmEl = document.querySelector('#order-confirm');
+
+  itemsEl.innerHTML = items
+    .map(function (item) {
+      return (
+        '<div class="order-item">' +
+        '  <div><strong>' + esc(item.name) + '</strong><small>Qty: ' + item.qty + ' × ' + fmt(item.price) + '</small></div>' +
+        '  <strong>' + fmt(item.price * item.qty) + '</strong>' +
+        '</div>'
+      );
+    })
+    .join('');
+
+  var checkoutShippingUI = Shipping.mountCartCalculator({
+    container: shippingEl,
+    summaryContainer: summaryEl,
+    checkoutBtn: placeOrderBtn,
+    getCartItems: getCartItems,
+    onCheckout: function () {
+      // Handled by checkout form submit
+    },
+  });
+
+  function syncCheckoutFormState() {
+    var result = checkoutShippingUI.getResult();
+    var canSubmit = !!(result && result.canCheckout);
+    placeOrderBtn.disabled = !canSubmit;
+    if (canSubmit) {
+      placeOrderBtn.textContent =
+        result.category === Shipping.CATEGORIES.KUCHING_PICKUP
+          ? 'Confirm Self-Pickup Order (Local Test)'
+          : 'Confirm Bus Asia Cargo Order (Local Test)';
+    } else if (result && result.status === 'MANUAL_REQUIRED') {
+      placeOrderBtn.textContent = 'Manual Shipping Required — Use WhatsApp Above';
+    } else {
+      placeOrderBtn.textContent = 'Verify postcode to confirm order';
+    }
+
+    // Self-pickup and Bus Asia collection-point customers do not need a doorstep delivery address
+    var needsAddress = !!(result && result.requiresDeliveryAddress && result.canCheckout);
+    addressWrap.style.display = needsAddress ? 'flex' : 'none';
+    addressInput.required = needsAddress;
+  }
+
+  // Re-sync whenever postcode input or check form updates
+  shippingEl.addEventListener('input', syncCheckoutFormState);
+  shippingEl.addEventListener('submit', function () {
+    setTimeout(syncCheckoutFormState, 0);
+  });
+  syncCheckoutFormState();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var result = checkoutShippingUI.getResult();
+    if (!result || !result.canCheckout) {
+      syncCheckoutFormState();
+      return;
+    }
+
+    var ref = '3DK-' + String(Date.now()).slice(-6);
+    var name = document.querySelector('#cust-name').value.trim();
+    var destLine = result.collectionDestination
+      ? '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>'
+      : '';
+    var weightLine =
+      result.category === Shipping.CATEGORIES.BUS_ASIA_CARGO
+        ? '<div><strong>Total Shipment Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>'
+        : '';
+
+    confirmEl.innerHTML =
+      '<div class="confirm-box" role="status">' +
+      '  <h3>Test Order Recorded (' + esc(ref) + ')</h3>' +
+      '  <div><strong>Customer:</strong> ' + esc(name) + '</div>' +
+      '  <div><strong>Postcode:</strong> ' + esc(result.postcode) + ' (' + esc(result.locationLabel) + ')</div>' +
+      '  <div><strong>Shipping Method:</strong> ' + esc(result.methodLabel) + '</div>' +
+      destLine +
+      weightLine +
+      '  <div><strong>Shipping Fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
+      '  <div><strong>Grand Total:</strong> ' + esc(result.grandTotalDisplay) + '</div>' +
+      '</div>';
+  });
+})();
+</script>
+</body>
+</html>

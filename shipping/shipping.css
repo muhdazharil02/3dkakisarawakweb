@@ -1,0 +1,199 @@
+/* Postcode-Based Shipping Calculator Styles (Cart Drawer & Checkout) */
+.ship-box {
+  border-top: 1px solid #eee;
+  padding: 14px 0 12px;
+  font-size: 12px;
+}
+
+.ship-box-title {
+  font: 700 13px Manrope, sans-serif;
+  margin: 0 0 8px;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ship-form {
+  display: flex;
+  gap: 8px;
+}
+
+.ship-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  background: #fff;
+  color: #111;
+}
+
+.ship-form input:focus {
+  outline: none;
+  border-color: #10a957;
+}
+
+.ship-form button {
+  border: 0;
+  background: #111;
+  color: #fff;
+  border-radius: 4px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ship-form button:hover {
+  background: #10a957;
+}
+
+.ship-error {
+  margin: 7px 0 0;
+  color: #c62828;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.ship-card {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 5px;
+  border: 1px solid #e5e5e5;
+  background: #f8f8f7;
+  line-height: 1.48;
+}
+
+.ship-card.pickup {
+  background: #f1fbf5;
+  border-color: #bce8cd;
+}
+
+.ship-card.cargo {
+  background: #f2f8ff;
+  border-color: #c3ddfb;
+}
+
+.ship-card.manual {
+  background: #fff8ee;
+  border-color: #f3d5a5;
+}
+
+.ship-card-head {
+  font: 700 13px Manrope, sans-serif;
+  margin: 0 0 4px;
+  color: #111;
+}
+
+.ship-card p {
+  margin: 0 0 6px;
+  color: #444;
+  font-size: 11.5px;
+}
+
+.ship-card p:last-child {
+  margin-bottom: 0;
+}
+
+.ship-meta {
+  display: grid;
+  gap: 3px;
+  margin: 7px 0;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: #222;
+}
+
+.ship-notice {
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+}
+
+.ship-wa-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: #16a34a;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  width: 100%;
+  text-align: center;
+}
+
+.ship-wa-link:hover {
+  background: #12853c;
+}
+
+.ship-wa-subtle {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #138247 !important;
+  text-decoration: underline;
+}
+
+.summary-rows {
+  border-top: 1px solid #ddd;
+  padding: 12px 0;
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #444;
+}
+
+.summary-row.grand {
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid #ececec;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+
+.summary-row .muted {
+  color: #777;
+  font-weight: 500;
+}
+
+.summary-row .free-badge {
+  color: #138247;
+  font-weight: 700;
+}
+
+.summary-row .pending-badge {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.checkout:disabled {
+  background: #bdbdbd;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.drawer-scroll {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-right: 2px;
+}
