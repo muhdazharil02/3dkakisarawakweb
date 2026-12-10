@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#f97316">
 <title>Checkout | 3DKaki Sarawak</title>
 <meta name="description" content="Complete your 3DKaki Sarawak order with verified postcode-based shipping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +51,8 @@ button,input,select{font:inherit}
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="shipping/shipping.css">
 <script src="nav.js" defer></script>
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="topnote">Local development checkout · Postcode-based shipping verification <a href="store.html#cart">Back to cart →</a></div>
@@ -65,14 +67,57 @@ button,input,select{font:inherit}
 
 <main id="checkout-root"></main>
 
-<footer class="footer">
-  <div class="footbottom">
-    <span>© 2026 3DKaki Sarawak</span>
-    <span>Local Development Mode · No real payment transactions</span>
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home">
+        <img src="assets/3dkaki-logo.png" alt="3DKaki">
+        <img src="assets/bambu-lab-logo.png" alt="Bambu Lab">
+      </a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col">
+      <h3>Shop</h3>
+      <a href="printers.html">3D Printers</a>
+      <a href="laser-combo-printers.html">Laser &amp; Crafting</a>
+      <a href="s1-3d-scanner.html">S1 3D Scanner</a>
+      <a href="ams.html">AMS Systems</a>
+      <a href="store.html?filament=PLA#products">Filament</a>
+      <a href="learning-guides.html">Learning Guides</a>
+    </div>
+    <div class="sf-col">
+      <h3>Terms &amp; Policies</h3>
+      <a href="return-refund-policy.html">Return &amp; Refund Policy</a>
+      <a href="shipping-policy.html">Shipping Policy</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="contact-information.html">Contact Information</a>
+    </div>
+    <div class="sf-col">
+      <h3>Company</h3>
+      <a href="about-us.html">About Us</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="careers.html">Career with Us</a>
+      <a href="financing-options.html">Financing Options</a>
+      <a href="news-insights.html">News &amp; Insights</a>
+      <a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="shipping-policy.html">Shipping</a>
+      <a href="admin.html">Admin Portal</a>
+    </div>
     <span>Malaysia · RM MYR</span>
   </div>
 </footer>
 
+<script src="store-data.js"></script>
 <script src="shipping/shipping-rates.config.js"></script>
 <script src="shipping/postcode-coverage.config.js"></script>
 <script src="shipping/shipping-eligibility.js"></script>
@@ -84,33 +129,10 @@ button,input,select{font:inherit}
 (function () {
   'use strict';
 
-  var CATALOG_PRICES = {
-    'bambu lab a2l': 2099,
-    'bambu lab a2l combo': 2599,
-    'bambu lab a1 mini': 999,
-    'bambu lab a1 mini combo': 1499,
-    'bambu lab a1': 1299,
-    'bambu lab a1 combo': 1899,
-    'bambu lab p2s': 2599,
-    'bambu lab p2s combo': 3699,
-    'bambu lab x2d': 3599,
-    'bambu lab x2d ams combo': 4699,
-    'bambu lab p1s': 1699,
-    'bambu lab h2d': 4999,
-    'bambu lab x1 carbon': 2799,
-    'pla basic filament': 89,
-    'pla matte filament': 89,
-    'petg hf filament': 89,
-    'support for pla': 99,
-    'ams lite': 599,
-    'textured pei build plate': 99,
-    'hotend assembly': 119,
-    "maker's supply starter kit": 89,
-    "maker's supply fastener set": 39,
-    'a1 nozzle wiper': 19,
-    'p1 series hotend': 109,
-    'bambu lab s1 3d scanner': 7999,
-  };
+  var CATALOG_PRICES = {};
+  StoreData.getProducts().forEach(function (p) {
+    CATALOG_PRICES[p.name.toLowerCase()] = Number(p.price) || 0;
+  });
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -157,12 +179,13 @@ button,input,select{font:inherit}
     '    </div>' +
     '    <div id="checkout-shipping"></div>' +
     '    <hr style="border:0;border-top:1px solid #eee;margin:20px 0">' +
-    '    <h2>2. Customer Details</h2>' +
+    '    <h2>2. Customer Contact Details</h2>' +
+    '    <p style="margin:-6px 0 14px;font-size:12.5px;color:#333">Please provide your name, phone number, and email address so our team can contact you to confirm your order and pickup/shipping details. No account login required.</p>' +
     '    <form id="checkout-form">' +
     '      <div class="field-grid">' +
-    '        <div class="field"><label for="cust-name">Full Name</label><input id="cust-name" type="text" required placeholder="e.g. Ahmad Razak"></div>' +
-    '        <div class="field"><label for="cust-phone">Phone / WhatsApp Number</label><input id="cust-phone" type="tel" required placeholder="e.g. 012-345 6789"></div>' +
-    '        <div class="field full"><label for="cust-email">Email Address</label><input id="cust-email" type="email" required placeholder="you@example.com"></div>' +
+    '        <div class="field"><label for="cust-name">Full Name *</label><input id="cust-name" type="text" required placeholder="e.g. Ahmad Razak"></div>' +
+    '        <div class="field"><label for="cust-phone">Phone / WhatsApp Number *</label><input id="cust-phone" type="tel" required placeholder="e.g. 012-345 6789"></div>' +
+    '        <div class="field full"><label for="cust-email">Email Address *</label><input id="cust-email" type="email" required placeholder="you@example.com"></div>' +
     '        <div class="field full" id="delivery-address-wrap" style="display:none"><label for="cust-address">Delivery Address</label><textarea id="cust-address" rows="2" placeholder="Street address, city, state"></textarea></div>' +
     '        <div class="field full"><label for="cust-notes">Order Notes (optional)</label><input id="cust-notes" type="text" placeholder="Preferred pickup time or collection notes"></div>' +
     '      </div>' +
@@ -246,6 +269,47 @@ button,input,select{font:inherit}
 
     var ref = '3DK-' + String(Date.now()).slice(-6);
     var name = document.querySelector('#cust-name').value.trim();
+    var phone = document.querySelector('#cust-phone').value.trim();
+    var email = document.querySelector('#cust-email').value.trim();
+    var address = document.querySelector('#cust-address').value.trim();
+    var notes = document.querySelector('#cust-notes').value.trim();
+
+    if (!name || !phone || !email) {
+      return;
+    }
+
+    var orderRecord = {
+      id: ref,
+      createdAt: new Date().toISOString(),
+      status: 'Pending',
+      customer: {
+        name: name,
+        phone: phone,
+        email: email,
+        address: address || null,
+        notes: notes || '',
+      },
+      shipping: {
+        postcode: result.postcode,
+        locationLabel: result.locationLabel || '',
+        category: result.category,
+        methodLabel: result.methodLabel,
+        collectionDestination: result.collectionDestination || null,
+        totalWeightKg: result.totalWeightKg || 0,
+        shippingFee: Number(result.shippingFee) || 0,
+      },
+      items: items.map(function (it) {
+        return { name: it.name, qty: it.qty, price: it.price };
+      }),
+      subtotal: result.subtotal,
+      grandTotal: result.grandTotal,
+    };
+
+    StoreData.addOrder(orderRecord);
+    localStorage.setItem('3dkaki-cart', JSON.stringify({}));
+    placeOrderBtn.disabled = true;
+    placeOrderBtn.textContent = 'Order Submitted (' + ref + ')';
+
     var destLine = result.collectionDestination
       ? '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>'
       : '';
@@ -256,14 +320,15 @@ button,input,select{font:inherit}
 
     confirmEl.innerHTML =
       '<div class="confirm-box" role="status">' +
-      '  <h3>Test Order Recorded (' + esc(ref) + ')</h3>' +
-      '  <div><strong>Customer:</strong> ' + esc(name) + '</div>' +
+      '  <h3>Order Confirmed (' + esc(ref) + ')</h3>' +
+      '  <p style="margin:0 0 8px">Thank you, <strong>' + esc(name) + '</strong>! We will contact you via <strong>' + esc(phone) + '</strong> or <strong>' + esc(email) + '</strong> to confirm your order.</p>' +
       '  <div><strong>Postcode:</strong> ' + esc(result.postcode) + ' (' + esc(result.locationLabel) + ')</div>' +
       '  <div><strong>Shipping Method:</strong> ' + esc(result.methodLabel) + '</div>' +
       destLine +
       weightLine +
       '  <div><strong>Shipping Fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
       '  <div><strong>Grand Total:</strong> ' + esc(result.grandTotalDisplay) + '</div>' +
+      '  <div style="margin-top:12px"><a class="btn-secondary" href="store.html">← Continue Shopping</a></div>' +
       '</div>';
   });
 })();

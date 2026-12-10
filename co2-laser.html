@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f97316">
 <title>CO₂ Laser | 3DKaki Sarawak</title><meta name="description" content="Explore CO₂ laser equipment at 3DKaki Sarawak.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -10,6 +10,8 @@
 </style>
 <link rel="stylesheet" href="nav.css">
 <script src="nav.js" defer></script>
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="announce">Explore CO₂ Laser equipment.</div>
@@ -18,7 +20,55 @@
 <section class="intro"><div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="store.html">Store</a> &nbsp;›&nbsp; CO₂ Laser</div><h1>CO₂ Laser</h1><p>Serious CO₂ laser capability, made easier to work with.</p></section>
 <section class="controls"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search products in this collection" aria-label="Search products in this collection"></label><div class="row"><span id="count">1 item</span><label>Sort by <select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label></div></section>
 <main class="grid" id="grid" aria-label="CO₂ laser products"></main>
-<footer class="footer"><a class="brand" href="index.html" aria-label="3DKaki home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><div>© 2026 3DKaki Sarawak · CO₂ Laser</div></footer><div class="toast"></div>
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home">
+        <img src="assets/3dkaki-logo.png" alt="3DKaki">
+        <img src="assets/bambu-lab-logo.png" alt="Bambu Lab">
+      </a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col">
+      <h3>Shop</h3>
+      <a href="printers.html">3D Printers</a>
+      <a href="laser-combo-printers.html">Laser &amp; Crafting</a>
+      <a href="s1-3d-scanner.html">S1 3D Scanner</a>
+      <a href="ams.html">AMS Systems</a>
+      <a href="store.html?filament=PLA#products">Filament</a>
+      <a href="learning-guides.html">Learning Guides</a>
+    </div>
+    <div class="sf-col">
+      <h3>Terms &amp; Policies</h3>
+      <a href="return-refund-policy.html">Return &amp; Refund Policy</a>
+      <a href="shipping-policy.html">Shipping Policy</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="contact-information.html">Contact Information</a>
+    </div>
+    <div class="sf-col">
+      <h3>Company</h3>
+      <a href="about-us.html">About Us</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="careers.html">Career with Us</a>
+      <a href="financing-options.html">Financing Options</a>
+      <a href="news-insights.html">News &amp; Insights</a>
+      <a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="shipping-policy.html">Shipping</a>
+      <a href="admin.html">Admin Portal</a>
+    </div>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer><div class="toast"></div>
 <script>
 const products=[{name:'Bambu Lab R1',family:'CO₂ Laser',type:'Laser Engraver',images:['assets/r1/1.png','assets/r1/2.png','assets/r1/5.png','assets/r1/6.png','assets/r1/7.png','assets/r1/8.png'],description:'Serious CO₂ Laser Capability, Made Easier to Work With',price:11999,features:['55W CO₂ Laser: Cut and engrave wood, clear acrylic, leather, and more, with materials up to 20 mm thick in a single pass.','Large Work Area: 600 × 300 mm, or up to 3000 mm long stock with the Conveyor.','Auto Laser Alignment: Hands-free optical path calibration in about a minute. No thermal paper, no test shots.','TriSense System: Cameras, lasers and XY encoders combined for positioning accuracy within 0.2 mm.','Vibration Compensation: Cancels residual shake after a turn for clean, crisp lines.','High-Speed Engraving: Up to 1000 mm/s with 20,000 mm/s² acceleration.','Class 1 Laser Safety: Fully enclosed beam in normal use, with lid-stop, flame detection and emergency stop.']}];
 function render(){let q=document.querySelector('#search').value.trim().toLowerCase();let list=products.filter(p=>p.name.toLowerCase().includes(q));let sort=document.querySelector('#sort').value;if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));document.querySelector('#count').textContent=list.length+' items';document.querySelector('#grid').innerHTML=list.map(p=>{let image=p.images?.[0],gallery=p.images?.length>1?`<div class="thumbs">${p.images.map((src,i)=>`<button class="thumb ${i===0?'active':''}" data-src="${src}" aria-label="Show product photo ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>`:'';let features=p.features?`<details class="features"><summary>Product features</summary><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';return `<article class="card"><div class="photo" aria-label="${image?p.name+' product photo':'Product photo to be added'}">${image?`<img class="product-image" src="${image}" alt="${p.name}" loading="lazy">`:`<img class="mark" src="assets/bambu-lab-logo.png" alt=""><span class="placeholder">PRODUCT PHOTO TO BE ADDED</span>`}</div>${gallery}<div class="detail"><div class="family">${p.family} · ${p.type}</div><h2 class="name">${p.name}</h2><p class="desc">${p.description||'Product description to be added'}</p><div class="price-row"><span class="price">${p.price?`RM ${p.price.toLocaleString('en-MY')}`:'Price to be added'}</span>${p.price?`<button class="soon" data-add="${p.name}">Add to Cart</button>`:'<button class="soon" title="Product details will be added later" onclick="toast(\'Product details will be added soon\')">Details soon</button>'}</div>${features}</div></article>`}).join('')||'<p style="grid-column:1/-1;text-align:center;padding:45px;color:#777">CO₂ laser products will be added here soon.</p>';document.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>{let card=b.closest('.card');card.querySelector('.product-image').src=b.dataset.src;card.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('active',x===b))});document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addToCart(b.dataset.add,products.find(p=>p.name===b.dataset.add).price))}function addToCart(name,price){let c=JSON.parse(localStorage.getItem('3dkaki-cart')||'{}'),p=JSON.parse(localStorage.getItem('3dkaki-cart-prices')||'{}');c[name]=(c[name]||0)+1;if(typeof price==='number'&&price>0)p[name]=price;localStorage.setItem('3dkaki-cart',JSON.stringify(c));localStorage.setItem('3dkaki-cart-prices',JSON.stringify(p));toast(name+' added to cart')}function toast(s){let t=document.querySelector('.toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}document.querySelector('#search').addEventListener('input',render);document.querySelector('#sort').addEventListener('change',render);render();

@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f97316">
+<title>Admin Portal | 3DKaki Sarawak</title>
+<meta name="description" content="3DKaki Sarawak admin dashboard for managing products, checking orders, and generating sales reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#f97316;--orange-dark:#ea580c;--orange-soft:#fff7ed;--orange-border:#fed7aa;--ink:#000000}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#000000;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+
+/* Login View */
+.login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#fff7ed 0%,#ffffff 60%)}
+.login-card{width:100%;max-width:420px;background:#ffffff;border:1.5px solid #fed7aa;border-radius:8px;padding:30px 28px;box-shadow:0 12px 32px rgba(249,115,22,.1)}
+.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.login-brand img{height:28px;width:auto}
+.login-card h1{font:800 24px Manrope,sans-serif;margin:0 0 6px;color:#000}
+.login-card p{margin:0 0 20px;font-size:13px;color:#222}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:700;color:#000}
+.field input,.field select,.field textarea{border:1px solid #d4d4d4;border-radius:4px;padding:10px 12px;font-size:13px;background:#fff;color:#000}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#f97316}
+.btn-orange{border:0;background:#f97316;color:#fff;padding:10px 16px;border-radius:4px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-orange:hover{background:#ea580c}
+.btn-outline{border:1px solid #f97316;background:#fff;color:#000;padding:9px 14px;border-radius:4px;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn-outline:hover{background:#fff7ed;color:#ea580c}
+.btn-danger{border:1px solid #ef4444;background:#fff;color:#b91c1c;padding:7px 11px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer}
+.btn-danger:hover{background:#fef2f2}
+.err{color:#b91c1c;font-size:12.5px;font-weight:600;margin:0 0 12px;min-height:18px}
+.login-foot{margin-top:16px;padding-top:14px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.login-foot a{color:#ea580c;font-weight:600}
+
+/* Admin Dashboard */
+.admin-bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid #f97316;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.admin-title{display:flex;align-items:center;gap:12px}
+.admin-title img{height:26px;width:auto}
+.admin-badge{background:#f97316;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.5px}
+.admin-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.tabs{background:#fff7ed;border-bottom:1px solid #fed7aa;padding:0 5%;display:flex;gap:6px;overflow-x:auto}
+.tab{border:0;background:transparent;padding:14px 18px;font-size:13.5px;font-weight:700;color:#222;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:#ea580c;border-bottom-color:#f97316;background:#fff}
+
+.container{max-width:1320px;margin:24px auto 64px;padding:0 5%}
+.panel{background:#fff;border:1px solid #fed7aa;border-radius:6px;padding:20px;margin-bottom:20px}
+.panel h2{font:800 18px Manrope,sans-serif;margin:0 0 14px;color:#000}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.form-grid .full{grid-column:1/-1}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{border:1px solid #d4d4d4;border-radius:4px;padding:8px 11px;font-size:12.5px;color:#000;background:#fff}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #f0e6dc;vertical-align:top;color:#000}
+th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.prod-thumb{width:44px;height:44px;object-fit:contain;background:#fff7ed;border:1px solid #fed7aa;border-radius:4px}
+.pill-tag{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.pill-tag.hidden{background:#f3f4f6;color:#444;border-color:#d4d4d4}
+.contact-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.contact-links a{font-size:11px;font-weight:700;padding:3px 7px;border-radius:3px;border:1px solid #f97316;color:#ea580c;background:#fff7ed}
+.contact-links a:hover{background:#f97316;color:#fff}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:16px}
+.kpi small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#c2410c;margin-bottom:6px}
+.kpi strong{font:800 22px Manrope,sans-serif;color:#000}
+
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hidden-view{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-left:4px solid #f97316;padding:11px 16px;border-radius:4px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.toast.show{opacity:1}
+
+@media(max-width:960px){.form-grid{grid-template-columns:1fr 1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}}
+@media print{
+  .admin-bar,.tabs,.no-print{display:none!important}
+  .container{margin:0;padding:0;max-width:none}
+  .panel{border:1px solid #ccc;box-shadow:none}
+}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<!-- Admin Login View -->
+<section id="login-view" class="login-shell">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="assets/3dkaki-logo.png" alt="3DKaki">
+      <span class="admin-badge">Admin Only</span>
+    </div>
+    <h1>Admin Sign In</h1>
+    <p>Sign in to manage products, check customer orders, and generate sales reports. Customers do not need an account to shop.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="admin-user">Username</label>
+        <input id="admin-user" type="text" required autocomplete="username" placeholder="admin">
+      </div>
+      <div class="field">
+        <label for="admin-pass">Password</label>
+        <input id="admin-pass" type="password" required autocomplete="current-password" placeholder="Enter admin password">
+      </div>
+      <div id="login-err" class="err" role="alert"></div>
+      <button type="submit" class="btn-orange" style="width:100%">Sign In to Admin Dashboard</button>
+    </form>
+    <div class="login-foot">
+      <a href="store.html">← Back to Store</a>
+      <span style="color:#555">Local Admin Access</span>
+    </div>
+  </div>
+</section>
+
+<!-- Admin Dashboard View -->
+<div id="admin-view" class="hidden-view">
+  <header class="admin-bar">
+    <div class="admin-title">
+      <a href="index.html"><img src="assets/3dkaki-logo.png" alt="3DKaki"></a>
+      <span class="admin-badge">Admin Dashboard</span>
+    </div>
+    <div class="admin-actions">
+      <a class="btn-outline" href="store.html">View Live Store</a>
+      <button type="button" class="btn-outline" id="logout-btn">Sign Out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Admin sections">
+    <button type="button" class="tab active" data-tab="products">Manage Products</button>
+    <button type="button" class="tab" data-tab="orders">Check Orders (<span id="orders-tab-count">0</span>)</button>
+    <button type="button" class="tab" data-tab="reports">Generate Report</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: PRODUCTS -->
+    <section id="tab-products">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="prod-form-title" style="margin:0">Add New Product</h2>
+          <button type="button" class="btn-outline" id="prod-cancel-edit" style="display:none">Cancel Edit</button>
+        </div>
+        <form id="product-form" class="form-grid">
+          <input type="hidden" id="prod-edit-index" value="-1">
+          <div class="field"><label for="prod-name">Product Name *</label><input id="prod-name" type="text" required placeholder="e.g. Bambu Lab A1 Combo"></div>
+          <div class="field">
+            <label for="prod-cat">Category *</label>
+            <select id="prod-cat" required>
+              <option value="3D Printers">3D Printers</option>
+              <option value="Filament">Filament</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Maker's Supply">Maker's Supply</option>
+              <option value="Spare Parts">Spare Parts</option>
+            </select>
+          </div>
+          <div class="field"><label for="prod-price">Price (RM) *</label><input id="prod-price" type="number" step="0.01" min="0" required placeholder="1299"></div>
+          <div class="field"><label for="prod-tag">Badge / Tag</label><input id="prod-tag" type="text" placeholder="e.g. Bestseller, New"></div>
+          <div class="field"><label for="prod-image">Image Path / URL</label><input id="prod-image" type="text" placeholder="assets/a1/1.png"></div>
+          <div class="field">
+            <label for="prod-active">Visibility</label>
+            <select id="prod-active">
+              <option value="true">Visible in Store</option>
+              <option value="false">Hidden</option>
+            </select>
+          </div>
+          <div class="field full"><label for="prod-desc">Short Description</label><input id="prod-desc" type="text" placeholder="Concise product description"></div>
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn-orange" id="prod-save-btn">Save Product</button>
+            <button type="button" class="btn-outline" id="prod-reset-catalog">Reset Default Catalog</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">Product Catalog (<span id="prod-count">0</span>)</h2>
+          <div class="toolbar" style="margin:0">
+            <input id="prod-search" type="search" placeholder="Search products…">
+            <select id="prod-cat-filter">
+              <option value="All">All Categories</option>
+              <option value="3D Printers">3D Printers</option>
+              <option value="Filament">Filament</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Maker's Supply">Maker's Supply</option>
+              <option value="Spare Parts">Spare Parts</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="prod-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORDERS -->
+    <section id="tab-orders" class="hidden-view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">Customer Orders</h2>
+          <div class="toolbar" style="margin:0">
+            <input id="order-search" type="search" placeholder="Search order ID, name, phone, email…">
+            <select id="order-status-filter">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Ready for Pickup">Ready for Pickup</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button type="button" class="btn-outline" id="seed-order-btn">+ Add Sample Test Order</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order &amp; Date</th><th>Customer Contact</th><th>Shipping &amp; Postcode</th><th>Items</th><th>Totals</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REPORTS -->
+    <section id="tab-reports" class="hidden-view">
+      <div class="panel no-print">
+        <div class="panel-head">
+          <h2 style="margin:0">Generate Sales &amp; Shipping Report</h2>
+          <div class="toolbar" style="margin:0">
+            <label style="font-size:12px;font-weight:700">From <input id="rep-from" type="date"></label>
+            <label style="font-size:12px;font-weight:700">To <input id="rep-to" type="date"></label>
+            <select id="rep-status">
+              <option value="ACTIVE">All Non-Cancelled</option>
+              <option value="All">All Orders (incl. Cancelled)</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Confirmed">Confirmed Only</option>
+              <option value="Completed">Completed Only</option>
+            </select>
+            <button type="button" class="btn-orange" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn-outline" id="print-report-btn">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">3DKaki Sarawak — Summary Report</h2>
+          <span id="rep-meta" style="font-size:12px;color:#333"></span>
+        </div>
+        <div class="kpi-grid" id="rep-kpis"></div>
+        <div class="report-grid">
+          <div>
+            <h3 style="font:700 15px Manrope,sans-serif;margin:0 0 10px">Breakdown by Shipping Method</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Shipping Method</th><th>Orders</th><th>Shipping Fee</th><th>Revenue</th></tr></thead>
+                <tbody id="rep-shipping-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 style="font:700 15px Manrope,sans-serif;margin:0 0 10px">Top Selling Products</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Units Sold</th><th>Product Sales</th></tr></thead>
+                <tbody id="rep-products-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="store-data.js"></script>
+<script src="admin-auth.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ORDER_STATUSES = ['Pending', 'Confirmed', 'Ready for Pickup', 'Shipped', 'Completed', 'Cancelled'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n) {
+    return 'RM ' + (Number(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2 });
+  }
+
+  function toast(msg) {
+    var el = document.querySelector('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function cleanPhone(p) {
+    var digits = String(p || '').replace(/[^\d]/g, '');
+    if (digits.startsWith('0')) return '60' + digits.slice(1);
+    return digits;
+  }
+
+  // Auth Gate
+  var loginView = document.querySelector('#login-view');
+  var adminView = document.querySelector('#admin-view');
+  var loginForm = document.querySelector('#login-form');
+  var loginErr = document.querySelector('#login-err');
+
+  function syncAuthView() {
+    if (AdminAuth.isAuthenticated()) {
+      loginView.classList.add('hidden-view');
+      adminView.classList.remove('hidden-view');
+      renderProducts();
+      renderOrders();
+      renderReport();
+    } else {
+      adminView.classList.add('hidden-view');
+      loginView.classList.remove('hidden-view');
+    }
+  }
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var res = AdminAuth.login(
+      document.querySelector('#admin-user').value,
+      document.querySelector('#admin-pass').value
+    );
+    if (!res.ok) {
+      loginErr.textContent = res.error;
+      return;
+    }
+    loginErr.textContent = '';
+    loginForm.reset();
+    syncAuthView();
+  });
+
+  document.querySelector('#logout-btn').addEventListener('click', function () {
+    AdminAuth.logout();
+    syncAuthView();
+  });
+
+  // Tab Switching
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.classList.toggle('active', t === btn);
+      });
+      ['products', 'orders', 'reports'].forEach(function (name) {
+        document.querySelector('#tab-' + name).classList.toggle('hidden-view', name !== target);
+      });
+      if (target === 'orders') renderOrders();
+      if (target === 'reports') renderReport();
+    });
+  });
+
+  // ---------------- TAB 1: PRODUCTS ----------------
+  var prodForm = document.querySelector('#product-form');
+  var prodEditIdx = document.querySelector('#prod-edit-index');
+  var prodFormTitle = document.querySelector('#prod-form-title');
+  var prodCancelBtn = document.querySelector('#prod-cancel-edit');
+
+  function resetProductForm() {
+    prodForm.reset();
+    prodEditIdx.value = '-1';
+    prodFormTitle.textContent = 'Add New Product';
+    prodCancelBtn.style.display = 'none';
+  }
+
+  prodCancelBtn.addEventListener('click', resetProductForm);
+
+  prodForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var list = StoreData.getProducts();
+    var idx = Number(prodEditIdx.value);
+    var name = document.querySelector('#prod-name').value.trim();
+    var category = document.querySelector('#prod-cat').value;
+    var price = Number(document.querySelector('#prod-price').value);
+    var tag = document.querySelector('#prod-tag').value.trim() || 'Featured';
+    var image = document.querySelector('#prod-image').value.trim() || 'assets/a1/1.png';
+    var desc = document.querySelector('#prod-desc').value.trim();
+    var active = document.querySelector('#prod-active').value === 'true';
+
+    var entry = {
+      id: (idx >= 0 && list[idx] && list[idx].id) ? list[idx].id : name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+      name: name,
+      category: category,
+      price: price,
+      tag: tag,
+      image: image,
+      desc: desc,
+      active: active,
+    };
+
+    if (idx >= 0 && list[idx]) {
+      list[idx] = entry;
+      toast('Product updated: ' + name);
+    } else {
+      list.unshift(entry);
+      toast('Product added: ' + name);
+    }
+    StoreData.saveProducts(list);
+    resetProductForm();
+    renderProducts();
+  });
+
+  document.querySelector('#prod-reset-catalog').addEventListener('click', function () {
+    StoreData.resetProducts();
+    resetProductForm();
+    renderProducts();
+    toast('Catalog reset to default products');
+  });
+
+  document.querySelector('#prod-search').addEventListener('input', renderProducts);
+  document.querySelector('#prod-cat-filter').addEventListener('change', renderProducts);
+
+  function renderProducts() {
+    var all = StoreData.getProducts();
+    var q = document.querySelector('#prod-search').value.trim().toLowerCase();
+    var cat = document.querySelector('#prod-cat-filter').value;
+
+    var rows = all
+      .map(function (p, i) { return { p: p, i: i }; })
+      .filter(function (row) {
+        if (cat !== 'All' && row.p.category !== cat) return false;
+        if (q && (row.p.name + ' ' + row.p.category + ' ' + (row.p.desc || '')).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+    document.querySelector('#prod-count').textContent = rows.length + ' of ' + all.length;
+    document.querySelector('#prod-tbody').innerHTML =
+      rows
+        .map(function (row) {
+          var p = row.p;
+          var isVisible = p.active !== false;
+          return (
+            '<tr>' +
+            '<td><img class="prod-thumb" src="' + esc(p.image) + '" alt=""></td>' +
+            '<td><strong>' + esc(p.name) + '</strong><div style="font-size:11.5px;color:#444;margin-top:2px">' + esc(p.desc || '') + '</div></td>' +
+            '<td>' + esc(p.category) + '</td>' +
+            '<td><strong>' + fmt(p.price) + '</strong></td>' +
+            '<td><span class="pill-tag ' + (isVisible ? '' : 'hidden') + '">' + (isVisible ? 'Visible' : 'Hidden') + '</span></td>' +
+            '<td style="white-space:nowrap">' +
+            '  <button type="button" class="btn-outline" data-edit="' + row.i + '">Edit</button> ' +
+            '  <button type="button" class="btn-danger" data-del="' + row.i + '">Delete</button>' +
+            '</td>' +
+            '</tr>'
+          );
+        })
+        .join('') || '<tr><td colspan="6" style="text-align:center;padding:28px;color:#555">No matching products.</td></tr>';
+
+    document.querySelectorAll('[data-edit]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var idx = Number(b.dataset.edit);
+        var p = StoreData.getProducts()[idx];
+        if (!p) return;
+        prodEditIdx.value = String(idx);
+        prodFormTitle.textContent = 'Edit Product: ' + p.name;
+        prodCancelBtn.style.display = 'inline-block';
+        document.querySelector('#prod-name').value = p.name;
+        document.querySelector('#prod-cat').value = p.category;
+        document.querySelector('#prod-price').value = p.price;
+        document.querySelector('#prod-tag').value = p.tag || '';
+        document.querySelector('#prod-image').value = p.image || '';
+        document.querySelector('#prod-desc').value = p.desc || '';
+        document.querySelector('#prod-active').value = p.active === false ? 'false' : 'true';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var idx = Number(b.dataset.del);
+        var list = StoreData.getProducts();
+        var removed = list.splice(idx, 1)[0];
+        StoreData.saveProducts(list);
+        renderProducts();
+        toast('Deleted: ' + (removed ? removed.name : 'product'));
+      });
+    });
+  }
+
+  // ---------------- TAB 2: ORDERS ----------------
+  document.querySelector('#order-search').addEventListener('input', renderOrders);
+  document.querySelector('#order-status-filter').addEventListener('change', renderOrders);
+
+  document.querySelector('#seed-order-btn').addEventListener('click', function () {
+    var sample = {
+      id: '3DK-' + String(Date.now()).slice(-6),
+      createdAt: new Date().toISOString(),
+      status: 'Pending',
+      customer: {
+        name: 'Nurul Aina',
+        phone: '012-888 1234',
+        email: 'nurul.aina@example.com',
+        notes: 'Please WhatsApp when ready',
+      },
+      shipping: {
+        postcode: '96000',
+        locationLabel: 'Sibu, Sarawak',
+        category: 'BUS_ASIA_CARGO',
+        methodLabel: 'Bus Asia Cargo (Collection Point)',
+        collectionDestination: 'Bus Asia Sibu Cargo Terminal (Sibu Sentral)',
+        totalWeightKg: 23.5,
+        shippingFee: 74.2,
+      },
+      items: [
+        { name: 'Bambu Lab A2L Combo', qty: 1, price: 2599 },
+        { name: 'PLA Basic Filament', qty: 3, price: 89 },
+      ],
+      subtotal: 2866,
+      grandTotal: 2940.2,
+    };
+    StoreData.addOrder(sample);
+    renderOrders();
+    renderReport();
+    toast('Sample test order added (' + sample.id + ')');
+  });
+
+  function renderOrders() {
+    var orders = StoreData.getOrders();
+    document.querySelector('#orders-tab-count').textContent = String(orders.length);
+
+    var q = document.querySelector('#order-search').value.trim().toLowerCase();
+    var st = document.querySelector('#order-status-filter').value;
+
+    var filtered = orders.filter(function (o) {
+      if (st !== 'All' && o.status !== st) return false;
+      if (q) {
+        var hay = [
+          o.id,
+          o.customer && o.customer.name,
+          o.customer && o.customer.phone,
+          o.customer && o.customer.email,
+          o.shipping && o.shipping.postcode,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    document.querySelector('#orders-tbody').innerHTML =
+      filtered
+        .map(function (o) {
+          var c = o.customer || {};
+          var s = o.shipping || {};
+          var dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString('en-MY') : '-';
+          var itemsHtml = (o.items || [])
+            .map(function (it) {
+              return '<div>' + it.qty + ' × ' + esc(it.name) + '</div>';
+            })
+            .join('');
+          var waNum = cleanPhone(c.phone);
+          var waHref = waNum
+            ? 'https://wa.me/' + encodeURIComponent(waNum) + '?text=' + encodeURIComponent('Hi ' + (c.name || '') + ', this is 3DKaki Sarawak regarding your order ' + o.id + '.')
+            : '#';
+          var statusOpts = ORDER_STATUSES.map(function (opt) {
+            return '<option value="' + opt + '"' + (o.status === opt ? ' selected' : '') + '>' + opt + '</option>';
+          }).join('');
+
+          return (
+            '<tr>' +
+            '<td><strong>' + esc(o.id) + '</strong><div style="font-size:11px;color:#444;margin-top:3px">' + esc(dateStr) + '</div></td>' +
+            '<td>' +
+            '  <strong>' + esc(c.name || '-') + '</strong>' +
+            '  <div style="font-size:11.5px;color:#333">' + esc(c.phone || '-') + '</div>' +
+            '  <div style="font-size:11.5px;color:#333">' + esc(c.email || '-') + '</div>' +
+            '  <div class="contact-links">' +
+            (waNum ? '<a href="' + esc(waHref) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+            (c.phone ? '<a href="tel:' + esc(c.phone) + '">Call</a>' : '') +
+            (c.email ? '<a href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent('3DKaki Order ' + o.id) + '">Email</a>' : '') +
+            '  </div>' +
+            '</td>' +
+            '<td>' +
+            '  <div><strong>' + esc(s.methodLabel || '-') + '</strong></div>' +
+            '  <div style="font-size:11.5px;color:#333">Postcode: ' + esc(s.postcode || '-') + (s.locationLabel ? ' (' + esc(s.locationLabel) + ')' : '') + '</div>' +
+            (s.collectionDestination ? '<div style="font-size:11px;color:#444">' + esc(s.collectionDestination) + '</div>' : '') +
+            '</td>' +
+            '<td>' + itemsHtml + '</td>' +
+            '<td style="white-space:nowrap">' +
+            '  <div>Sub: ' + fmt(o.subtotal) + '</div>' +
+            '  <div>Ship: ' + fmt(s.shippingFee || 0) + '</div>' +
+            '  <div><strong>Total: ' + fmt(o.grandTotal) + '</strong></div>' +
+            '</td>' +
+            '<td><select data-status-id="' + esc(o.id) + '">' + statusOpts + '</select></td>' +
+            '<td><button type="button" class="btn-danger" data-del-order="' + esc(o.id) + '">Delete</button></td>' +
+            '</tr>'
+          );
+        })
+        .join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:#555">No orders found yet. Orders placed at checkout will appear here automatically.</td></tr>';
+
+    document.querySelectorAll('[data-status-id]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        StoreData.updateOrderStatus(sel.dataset.statusId, sel.value);
+        renderReport();
+        toast('Order ' + sel.dataset.statusId + ' → ' + sel.value);
+      });
+    });
+
+    document.querySelectorAll('[data-del-order]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        StoreData.deleteOrder(b.dataset.delOrder);
+        renderOrders();
+        renderReport();
+        toast('Order deleted');
+      });
+    });
+  }
+
+  // ---------------- TAB 3: REPORTS ----------------
+  function getFilteredReportOrders() {
+    var orders = StoreData.getOrders();
+    var fromVal = document.querySelector('#rep-from').value;
+    var toVal = document.querySelector('#rep-to').value;
+    var statusFilter = document.querySelector('#rep-status').value;
+
+    return orders.filter(function (o) {
+      if (statusFilter === 'ACTIVE' && o.status === 'Cancelled') return false;
+      if (statusFilter !== 'All' && statusFilter !== 'ACTIVE' && o.status !== statusFilter) return false;
+      var day = o.createdAt ? o.createdAt.slice(0, 10) : '';
+      if (fromVal && day && day < fromVal) return false;
+      if (toVal && day && day > toVal) return false;
+      return true;
+    });
+  }
+
+  function renderReport() {
+    var list = getFilteredReportOrders();
+    var totalOrders = list.length;
+    var totalRevenue = 0;
+    var totalSub = 0;
+    var totalShip = 0;
+    var byShip = {};
+    var byProd = {};
+
+    list.forEach(function (o) {
+      var sub = Number(o.subtotal) || 0;
+      var ship = Number(o.shipping && o.shipping.shippingFee) || 0;
+      var grand = Number(o.grandTotal) || (sub + ship);
+      totalSub += sub;
+      totalShip += ship;
+      totalRevenue += grand;
+
+      var mLabel = (o.shipping && o.shipping.methodLabel) || 'Unspecified';
+      if (!byShip[mLabel]) byShip[mLabel] = { count: 0, ship: 0, rev: 0 };
+      byShip[mLabel].count += 1;
+      byShip[mLabel].ship += ship;
+      byShip[mLabel].rev += grand;
+
+      (o.items || []).forEach(function (it) {
+        if (!byProd[it.name]) byProd[it.name] = { qty: 0, sales: 0 };
+        byProd[it.name].qty += Number(it.qty) || 0;
+        byProd[it.name].sales += (Number(it.qty) || 0) * (Number(it.price) || 0);
+      });
+    });
+
+    var avg = totalOrders ? totalRevenue / totalOrders : 0;
+    document.querySelector('#rep-meta').textContent = 'Generated ' + new Date().toLocaleString('en-MY') + ' · ' + totalOrders + ' order(s)';
+
+    document.querySelector('#rep-kpis').innerHTML =
+      '<div class="kpi"><small>Total Orders</small><strong>' + totalOrders + '</strong></div>' +
+      '<div class="kpi"><small>Total Revenue</small><strong>' + fmt(totalRevenue) + '</strong></div>' +
+      '<div class="kpi"><small>Product Sales</small><strong>' + fmt(totalSub) + '</strong></div>' +
+      '<div class="kpi"><small>Shipping Collected</small><strong>' + fmt(totalShip) + '</strong></div>' +
+      '<div class="kpi"><small>Avg Order Value</small><strong>' + fmt(avg) + '</strong></div>';
+
+    var shipKeys = Object.keys(byShip);
+    document.querySelector('#rep-shipping-body').innerHTML =
+      shipKeys
+        .map(function (k) {
+          return '<tr><td>' + esc(k) + '</td><td>' + byShip[k].count + '</td><td>' + fmt(byShip[k].ship) + '</td><td><strong>' + fmt(byShip[k].rev) + '</strong></td></tr>';
+        })
+        .join('') || '<tr><td colspan="4" style="text-align:center;color:#555">No data for selected filters.</td></tr>';
+
+    var prodRows = Object.keys(byProd)
+      .map(function (k) { return { name: k, qty: byProd[k].qty, sales: byProd[k].sales }; })
+      .sort(function (a, b) { return b.sales - a.sales; });
+
+    document.querySelector('#rep-products-body').innerHTML =
+      prodRows
+        .map(function (r) {
+          return '<tr><td>' + esc(r.name) + '</td><td>' + r.qty + '</td><td><strong>' + fmt(r.sales) + '</strong></td></tr>';
+        })
+        .join('') || '<tr><td colspan="3" style="text-align:center;color:#555">No product sales yet.</td></tr>';
+  }
+
+  ['#rep-from', '#rep-to', '#rep-status'].forEach(function (sel) {
+    document.querySelector(sel).addEventListener('change', renderReport);
+  });
+
+  document.querySelector('#export-csv-btn').addEventListener('click', function () {
+    var list = getFilteredReportOrders();
+    var headers = ['Order ID', 'Date', 'Status', 'Customer Name', 'Phone', 'Email', 'Postcode', 'Shipping Method', 'Collection Point', 'Items', 'Subtotal (RM)', 'Shipping Fee (RM)', 'Grand Total (RM)'];
+    function csvCell(v) {
+      return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    }
+    var lines = [headers.map(csvCell).join(',')];
+    list.forEach(function (o) {
+      var c = o.customer || {};
+      var s = o.shipping || {};
+      var itemStr = (o.items || []).map(function (it) { return it.qty + 'x ' + it.name; }).join('; ');
+      lines.push([
+        o.id,
+        o.createdAt || '',
+        o.status || '',
+        c.name || '',
+        c.phone || '',
+        c.email || '',
+        s.postcode || '',
+        s.methodLabel || '',
+        s.collectionDestination || '',
+        itemStr,
+        (Number(o.subtotal) || 0).toFixed(2),
+        (Number(s.shippingFee) || 0).toFixed(2),
+        (Number(o.grandTotal) || 0).toFixed(2),
+      ].map(csvCell).join(','));
+    });
+
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '3dkaki-sales-report-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('CSV report downloaded');
+  });
+
+  document.querySelector('#print-report-btn').addEventListener('click', function () {
+    window.print();
+  });
+
+  syncAuthView();
+})();
+</script>
+</body>
+</html>

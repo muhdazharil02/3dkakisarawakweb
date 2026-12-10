@@ -1,0 +1,260 @@
+/* Shared Layout for Policy & Company Info Pages — White & Orange with Black Text */
+body.info-page {
+  margin: 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.info-hero {
+  background: #fff7ed;
+  border-bottom: 1px solid #fed7aa;
+  padding: 46px 6% 36px;
+}
+
+.info-hero-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.info-crumb {
+  font-size: 12px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.info-crumb a {
+  color: #ea580c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.info-hero h1 {
+  font: 800 clamp(28px, 4vw, 42px) Manrope, sans-serif;
+  letter-spacing: -1.2px;
+  margin: 0 0 10px;
+  color: #000000;
+}
+
+.info-hero p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #222222;
+  max-width: 720px;
+}
+
+.info-main {
+  max-width: 1040px;
+  margin: 38px auto 72px;
+  padding: 0 6%;
+}
+
+.info-section {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+}
+
+.info-section h2 {
+  font: 800 20px Manrope, sans-serif;
+  margin: 0 0 12px;
+  color: #000000;
+}
+
+.info-section h3 {
+  font: 700 16px Manrope, sans-serif;
+  margin: 18px 0 8px;
+  color: #000000;
+}
+
+.info-section p,
+.info-section li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #111111;
+}
+
+.info-section ul,
+.info-section ol {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.info-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.info-card.highlight {
+  background: #fff7ed;
+}
+
+.info-card small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #ea580c;
+  margin-bottom: 6px;
+}
+
+.info-card h3 {
+  font: 800 17px Manrope, sans-serif;
+  margin: 0 0 8px;
+  color: #000000;
+}
+
+.info-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #111111;
+  margin: 0 0 12px;
+}
+
+.info-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.info-table th,
+.info-table td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid #f0e6dc;
+  color: #000000;
+}
+
+.info-table th {
+  background: #fff7ed;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.info-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.info-form .full {
+  grid-column: 1 / -1;
+}
+
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.info-field input,
+.info-field select,
+.info-field textarea {
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: #000000;
+  background: #ffffff;
+}
+
+.info-field input:focus,
+.info-field select:focus,
+.info-field textarea:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: #f97316;
+  color: #ffffff !important;
+  padding: 11px 18px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.info-btn:hover {
+  background: #ea580c;
+}
+
+.info-btn.outline {
+  background: #ffffff;
+  color: #000000 !important;
+  border: 1.5px solid #f97316;
+}
+
+.info-btn.outline:hover {
+  background: #fff7ed;
+  color: #ea580c !important;
+}
+
+.info-status {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 5px;
+  background: #fff7ed;
+  border: 1px solid #f97316;
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  display: none;
+}
+
+.info-status.show {
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .info-grid,
+  .info-grid.two,
+  .info-form {
+    grid-template-columns: 1fr;
+  }
+  .info-hero {
+    padding: 32px 18px 26px;
+  }
+  .info-main {
+    padding: 0 18px;
+  }
+  .info-section {
+    padding: 20px 18px;
+  }
+}

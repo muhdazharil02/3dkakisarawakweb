@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f97316">
 <title>Store | 3DKaki Sarawak</title><meta name="description" content="Shop 3D printers, filament and maker supplies at 3DKaki Sarawak.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="shipping/shipping.css">
 <script src="nav.js" defer></script>
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="topnote">Free delivery across Sarawak on orders over RM 300 <a href="#products">Shop now →</a></div>
@@ -21,8 +23,57 @@
 <section class="page-intro"><div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Store</div><h1>Find your next tool.</h1><p>Printers, materials and maker essentials for ideas big and small.</p></section>
 <section class="featured" aria-label="Featured printers"><div class="featured-head"><div><h2>Featured printers</h2><p>A few maker favorites to get you started.</p></div><a href="printers.html">Browse all →</a></div><div class="featured-grid"><a class="featured-card" href="store.html?product=Bambu%20Lab%20A1#products"><img src="assets/a1/2.png" alt="Bambu Lab A1 printer"><span><small>Full-size printer</small><h3>Bambu Lab A1</h3><strong>RM 1,299</strong></span></a><a class="featured-card" href="store.html?product=Bambu%20Lab%20P2S#products"><img src="assets/p2s/1.png" alt="Bambu Lab P2S printer"><span><small>Flagship performance</small><h3>Bambu Lab P2S</h3><strong>RM 2,599</strong></span></a><a class="featured-card" href="store.html?product=Bambu%20Lab%20X2D#products"><img src="assets/x2d/1.png" alt="Bambu Lab X2D printer"><span><small>Dual nozzle</small><h3>Bambu Lab X2D</h3><strong>RM 3,599</strong></span></a><a class="featured-card" href="store.html?product=Bambu%20Lab%20A2L#products"><img src="assets/a2l/1.png" alt="Bambu Lab A2L printer"><span><small>Mega-size printer</small><h3>Bambu Lab A2L</h3><strong>RM 2,099</strong></span></a></div></section>
 <main class="catalog" id="products"><div class="toolbar"><div class="filter-zone"><div class="filters" id="filters" role="group" aria-label="Filter by category"><button class="filter" data-cat="All">All</button><button class="filter" data-cat="3D Printers">3D Printers</button><button class="filter" data-cat="Filament">Filament</button><button class="filter" data-cat="Accessories">Accessories</button><button class="filter" data-cat="Maker's Supply">Maker's Supply</button><button class="filter" data-cat="Spare Parts">Spare Parts</button></div></div><div class="controls"><input id="search" type="search" placeholder="Search products…" aria-label="Search products"><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div></div><p class="count" id="count"></p><div class="grid" id="grid"></div></main>
-<footer class="footer"><div class="footgrid"><div><a class="brand" href="index.html" aria-label="3DKaki home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><p>Your local partner for every idea worth making.</p><p>Kuching, Sarawak · Delivering nationwide</p></div><div><h3>Shop</h3><a href="#products">3D Printers</a><a href="#products">Filament</a><a href="#products">Maker's Supply</a></div><div><h3>Explore</h3><a href="index.html#ideas">Ideas & projects</a><a href="index.html#ideas">MakerWorld</a><a href="index.html#ideas">Getting started</a></div><div><h3>Help & support</h3><a href="mailto:hello@3dkaki.com">Contact us</a><a href="mailto:hello@3dkaki.com">Shipping information</a><a href="mailto:hello@3dkaki.com">Warranty & returns</a></div><div><h3>About 3DKaki</h3><a href="index.html#footer">Our story</a><a href="index.html#footer">Find us in Sarawak</a></div></div><div class="bottom"><span>© 2026 3DKaki Sarawak</span><span>Privacy · Terms · Shipping</span><span>Malaysia · RM MYR</span></div></footer>
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home">
+        <img src="assets/3dkaki-logo.png" alt="3DKaki">
+        <img src="assets/bambu-lab-logo.png" alt="Bambu Lab">
+      </a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col">
+      <h3>Shop</h3>
+      <a href="printers.html">3D Printers</a>
+      <a href="laser-combo-printers.html">Laser &amp; Crafting</a>
+      <a href="s1-3d-scanner.html">S1 3D Scanner</a>
+      <a href="ams.html">AMS Systems</a>
+      <a href="store.html?filament=PLA#products">Filament</a>
+      <a href="learning-guides.html">Learning Guides</a>
+    </div>
+    <div class="sf-col">
+      <h3>Terms &amp; Policies</h3>
+      <a href="return-refund-policy.html">Return &amp; Refund Policy</a>
+      <a href="shipping-policy.html">Shipping Policy</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="contact-information.html">Contact Information</a>
+    </div>
+    <div class="sf-col">
+      <h3>Company</h3>
+      <a href="about-us.html">About Us</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="careers.html">Career with Us</a>
+      <a href="financing-options.html">Financing Options</a>
+      <a href="news-insights.html">News &amp; Insights</a>
+      <a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="shipping-policy.html">Shipping</a>
+      <a href="admin.html">Admin Portal</a>
+    </div>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer>
 <div class="shade"></div><aside class="drawer" aria-label="Shopping cart"><div class="drawerhead">Your cart <button class="close" aria-label="Close cart">×</button></div><div class="drawer-scroll"><div class="items"></div><div id="shipping-calc"></div></div><div id="cart-summary"></div><button class="checkout" id="checkout-btn" disabled>Enter postcode to checkout</button></aside><div class="toast"></div>
+<script src="store-data.js"></script>
 <script src="shipping/shipping-rates.config.js"></script>
 <script src="shipping/postcode-coverage.config.js"></script>
 <script src="shipping/shipping-eligibility.js"></script>
@@ -31,32 +82,7 @@
 <script src="shipping/whatsapp.js"></script>
 <script src="shipping/shipping-ui.js"></script>
 <script>
-const products=[
-{name:'Bambu Lab A2L',category:'3D Printers',price:2099,desc:'The Mega-Size 3D Printer for Everyone',tag:'New',image:'assets/a2l/1.png'},
-{name:'Bambu Lab A2L Combo',category:'3D Printers',price:2599,desc:'The Mega-Size 3D Printer for Everyone with AMS.',tag:'Multicolor combo',image:'assets/a2l/2.png'},
-{name:'Bambu Lab A1 Mini',category:'3D Printers',price:999,desc:'The G.O.A.T of Entry-Level 3D Printers',tag:'Great for beginners',image:'assets/a1-mini/2.png'},
-{name:'Bambu Lab A1 Mini Combo',category:'3D Printers',price:1499,desc:'The G.O.A.T of Entry-Level 3D Printers with AMS lite.',tag:'Multicolor combo',image:'assets/a1-mini/1.png'},
-{name:'Bambu Lab A1',category:'3D Printers',price:1299,desc:'Full-Sized Gateway 3D Printer',tag:'Best value',image:'assets/a1/2.png'},
-{name:'Bambu Lab A1 Combo',category:'3D Printers',price:1899,desc:'Full-Sized Gateway 3D Printer with AMS lite.',tag:'Multicolor combo',image:'assets/a1/1.png'},
-{name:'Bambu Lab P2S',category:'3D Printers',price:2599,desc:'Flagship Performance. Mid-Range Price',tag:'Flagship performance',image:'assets/p2s/1.png'},
-{name:'Bambu Lab P2S Combo',category:'3D Printers',price:3699,desc:'Flagship Performance. Mid-Range Price with AMS 2.',tag:'Multicolor combo',image:'assets/p2s/2.png'},
-{name:'Bambu Lab X2D',category:'3D Printers',price:3599,desc:'The Dual-Nozzle 3D Printer for Everyone',tag:'Dual-nozzle',image:'assets/x2d/1.png'},
-{name:'Bambu Lab X2D AMS Combo',category:'3D Printers',price:4699,desc:'The Dual-Nozzle 3D Printer for Everyone with AMS.',tag:'Multicolor combo',image:'assets/x2d/2.png'},
-{name:'Bambu Lab P1S',category:'3D Printers',price:1699,desc:'A versatile enclosed workhorse.',tag:'Maker favorite',image:'https://portal.bblmw.com/home/banner/mo-P1S.jpg'},
-{name:'Bambu Lab H2D',category:'3D Printers',price:4999,desc:'Your personal manufacturing hub.',tag:'Multi-function',image:'assets/h2d/1.png'},
-{name:'Bambu Lab X1 Carbon',category:'3D Printers',price:2799,desc:'Advanced printing, made approachable.',tag:'Advanced',image:'https://portal.bblmw.com/home/banner/H2D-mo-139c8d33e2ed.jpg'},
-{name:'PLA Basic Filament',category:'Filament',price:89,desc:'Everyday PLA · 1 kg spool.',tag:'Bestseller',image:'assets/pla-basic/jade-white.jpg'},
-{name:'PLA Matte Filament',category:'Filament',price:89,desc:'Matte finish PLA filament in multiple colors.',tag:'Popular',image:'assets/pla-matte/bone-white.jpg'},
-{name:'PETG HF Filament',category:'Filament',price:89,desc:'Tough, reliable and easy to print.',tag:'New',image:'assets/petg-basic/gray.jpg'},
-{name:'Support for PLA',category:'Filament',price:99,desc:'Clean support removal for PLA prints.',tag:'For better prints',image:'https://portal.bblmw.com/home/quickLink/Filament-pc.jpg'},
-{name:'AMS lite',category:'Accessories',price:599,desc:'Bring multicolor printing to your A1.',tag:'Multicolor',image:'assets/ams/ams-lite/01-ams-lite-clean.png'},
-{name:'Textured PEI Build Plate',category:'Accessories',price:99,desc:'A dependable surface for everyday printing.',tag:'Essential',image:'https://portal.bblmw.com/home/quickLink/a2l-hl38wbwrmum.jpg'},
-{name:'Hotend Assembly',category:'Accessories',price:119,desc:'Keep your printer ready for the next project.',tag:'Printer accessory',image:'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg'},
-{name:"Maker's Supply Starter Kit",category:"Maker's Supply",price:89,desc:'Useful hardware for your next build.',tag:'Build something',image:'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg'},
-{name:"Maker's Supply Fastener Set",category:"Maker's Supply",price:39,desc:'Small parts that make projects work.',tag:'Workshop essential',image:'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg'},
-{name:'A1 Nozzle Wiper',category:'Spare Parts',price:19,desc:'A simple replacement part for your A1.',tag:'Spare part',image:'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg'},
-{name:'P1 Series Hotend',category:'Spare Parts',price:109,desc:'Replacement hotend assembly for P1 series.',tag:'Spare part',image:'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg'}
-,{name:'Bambu Lab S1 3D Scanner',category:'Accessories',price:7999,desc:'Easy in hand. Pro in every scan.',tag:'3D Scanner',image:'assets/s1-scanner/1.jpg'}];const params=new URLSearchParams(location.search),requestedFilament=params.get('filament'),requestedCategory=params.get('category');let category=requestedFilament?'Filament':(requestedCategory||'All'),requestedProduct=params.get('product'),cart=JSON.parse(localStorage.getItem('3dkaki-cart')||'{}'),cartPrices=JSON.parse(localStorage.getItem('3dkaki-cart-prices')||'{}');const fmt=n=>'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2});const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function syncFilters(){document.querySelectorAll('#filters .filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===category))}function render(){syncFilters();const q=document.querySelector('#search').value.trim().toLowerCase(),sort=document.querySelector('#sort').value;let items=products.filter(p=>(category==='All'||p.category===category)&&(!requestedProduct||p.name.toLowerCase()===requestedProduct.toLowerCase())&&(!q||(p.name+' '+p.desc+' '+p.category).toLowerCase().includes(q)));if(sort==='low')items.sort((a,b)=>a.price-b.price);if(sort==='high')items.sort((a,b)=>b.price-a.price);if(sort==='az')items.sort((a,b)=>a.name.localeCompare(b.name));document.querySelector('#count').textContent=items.length+' products · Sample catalogue and pricing';document.querySelector('#grid').innerHTML=items.map(p=>`<article class="product"><div class="art"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${esc(p.tag)}</span></div><div class="cat">${esc(p.category)}</div><h2>${esc(p.name)}</h2><p class="description">${esc(p.desc)}</p><div class="buy"><span class="price">${fmt(p.price)}</span><button data-add="${esc(p.name)}">Add to cart</button></div></article>`).join('')||'<div class="empty">No matching products. Try another search or category.</div>';document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const name=b.dataset.add,prod=products.find(p=>p.name===name);cart[name]=(cart[name]||0)+1;if(prod)cartPrices[name]=prod.price;saveCart();showToast(name+' added to cart')});}
+const products=StoreData.getProducts().filter(p=>p.active!==false);const params=new URLSearchParams(location.search),requestedFilament=params.get('filament'),requestedCategory=params.get('category');let category=requestedFilament?'Filament':(requestedCategory||'All'),requestedProduct=params.get('product'),cart=JSON.parse(localStorage.getItem('3dkaki-cart')||'{}'),cartPrices=JSON.parse(localStorage.getItem('3dkaki-cart-prices')||'{}');const fmt=n=>'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2});const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function syncFilters(){document.querySelectorAll('#filters .filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===category))}function render(){syncFilters();const q=document.querySelector('#search').value.trim().toLowerCase(),sort=document.querySelector('#sort').value;let items=products.filter(p=>(category==='All'||p.category===category)&&(!requestedProduct||p.name.toLowerCase()===requestedProduct.toLowerCase())&&(!q||(p.name+' '+p.desc+' '+p.category).toLowerCase().includes(q)));if(sort==='low')items.sort((a,b)=>a.price-b.price);if(sort==='high')items.sort((a,b)=>b.price-a.price);if(sort==='az')items.sort((a,b)=>a.name.localeCompare(b.name));document.querySelector('#count').textContent=items.length+' products · Sample catalogue and pricing';document.querySelector('#grid').innerHTML=items.map(p=>`<article class="product"><div class="art"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${esc(p.tag)}</span></div><div class="cat">${esc(p.category)}</div><h2>${esc(p.name)}</h2><p class="description">${esc(p.desc)}</p><div class="buy"><span class="price">${fmt(p.price)}</span><button data-add="${esc(p.name)}">Add to cart</button></div></article>`).join('')||'<div class="empty">No matching products. Try another search or category.</div>';document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const name=b.dataset.add,prod=products.find(p=>p.name===name);cart[name]=(cart[name]||0)+1;if(prod)cartPrices[name]=prod.price;saveCart();showToast(name+' added to cart')});}
 function saveCart(){localStorage.setItem('3dkaki-cart',JSON.stringify(cart));localStorage.setItem('3dkaki-cart-prices',JSON.stringify(cartPrices));drawCart()}function getUnitPrice(name){const prod=products.find(p=>p.name.toLowerCase()===name.toLowerCase());if(prod)return prod.price;if(typeof cartPrices[name]==='number')return cartPrices[name];return 0}function getCartItems(){return Object.keys(cart).filter(k=>cart[k]>0).map(name=>({name,qty:cart[name],price:getUnitPrice(name)}))}let shippingUI=null;function drawCart(){const items=getCartItems();const count=items.reduce((a,item)=>a+item.qty,0);document.querySelector('#cart-count').textContent=count;document.querySelector('.items').innerHTML=items.map(item=>`<div class="line"><div><strong>${esc(item.name)}</strong><small>${item.price?fmt(item.price)+' each':'Price on request'}</small></div><div class="qty"><button data-change="${esc(item.name)}" data-delta="-1" aria-label="Decrease quantity">−</button>${item.qty}<button data-change="${esc(item.name)}" data-delta="1" aria-label="Increase quantity">+</button></div></div>`).join('')||'<p style="text-align:center;color:#777;margin-top:55px">Your cart is waiting for a good idea.</p>';document.querySelectorAll('[data-change]').forEach(b=>b.onclick=()=>{const k=b.dataset.change;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.delta));if(!cart[k])delete cart[k];saveCart()});if(shippingUI)shippingUI.refresh()}function showToast(s){const t=document.querySelector('.toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}if(requestedFilament||requestedProduct)document.querySelector('#search').value=requestedProduct||requestedFilament;document.querySelectorAll('#filters .filter').forEach(b=>b.onclick=()=>{category=b.dataset.cat;requestedProduct=null;render()});document.querySelector('#search').oninput=()=>{requestedProduct=null;render()};document.querySelector('#sort').onchange=render;document.querySelector('.cartbtn').onclick=()=>{document.querySelector('.drawer').classList.add('open');document.querySelector('.shade').classList.add('open')};function closeCart(){document.querySelector('.drawer').classList.remove('open');document.querySelector('.shade').classList.remove('open')}document.querySelector('.close').onclick=closeCart;document.querySelector('.shade').onclick=closeCart;shippingUI=Shipping.mountCartCalculator({container:document.querySelector('#shipping-calc'),summaryContainer:document.querySelector('#cart-summary'),checkoutBtn:document.querySelector('#checkout-btn'),getCartItems,onCheckout:()=>{window.location.href='checkout.html'}});render();drawCart();
 </script>
 </body></html>

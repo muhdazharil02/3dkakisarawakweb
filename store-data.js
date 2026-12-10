@@ -1,0 +1,109 @@
+/**
+ * Shared Product Catalog & Orders Data Layer (localStorage-backed)
+ *
+ * Keeps store.html, checkout.html, and admin.html synchronized locally.
+ * Structured so localStorage calls can later be swapped for backend API calls.
+ */
+(function (global) {
+  'use strict';
+
+  var StoreData = (global.StoreData = global.StoreData || {});
+  var PRODUCTS_KEY = '3dkaki-products';
+  var ORDERS_KEY = '3dkaki-orders';
+
+  StoreData.DEFAULT_PRODUCTS = [
+    { id: 'a2l', name: 'Bambu Lab A2L', category: '3D Printers', price: 2099, desc: 'The Mega-Size 3D Printer for Everyone', tag: 'New', image: 'assets/a2l/1.png', active: true },
+    { id: 'a2l-combo', name: 'Bambu Lab A2L Combo', category: '3D Printers', price: 2599, desc: 'The Mega-Size 3D Printer for Everyone with AMS.', tag: 'Multicolor combo', image: 'assets/a2l/2.png', active: true },
+    { id: 'a1-mini', name: 'Bambu Lab A1 Mini', category: '3D Printers', price: 999, desc: 'The G.O.A.T of Entry-Level 3D Printers', tag: 'Great for beginners', image: 'assets/a1-mini/2.png', active: true },
+    { id: 'a1-mini-combo', name: 'Bambu Lab A1 Mini Combo', category: '3D Printers', price: 1499, desc: 'The G.O.A.T of Entry-Level 3D Printers with AMS lite.', tag: 'Multicolor combo', image: 'assets/a1-mini/1.png', active: true },
+    { id: 'a1', name: 'Bambu Lab A1', category: '3D Printers', price: 1299, desc: 'Full-Sized Gateway 3D Printer', tag: 'Best value', image: 'assets/a1/2.png', active: true },
+    { id: 'a1-combo', name: 'Bambu Lab A1 Combo', category: '3D Printers', price: 1899, desc: 'Full-Sized Gateway 3D Printer with AMS lite.', tag: 'Multicolor combo', image: 'assets/a1/1.png', active: true },
+    { id: 'p2s', name: 'Bambu Lab P2S', category: '3D Printers', price: 2599, desc: 'Flagship Performance. Mid-Range Price', tag: 'Flagship performance', image: 'assets/p2s/1.png', active: true },
+    { id: 'p2s-combo', name: 'Bambu Lab P2S Combo', category: '3D Printers', price: 3699, desc: 'Flagship Performance. Mid-Range Price with AMS 2.', tag: 'Multicolor combo', image: 'assets/p2s/2.png', active: true },
+    { id: 'x2d', name: 'Bambu Lab X2D', category: '3D Printers', price: 3599, desc: 'The Dual-Nozzle 3D Printer for Everyone', tag: 'Dual-nozzle', image: 'assets/x2d/1.png', active: true },
+    { id: 'x2d-ams-combo', name: 'Bambu Lab X2D AMS Combo', category: '3D Printers', price: 4699, desc: 'The Dual-Nozzle 3D Printer for Everyone with AMS.', tag: 'Multicolor combo', image: 'assets/x2d/2.png', active: true },
+    { id: 'p1s', name: 'Bambu Lab P1S', category: '3D Printers', price: 1699, desc: 'A versatile enclosed workhorse.', tag: 'Maker favorite', image: 'https://portal.bblmw.com/home/banner/mo-P1S.jpg', active: true },
+    { id: 'h2d', name: 'Bambu Lab H2D', category: '3D Printers', price: 4999, desc: 'Your personal manufacturing hub.', tag: 'Multi-function', image: 'assets/h2d/1.png', active: true },
+    { id: 'x1-carbon', name: 'Bambu Lab X1 Carbon', category: '3D Printers', price: 2799, desc: 'Advanced printing, made approachable.', tag: 'Advanced', image: 'https://portal.bblmw.com/home/banner/H2D-mo-139c8d33e2ed.jpg', active: true },
+    { id: 'pla-basic', name: 'PLA Basic Filament', category: 'Filament', price: 89, desc: 'Everyday PLA · 1 kg spool.', tag: 'Bestseller', image: 'assets/pla-basic/jade-white.jpg', active: true },
+    { id: 'pla-matte', name: 'PLA Matte Filament', category: 'Filament', price: 89, desc: 'Matte finish PLA filament in multiple colors.', tag: 'Popular', image: 'assets/pla-matte/bone-white.jpg', active: true },
+    { id: 'petg-hf', name: 'PETG HF Filament', category: 'Filament', price: 89, desc: 'Tough, reliable and easy to print.', tag: 'New', image: 'assets/petg-basic/gray.jpg', active: true },
+    { id: 'support-pla', name: 'Support for PLA', category: 'Filament', price: 99, desc: 'Clean support removal for PLA prints.', tag: 'For better prints', image: 'https://portal.bblmw.com/home/quickLink/Filament-pc.jpg', active: true },
+    { id: 'ams-lite', name: 'AMS lite', category: 'Accessories', price: 599, desc: 'Bring multicolor printing to your A1.', tag: 'Multicolor', image: 'assets/ams/ams-lite/01-ams-lite-clean.png', active: true },
+    { id: 'pei-plate', name: 'Textured PEI Build Plate', category: 'Accessories', price: 99, desc: 'A dependable surface for everyday printing.', tag: 'Essential', image: 'https://portal.bblmw.com/home/quickLink/a2l-hl38wbwrmum.jpg', active: true },
+    { id: 'hotend-assembly', name: 'Hotend Assembly', category: 'Accessories', price: 119, desc: 'Keep your printer ready for the next project.', tag: 'Printer accessory', image: 'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg', active: true },
+    { id: 'makers-starter', name: "Maker's Supply Starter Kit", category: "Maker's Supply", price: 89, desc: 'Useful hardware for your next build.', tag: 'Build something', image: 'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg', active: true },
+    { id: 'makers-fastener', name: "Maker's Supply Fastener Set", category: "Maker's Supply", price: 39, desc: 'Small parts that make projects work.', tag: 'Workshop essential', image: 'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg', active: true },
+    { id: 'a1-wiper', name: 'A1 Nozzle Wiper', category: 'Spare Parts', price: 19, desc: 'A simple replacement part for your A1.', tag: 'Spare part', image: 'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg', active: true },
+    { id: 'p1-hotend', name: 'P1 Series Hotend', category: 'Spare Parts', price: 109, desc: 'Replacement hotend assembly for P1 series.', tag: 'Spare part', image: 'https://portal.bblmw.com/home/quickLink/PC/MS-PC.jpg', active: true },
+    { id: 's1-scanner', name: 'Bambu Lab S1 3D Scanner', category: 'Accessories', price: 7999, desc: 'Easy in hand. Pro in every scan.', tag: '3D Scanner', image: 'assets/s1-scanner/1.jpg', active: true },
+  ];
+
+  StoreData.getProducts = function () {
+    try {
+      var raw = localStorage.getItem(PRODUCTS_KEY);
+      if (!raw) return StoreData.DEFAULT_PRODUCTS.slice();
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        return StoreData.DEFAULT_PRODUCTS.slice();
+      }
+      return parsed;
+    } catch (e) {
+      return StoreData.DEFAULT_PRODUCTS.slice();
+    }
+  };
+
+  StoreData.saveProducts = function (list) {
+    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(list));
+    return list;
+  };
+
+  StoreData.resetProducts = function () {
+    localStorage.removeItem(PRODUCTS_KEY);
+    return StoreData.DEFAULT_PRODUCTS.slice();
+  };
+
+  StoreData.getOrders = function () {
+    try {
+      var raw = localStorage.getItem(ORDERS_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  };
+
+  StoreData.saveOrders = function (orders) {
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    return orders;
+  };
+
+  StoreData.addOrder = function (order) {
+    var orders = StoreData.getOrders();
+    orders.unshift(order);
+    StoreData.saveOrders(orders);
+    return order;
+  };
+
+  StoreData.updateOrderStatus = function (orderId, newStatus) {
+    var orders = StoreData.getOrders();
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].id === orderId) {
+        orders[i].status = newStatus;
+        orders[i].updatedAt = new Date().toISOString();
+        break;
+      }
+    }
+    StoreData.saveOrders(orders);
+    return orders;
+  };
+
+  StoreData.deleteOrder = function (orderId) {
+    var orders = StoreData.getOrders().filter(function (o) {
+      return o.id !== orderId;
+    });
+    StoreData.saveOrders(orders);
+    return orders;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
