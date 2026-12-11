@@ -114,15 +114,28 @@
     <span>Malaysia · RM MYR</span>
   </div>
 </footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store-data.js"></script>
 <script>
-document.querySelector('#contact-form').addEventListener('submit', function(e){
+document.querySelector('#contact-form').addEventListener('submit', async function(e){
   e.preventDefault();
   var name = document.querySelector('#c-name').value.trim();
+  var phone = document.querySelector('#c-phone').value.trim();
   var email = document.querySelector('#c-email').value.trim();
+  var topic = document.querySelector('#c-topic').value;
+  var msg = document.querySelector('#c-msg').value.trim();
   var st = document.querySelector('#contact-status');
-  st.textContent = 'Thank you, ' + name + '! Your inquiry has been recorded. Our team will reach out via ' + email + ' or WhatsApp shortly.';
-  st.classList.add('show');
-  this.reset();
+  try {
+    await StoreData.addInquiry({ type: 'contact', name: name, phone: phone, email: email, topic: topic, message: msg });
+    st.textContent = 'Thank you, ' + name + '! Your inquiry has been recorded. Our team will reach out via ' + email + ' or WhatsApp shortly.';
+    st.classList.add('show');
+    this.reset();
+  } catch (err) {
+    st.textContent = 'Could not submit inquiry right now. Please try WhatsApp or email hello@3dkaki.com.';
+    st.classList.add('show');
+  }
 });
 </script>
 </body>

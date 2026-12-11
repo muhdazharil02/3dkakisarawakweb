@@ -102,19 +102,19 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     <p>Sign in to manage products, check customer orders, and generate sales reports. Customers do not need an account to shop.</p>
     <form id="login-form">
       <div class="field">
-        <label for="admin-user">Username</label>
-        <input id="admin-user" type="text" required autocomplete="username" placeholder="admin">
+        <label for="admin-user" id="admin-user-label">Username / Admin Email</label>
+        <input id="admin-user" type="text" required autocomplete="username" placeholder="admin@3dkaki.com">
       </div>
       <div class="field">
         <label for="admin-pass">Password</label>
         <input id="admin-pass" type="password" required autocomplete="current-password" placeholder="Enter admin password">
       </div>
       <div id="login-err" class="err" role="alert"></div>
-      <button type="submit" class="btn-orange" style="width:100%">Sign In to Admin Dashboard</button>
+      <button type="submit" class="btn-orange" id="login-submit-btn" style="width:100%">Sign In to Admin Dashboard</button>
     </form>
     <div class="login-foot">
       <a href="store.html">← Back to Store</a>
-      <span style="color:#555">Local Admin Access</span>
+      <span id="login-mode-badge" style="color:#555;font-weight:600">Checking Firebase…</span>
     </div>
   </div>
 </section>
@@ -125,8 +125,10 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     <div class="admin-title">
       <a href="index.html"><img src="assets/3dkaki-logo.png" alt="3DKaki"></a>
       <span class="admin-badge">Admin Dashboard</span>
+      <span id="db-status-badge" class="pill-tag">Loading…</span>
     </div>
     <div class="admin-actions">
+      <button type="button" class="btn-outline" id="refresh-cloud-btn">Refresh Data</button>
       <a class="btn-outline" href="store.html">View Live Store</a>
       <button type="button" class="btn-outline" id="logout-btn">Sign Out</button>
     </div>
@@ -287,6 +289,10 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
 <div class="toast" id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script src="store-data.js"></script>
 <script src="admin-auth.js"></script>
 <script>
@@ -294,6 +300,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   'use strict';
 
   var ORDER_STATUSES = ['Pending', 'Confirmed', 'Ready for Pickup', 'Shipped', 'Completed', 'Cancelled'];
+  var cachedProducts = [];
+  var cachedOrders = [];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -309,7 +317,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     var el = document.querySelector('#toast');
     el.textContent = msg;
     el.classList.add('show');
-    setTimeout(function () { el.classList.remove('show'); }, 2200);
+    setTimeout(function () { el.classList.remove('show'); }, 2400);
   }
 
   function cleanPhone(p) {
@@ -318,43 +326,92 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     return digits;
   }
 
+  // Update Firebase status badges
+  var fbMode = AdminAuth.isFirebaseMode();
+  var loginModeBadge = document.querySelector('#login-mode-badge');
+  var dbStatusBadge = document.querySelector('#db-status-badge');
+  var userLabel = document.querySelector('#admin-user-label');
+  var userInput = document.querySelector('#admin-user');
+
+  if (fbMode) {
+    loginModeBadge.textContent = 'Firebase Auth Active';
+    loginModeBadge.style.color = '#ea580c';
+    dbStatusBadge.textContent = 'Firebase Live';
+    userLabel.textContent = 'Admin Email';
+    userInput.type = 'email';
+    userInput.placeholder = 'admin@3dkaki.com';
+  } else {
+    loginModeBadge.textContent = 'Local Mode (Add config in firebase-config.js)';
+    dbStatusBadge.textContent = 'Local Fallback Mode';
+    userLabel.textContent = 'Username';
+    userInput.type = 'text';
+    userInput.placeholder = 'admin';
+  }
+
   // Auth Gate
   var loginView = document.querySelector('#login-view');
   var adminView = document.querySelector('#admin-view');
   var loginForm = document.querySelector('#login-form');
   var loginErr = document.querySelector('#login-err');
+  var loginBtn = document.querySelector('#login-submit-btn');
 
-  function syncAuthView() {
-    if (AdminAuth.isAuthenticated()) {
-      loginView.classList.add('hidden-view');
-      adminView.classList.remove('hidden-view');
+  async function loadAllData() {
+    try {
+      cachedProducts = await StoreData.loadProducts();
+      cachedOrders = await StoreData.loadOrders();
       renderProducts();
       renderOrders();
       renderReport();
+    } catch (err) {
+      toast('Error loading data: ' + (err && err.message ? err.message : err));
+    }
+  }
+
+  function handleAuthState(user) {
+    if (user) {
+      loginView.classList.add('hidden-view');
+      adminView.classList.remove('hidden-view');
+      loadAllData();
     } else {
       adminView.classList.add('hidden-view');
       loginView.classList.remove('hidden-view');
     }
   }
 
-  loginForm.addEventListener('submit', function (e) {
+  AdminAuth.onAuthChange(handleAuthState);
+
+  loginForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var res = AdminAuth.login(
+    loginErr.textContent = '';
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Signing in…';
+    var res = await AdminAuth.login(
       document.querySelector('#admin-user').value,
       document.querySelector('#admin-pass').value
     );
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Sign In to Admin Dashboard';
     if (!res.ok) {
       loginErr.textContent = res.error;
       return;
     }
-    loginErr.textContent = '';
     loginForm.reset();
-    syncAuthView();
+    if (!AdminAuth.isFirebaseMode()) {
+      handleAuthState(res.user);
+    }
   });
 
-  document.querySelector('#logout-btn').addEventListener('click', function () {
-    AdminAuth.logout();
-    syncAuthView();
+  document.querySelector('#logout-btn').addEventListener('click', async function () {
+    await AdminAuth.logout();
+    if (!AdminAuth.isFirebaseMode()) {
+      handleAuthState(null);
+    }
+  });
+
+  document.querySelector('#refresh-cloud-btn').addEventListener('click', async function () {
+    toast('Refreshing data…');
+    await loadAllData();
+    toast(StoreData.isFirebaseEnabled() ? 'Synced with Firebase' : 'Refreshed local data');
   });
 
   // Tab Switching
@@ -387,10 +444,10 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
   prodCancelBtn.addEventListener('click', resetProductForm);
 
-  prodForm.addEventListener('submit', function (e) {
+  prodForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var list = StoreData.getProducts();
     var idx = Number(prodEditIdx.value);
+    var existing = idx >= 0 ? cachedProducts[idx] : null;
     var name = document.querySelector('#prod-name').value.trim();
     var category = document.querySelector('#prod-cat').value;
     var price = Number(document.querySelector('#prod-price').value);
@@ -400,7 +457,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     var active = document.querySelector('#prod-active').value === 'true';
 
     var entry = {
-      id: (idx >= 0 && list[idx] && list[idx].id) ? list[idx].id : name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+      id: existing && existing.id ? existing.id : '',
+      sortOrder: existing && typeof existing.sortOrder === 'number' ? existing.sortOrder : 0,
       name: name,
       category: category,
       price: price,
@@ -410,30 +468,33 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       active: active,
     };
 
-    if (idx >= 0 && list[idx]) {
-      list[idx] = entry;
-      toast('Product updated: ' + name);
-    } else {
-      list.unshift(entry);
-      toast('Product added: ' + name);
+    try {
+      await StoreData.upsertProduct(entry);
+      cachedProducts = await StoreData.loadProducts();
+      resetProductForm();
+      renderProducts();
+      toast((existing ? 'Updated: ' : 'Added: ') + name);
+    } catch (err) {
+      toast('Failed to save product: ' + (err && err.message ? err.message : err));
     }
-    StoreData.saveProducts(list);
-    resetProductForm();
-    renderProducts();
   });
 
-  document.querySelector('#prod-reset-catalog').addEventListener('click', function () {
-    StoreData.resetProducts();
-    resetProductForm();
-    renderProducts();
-    toast('Catalog reset to default products');
+  document.querySelector('#prod-reset-catalog').addEventListener('click', async function () {
+    try {
+      cachedProducts = await StoreData.resetProductsToDefault();
+      resetProductForm();
+      renderProducts();
+      toast('Catalog synced & reset to 25 default products');
+    } catch (err) {
+      toast('Failed to reset catalog: ' + (err && err.message ? err.message : err));
+    }
   });
 
   document.querySelector('#prod-search').addEventListener('input', renderProducts);
   document.querySelector('#prod-cat-filter').addEventListener('change', renderProducts);
 
   function renderProducts() {
-    var all = StoreData.getProducts();
+    var all = cachedProducts;
     var q = document.querySelector('#prod-search').value.trim().toLowerCase();
     var cat = document.querySelector('#prod-cat-filter').value;
 
@@ -460,7 +521,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
             '<td><span class="pill-tag ' + (isVisible ? '' : 'hidden') + '">' + (isVisible ? 'Visible' : 'Hidden') + '</span></td>' +
             '<td style="white-space:nowrap">' +
             '  <button type="button" class="btn-outline" data-edit="' + row.i + '">Edit</button> ' +
-            '  <button type="button" class="btn-danger" data-del="' + row.i + '">Delete</button>' +
+            '  <button type="button" class="btn-danger" data-del-id="' + esc(p.id) + '" data-del-name="' + esc(p.name) + '">Delete</button>' +
             '</td>' +
             '</tr>'
           );
@@ -470,7 +531,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     document.querySelectorAll('[data-edit]').forEach(function (b) {
       b.addEventListener('click', function () {
         var idx = Number(b.dataset.edit);
-        var p = StoreData.getProducts()[idx];
+        var p = cachedProducts[idx];
         if (!p) return;
         prodEditIdx.value = String(idx);
         prodFormTitle.textContent = 'Edit Product: ' + p.name;
@@ -486,14 +547,16 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       });
     });
 
-    document.querySelectorAll('[data-del]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var idx = Number(b.dataset.del);
-        var list = StoreData.getProducts();
-        var removed = list.splice(idx, 1)[0];
-        StoreData.saveProducts(list);
-        renderProducts();
-        toast('Deleted: ' + (removed ? removed.name : 'product'));
+    document.querySelectorAll('[data-del-id]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        try {
+          await StoreData.deleteProductById(b.dataset.delId);
+          cachedProducts = await StoreData.loadProducts();
+          renderProducts();
+          toast('Deleted: ' + b.dataset.delName);
+        } catch (err) {
+          toast('Delete failed: ' + (err && err.message ? err.message : err));
+        }
       });
     });
   }
@@ -502,7 +565,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   document.querySelector('#order-search').addEventListener('input', renderOrders);
   document.querySelector('#order-status-filter').addEventListener('change', renderOrders);
 
-  document.querySelector('#seed-order-btn').addEventListener('click', function () {
+  document.querySelector('#seed-order-btn').addEventListener('click', async function () {
     var sample = {
       id: '3DK-' + String(Date.now()).slice(-6),
       createdAt: new Date().toISOString(),
@@ -529,14 +592,19 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       subtotal: 2866,
       grandTotal: 2940.2,
     };
-    StoreData.addOrder(sample);
-    renderOrders();
-    renderReport();
-    toast('Sample test order added (' + sample.id + ')');
+    try {
+      await StoreData.addOrder(sample);
+      cachedOrders = await StoreData.loadOrders();
+      renderOrders();
+      renderReport();
+      toast('Sample test order added (' + sample.id + ')');
+    } catch (err) {
+      toast('Failed to add order: ' + (err && err.message ? err.message : err));
+    }
   });
 
   function renderOrders() {
-    var orders = StoreData.getOrders();
+    var orders = cachedOrders;
     document.querySelector('#orders-tab-count').textContent = String(orders.length);
 
     var q = document.querySelector('#order-search').value.trim().toLowerCase();
@@ -610,26 +678,34 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         .join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:#555">No orders found yet. Orders placed at checkout will appear here automatically.</td></tr>';
 
     document.querySelectorAll('[data-status-id]').forEach(function (sel) {
-      sel.addEventListener('change', function () {
-        StoreData.updateOrderStatus(sel.dataset.statusId, sel.value);
-        renderReport();
-        toast('Order ' + sel.dataset.statusId + ' → ' + sel.value);
+      sel.addEventListener('change', async function () {
+        try {
+          cachedOrders = await StoreData.updateOrderStatus(sel.dataset.statusId, sel.value);
+          renderReport();
+          toast('Order ' + sel.dataset.statusId + ' → ' + sel.value);
+        } catch (err) {
+          toast('Status update failed: ' + (err && err.message ? err.message : err));
+        }
       });
     });
 
     document.querySelectorAll('[data-del-order]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        StoreData.deleteOrder(b.dataset.delOrder);
-        renderOrders();
-        renderReport();
-        toast('Order deleted');
+      b.addEventListener('click', async function () {
+        try {
+          cachedOrders = await StoreData.deleteOrder(b.dataset.delOrder);
+          renderOrders();
+          renderReport();
+          toast('Order deleted');
+        } catch (err) {
+          toast('Delete failed: ' + (err && err.message ? err.message : err));
+        }
       });
     });
   }
 
   // ---------------- TAB 3: REPORTS ----------------
   function getFilteredReportOrders() {
-    var orders = StoreData.getOrders();
+    var orders = cachedOrders;
     var fromVal = document.querySelector('#rep-from').value;
     var toVal = document.querySelector('#rep-to').value;
     var statusFilter = document.querySelector('#rep-status').value;
@@ -751,8 +827,6 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   document.querySelector('#print-report-btn').addEventListener('click', function () {
     window.print();
   });
-
-  syncAuthView();
 })();
 </script>
 </body>

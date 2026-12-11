@@ -117,6 +117,9 @@ button,input,select{font:inherit}
   </div>
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script src="store-data.js"></script>
 <script src="shipping/shipping-rates.config.js"></script>
 <script src="shipping/postcode-coverage.config.js"></script>
@@ -259,7 +262,7 @@ button,input,select{font:inherit}
   });
   syncCheckoutFormState();
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var result = checkoutShippingUI.getResult();
     if (!result || !result.canCheckout) {
@@ -305,9 +308,21 @@ button,input,select{font:inherit}
       grandTotal: result.grandTotal,
     };
 
-    StoreData.addOrder(orderRecord);
-    localStorage.setItem('3dkaki-cart', JSON.stringify({}));
     placeOrderBtn.disabled = true;
+    placeOrderBtn.textContent = 'Submitting order…';
+    try {
+      await StoreData.addOrder(orderRecord);
+    } catch (err) {
+      placeOrderBtn.disabled = false;
+      syncCheckoutFormState();
+      confirmEl.innerHTML =
+        '<div class="ship-error" role="alert" style="margin-top:12px">Could not save order to Firebase: ' +
+        esc(err && err.message ? err.message : String(err)) +
+        '</div>';
+      return;
+    }
+
+    localStorage.setItem('3dkaki-cart', JSON.stringify({}));
     placeOrderBtn.textContent = 'Order Submitted (' + ref + ')';
 
     var destLine = result.collectionDestination
