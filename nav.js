@@ -24,8 +24,68 @@
     if (e.key === '3dkaki-cart') updateCartBadge();
   });
 
+  var SETTINGS_KEY = '3dkaki-site-settings';
+  var FIRESTORE_SETTINGS_URL =
+    'https://firestore.googleapis.com/v1/projects/dkakisarawak/databases/(default)/documents/settings/site';
+
+  function applyTopnote(cfg) {
+    var bar = document.querySelector('#site-topnote') || document.querySelector('.topnote');
+    if (!bar || !cfg) return;
+    if (cfg.topnoteVisible === false) {
+      bar.classList.add('is-hidden');
+      return;
+    }
+    bar.classList.remove('is-hidden');
+    var textEl = bar.querySelector('.topnote-text');
+    var linkEl = bar.querySelector('.topnote-link');
+    if (textEl && typeof cfg.topnoteText === 'string' && cfg.topnoteText.trim()) {
+      textEl.textContent = cfg.topnoteText.trim();
+    }
+    if (linkEl) {
+      var lText = typeof cfg.topnoteLinkText === 'string' ? cfg.topnoteLinkText.trim() : '';
+      var lUrl = typeof cfg.topnoteLinkUrl === 'string' ? cfg.topnoteLinkUrl.trim() : '';
+      if (lText && lUrl) {
+        linkEl.textContent = lText;
+        linkEl.setAttribute('href', lUrl);
+        linkEl.style.display = '';
+      } else if (typeof cfg.topnoteLinkText === 'string' && !lText) {
+        linkEl.style.display = 'none';
+      }
+    }
+  }
+
+  function loadTopnote() {
+    // 1. Apply cached settings immediately
+    try {
+      var cached = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+      if (cached) applyTopnote(cached);
+    } catch (e) {}
+
+    // 2. Fetch live settings from Firestore REST API (works on all pages without loading Firebase SDK)
+    if (typeof fetch === 'function') {
+      fetch(FIRESTORE_SETTINGS_URL)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (doc) {
+          if (!doc || !doc.fields) return;
+          var f = doc.fields;
+          var parsed = {
+            topnoteText: f.topnoteText && f.topnoteText.stringValue != null ? f.topnoteText.stringValue : undefined,
+            topnoteLinkText: f.topnoteLinkText && f.topnoteLinkText.stringValue != null ? f.topnoteLinkText.stringValue : undefined,
+            topnoteLinkUrl: f.topnoteLinkUrl && f.topnoteLinkUrl.stringValue != null ? f.topnoteLinkUrl.stringValue : undefined,
+            topnoteVisible: f.topnoteVisible && typeof f.topnoteVisible.booleanValue === 'boolean' ? f.topnoteVisible.booleanValue : true,
+          };
+          try {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(parsed));
+          } catch (e) {}
+          applyTopnote(parsed);
+        })
+        .catch(function () {});
+    }
+  }
+
   function initNav() {
     updateCartBadge();
+    loadTopnote();
 
     // Search button: focus #search if on a searchable page, else go to store
     var searchBtn = document.querySelector('header.nav .search');

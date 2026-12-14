@@ -138,6 +138,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     <button type="button" class="tab active" data-tab="products">Manage Products</button>
     <button type="button" class="tab" data-tab="orders">Check Orders (<span id="orders-tab-count">0</span>)</button>
     <button type="button" class="tab" data-tab="reports">Generate Report</button>
+    <button type="button" class="tab" data-tab="settings">Topnote Banner</button>
   </nav>
 
   <main class="container">
@@ -284,6 +285,46 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: TOPNOTE BANNER SETTINGS -->
+    <section id="tab-settings" class="hidden-view">
+      <div class="panel">
+        <h2>Topnote Announcement Bar</h2>
+        <p style="margin:-6px 0 16px;font-size:13px;color:#333">Edit the orange topnote message displayed across all 31 customer pages. Changes sync live via Firebase Firestore.</p>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#c2410c;margin-bottom:6px">Live Preview</div>
+          <div id="topnote-preview" style="min-height:36px;padding:7px 14px;background:#f97316;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:500">
+            <span id="prev-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span>
+            <span id="prev-link" style="background:#fff;color:#000;padding:2px 9px;border-radius:3px;font-weight:700;font-size:11.5px">Shop now →</span>
+          </div>
+        </div>
+        <form id="topnote-form" class="form-grid">
+          <div class="field full">
+            <label for="tn-text">Topnote Message *</label>
+            <input id="tn-text" type="text" required placeholder="e.g. Kuching Self-Pickup FREE · Bus Asia Cargo & GDEX available">
+          </div>
+          <div class="field">
+            <label for="tn-link-text">Link Button Text (leave blank to hide)</label>
+            <input id="tn-link-text" type="text" placeholder="e.g. Shop now →">
+          </div>
+          <div class="field">
+            <label for="tn-link-url">Link Destination URL</label>
+            <input id="tn-link-url" type="text" placeholder="e.g. store.html">
+          </div>
+          <div class="field">
+            <label for="tn-visible">Banner Visibility</label>
+            <select id="tn-visible">
+              <option value="true">Show on all pages</option>
+              <option value="false">Hide banner</option>
+            </select>
+          </div>
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn-orange">Save Topnote Message</button>
+            <button type="button" class="btn-outline" id="tn-reset-btn">Reset Default</button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -359,6 +400,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     try {
       cachedProducts = await StoreData.loadProducts();
       cachedOrders = await StoreData.loadOrders();
+      var siteSettings = await StoreData.loadSiteSettings();
+      populateTopnoteForm(siteSettings);
       renderProducts();
       renderOrders();
       renderReport();
@@ -421,7 +464,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       document.querySelectorAll('.tab').forEach(function (t) {
         t.classList.toggle('active', t === btn);
       });
-      ['products', 'orders', 'reports'].forEach(function (name) {
+      ['products', 'orders', 'reports', 'settings'].forEach(function (name) {
         document.querySelector('#tab-' + name).classList.toggle('hidden-view', name !== target);
       });
       if (target === 'orders') renderOrders();
@@ -826,6 +869,64 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
   document.querySelector('#print-report-btn').addEventListener('click', function () {
     window.print();
+  });
+
+  // ---------------- TAB 4: TOPNOTE SETTINGS ----------------
+  function updateTopnotePreview() {
+    var txt = document.querySelector('#tn-text').value.trim();
+    var lTxt = document.querySelector('#tn-link-text').value.trim();
+    var vis = document.querySelector('#tn-visible').value === 'true';
+    var prev = document.querySelector('#topnote-preview');
+    var prevText = document.querySelector('#prev-text');
+    var prevLink = document.querySelector('#prev-link');
+    prev.style.opacity = vis ? '1' : '0.4';
+    prevText.textContent = txt || '(Empty message)';
+    if (lTxt) {
+      prevLink.textContent = lTxt;
+      prevLink.style.display = '';
+    } else {
+      prevLink.style.display = 'none';
+    }
+  }
+
+  function populateTopnoteForm(cfg) {
+    var s = Object.assign({}, StoreData.DEFAULT_SETTINGS, cfg || {});
+    document.querySelector('#tn-text').value = s.topnoteText || '';
+    document.querySelector('#tn-link-text').value = s.topnoteLinkText || '';
+    document.querySelector('#tn-link-url').value = s.topnoteLinkUrl || 'store.html';
+    document.querySelector('#tn-visible').value = s.topnoteVisible === false ? 'false' : 'true';
+    updateTopnotePreview();
+  }
+
+  ['#tn-text', '#tn-link-text', '#tn-link-url', '#tn-visible'].forEach(function (sel) {
+    document.querySelector(sel).addEventListener('input', updateTopnotePreview);
+    document.querySelector(sel).addEventListener('change', updateTopnotePreview);
+  });
+
+  document.querySelector('#topnote-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var next = {
+      topnoteText: document.querySelector('#tn-text').value.trim(),
+      topnoteLinkText: document.querySelector('#tn-link-text').value.trim(),
+      topnoteLinkUrl: document.querySelector('#tn-link-url').value.trim() || 'store.html',
+      topnoteVisible: document.querySelector('#tn-visible').value === 'true',
+    };
+    try {
+      await StoreData.saveSiteSettings(next);
+      toast('Topnote saved across all pages');
+    } catch (err) {
+      toast('Save failed (check Firestore rules for settings): ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#tn-reset-btn').addEventListener('click', async function () {
+    try {
+      var def = await StoreData.saveSiteSettings(StoreData.DEFAULT_SETTINGS);
+      populateTopnoteForm(def);
+      toast('Topnote reset to default');
+    } catch (err) {
+      toast('Reset failed: ' + (err && err.message ? err.message : err));
+    }
   });
 })();
 </script>

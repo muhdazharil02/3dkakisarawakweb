@@ -1,4 +1,41 @@
-/* Shared unified navbar across all 3DKaki Sarawak pages */
+/* Shared unified topnote & navbar across all 3DKaki Sarawak pages */
+.topnote {
+  min-height: 34px;
+  padding: 6px 14px;
+  background: #f97316;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.topnote.is-hidden {
+  display: none !important;
+}
+
+.topnote a.topnote-link {
+  color: #000000;
+  background: #ffffff;
+  padding: 2px 9px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnote a.topnote-link:hover {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
 header.nav {
   height: 64px;
   position: sticky;

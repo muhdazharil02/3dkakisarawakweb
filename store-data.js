@@ -11,6 +11,14 @@
   var PRODUCTS_KEY = '3dkaki-products';
   var ORDERS_KEY = '3dkaki-orders';
   var INQUIRIES_KEY = '3dkaki-inquiries';
+  var SETTINGS_KEY = '3dkaki-site-settings';
+
+  StoreData.DEFAULT_SETTINGS = {
+    topnoteText: 'Kuching Self-Pickup FREE · Bus Asia Cargo & GDEX available',
+    topnoteLinkText: 'Shop now →',
+    topnoteLinkUrl: 'store.html',
+    topnoteVisible: true,
+  };
 
   StoreData.DEFAULT_PRODUCTS = [
     { id: 'a2l', sortOrder: 1, name: 'Bambu Lab A2L', category: '3D Printers', price: 2099, desc: 'The Mega-Size 3D Printer for Everyone', tag: 'New', image: 'assets/a2l/1.png', active: true },
@@ -255,5 +263,45 @@
       localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
     } catch (e) {}
     return record;
+  };
+
+  StoreData.getSiteSettings = function () {
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return Object.assign({}, StoreData.DEFAULT_SETTINGS);
+      return Object.assign({}, StoreData.DEFAULT_SETTINGS, JSON.parse(raw) || {});
+    } catch (e) {
+      return Object.assign({}, StoreData.DEFAULT_SETTINGS);
+    }
+  };
+
+  StoreData.loadSiteSettings = async function () {
+    var db = getDb();
+    if (!db) return StoreData.getSiteSettings();
+    try {
+      var doc = await db.collection('settings').doc('site').get();
+      if (!doc.exists) return StoreData.getSiteSettings();
+      var merged = Object.assign({}, StoreData.DEFAULT_SETTINGS, doc.data() || {});
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+      } catch (e) {}
+      return merged;
+    } catch (err) {
+      return StoreData.getSiteSettings();
+    }
+  };
+
+  StoreData.saveSiteSettings = async function (settings) {
+    var next = Object.assign({}, StoreData.DEFAULT_SETTINGS, settings || {}, {
+      updatedAt: new Date().toISOString(),
+    });
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('site').set(next, { merge: true });
+    }
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+    } catch (e) {}
+    return next;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
