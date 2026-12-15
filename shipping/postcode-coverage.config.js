@@ -23,8 +23,9 @@
   Shipping.BUSINESS_CONFIG = {
     storeName: '3DKaki Sarawak',
     pickupLocation: '3DKaki Sarawak Store, Kuching, Sarawak',
-    whatsappNumber: '60128883352', // Local test business WhatsApp number (international format, no +)
-    supportEmail: 'hello@3dkaki.com',
+    contactPhone: '018-2868038',
+    whatsappNumber: '60182868038',
+    supportEmail: '3dkakisarawak@gmail.com',
   };
 
   /**

@@ -87,6 +87,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   .panel{border:1px solid #ccc;box-shadow:none}
 }
 </style>
+<link rel="stylesheet" href="filament.css">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -136,8 +137,11 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
   <nav class="tabs" aria-label="Admin sections">
     <button type="button" class="tab active" data-tab="products">Manage Products</button>
+    <button type="button" class="tab" data-tab="filaments">Filament Stock</button>
     <button type="button" class="tab" data-tab="orders">Check Orders (<span id="orders-tab-count">0</span>)</button>
     <button type="button" class="tab" data-tab="reports">Generate Report</button>
+    <button type="button" class="tab" data-tab="hero">Hero Section</button>
+    <button type="button" class="tab" data-tab="pages">Terms &amp; Company</button>
     <button type="button" class="tab" data-tab="settings">Topnote Banner</button>
   </nav>
 
@@ -325,6 +329,130 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         </form>
       </div>
     </section>
+
+    <!-- TAB 5: HERO SECTION MANAGER -->
+    <section id="tab-hero" class="hidden-view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="hero-form-title" style="margin:0">Add Hero Slide</h2>
+          <button type="button" class="btn-outline" id="hero-cancel-edit" style="display:none">Cancel Edit</button>
+        </div>
+        <p style="margin:-6px 0 14px;font-size:13px;color:#333">Add, edit, reorder, or remove homepage hero banner slides on <strong>index.html</strong>. Changes sync live via Firebase Firestore.</p>
+        <form id="hero-form" class="form-grid">
+          <input type="hidden" id="hero-edit-idx" value="-1">
+          <div class="field"><label for="hero-eyebrow">Eyebrow Label</label><input id="hero-eyebrow" type="text" placeholder="e.g. Made for makers in Sarawak"></div>
+          <div class="field"><label for="hero-title">Headline Title *</label><input id="hero-title" type="text" required placeholder="e.g. Make it real."></div>
+          <div class="field"><label for="hero-image">Background Image Path / URL *</label><input id="hero-image" type="text" required placeholder="assets/home-carousel/bambu-a1-pc.jpg"></div>
+          <div class="field full"><label for="hero-sub">Subtitle</label><input id="hero-sub" type="text" placeholder="e.g. Your next big idea starts with the right tools."></div>
+          <div class="field"><label for="hero-shop-url">Shop Now Button URL</label><input id="hero-shop-url" type="text" placeholder="store.html?category=3D%20Printers#products"></div>
+          <div class="field"><label for="hero-learn-url">Learn More Button URL</label><input id="hero-learn-url" type="text" placeholder="a-series.html"></div>
+          <div class="field">
+            <label for="hero-dark">Text Contrast Overlay</label>
+            <select id="hero-dark">
+              <option value="false">Light Overlay (Black Text)</option>
+              <option value="true">Dark Overlay (White Text)</option>
+            </select>
+          </div>
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn-orange">Save Hero Slide</button>
+            <button type="button" class="btn-outline" id="hero-reset-btn">Reset Default Slides</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">Active Hero Slides (<span id="hero-count">0</span>)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Preview</th><th>Title &amp; Copy</th><th>Links</th><th>Theme</th><th>Actions</th></tr></thead>
+            <tbody id="hero-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: FILAMENT COLOR STOCK -->
+    <section id="tab-filaments" class="hidden-view">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 style="margin:0">Filament Color Stock Manager (PLA, PETG, ABS/ASA, TPU)</h2>
+            <p style="margin:4px 0 0;font-size:12.5px;color:#333">Click any color swatch below to toggle <strong>In Stock</strong> vs <strong>Out of Stock (Crossed Out)</strong>, then click <strong>Save Stock Changes</strong>.</p>
+          </div>
+          <div class="toolbar" style="margin:0">
+            <select id="adm-fil-family">
+              <option value="All">All Families</option>
+              <option value="PLA">PLA</option>
+              <option value="PETG">PETG</option>
+              <option value="ABS / ASA">ABS / ASA</option>
+              <option value="TPU">TPU</option>
+            </select>
+            <input id="adm-fil-search" type="search" placeholder="Filter type or color…">
+            <button type="button" class="btn-orange" id="save-fil-stock-btn">Save Stock Changes</button>
+          </div>
+        </div>
+        <div id="adm-fil-list" style="display:grid;gap:14px"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: TERMS & POLICIES / COMPANY PAGES -->
+    <section id="tab-pages" class="hidden-view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="page-form-title" style="margin:0">Add or Edit Footer Tab ("Terms &amp; Policies" / "Company")</h2>
+          <button type="button" class="btn-outline" id="page-cancel-edit" style="display:none">Cancel Edit</button>
+        </div>
+        <p style="margin:-6px 0 14px;font-size:13px;color:#333">Edit any existing tab or add new custom pages under <strong>Terms &amp; Policies</strong> or <strong>Company</strong>. Footer links update automatically across all customer pages.</p>
+        <form id="page-form" class="form-grid">
+          <input type="hidden" id="page-edit-idx" value="-1">
+          <div class="field">
+            <label for="pg-group">Footer Column *</label>
+            <select id="pg-group" required>
+              <option value="terms">Terms &amp; Policies</option>
+              <option value="company">Company</option>
+            </select>
+          </div>
+          <div class="field"><label for="pg-label">Footer Tab Label *</label><input id="pg-label" type="text" required placeholder="e.g. Warranty Policy"></div>
+          <div class="field">
+            <label for="pg-visible">Visibility in Footer</label>
+            <select id="pg-visible">
+              <option value="true">Visible</option>
+              <option value="false">Hidden</option>
+            </select>
+          </div>
+          <div class="field"><label for="pg-title">Page Heading *</label><input id="pg-title" type="text" required placeholder="e.g. Warranty &amp; Service Policy"></div>
+          <div class="field"><label for="pg-subtitle">Page Subtitle</label><input id="pg-subtitle" type="text" placeholder="Short intro shown at top of page"></div>
+          <div class="field"><label for="pg-url">Page File / URL (leave blank for auto custom page)</label><input id="pg-url" type="text" placeholder="Auto: info.html?slug=..."></div>
+          <div class="field full">
+            <label for="pg-content">Page Content (HTML or plain text — for existing built-in pages, leave blank to keep default layout, or enter custom text to override)</label>
+            <textarea id="pg-content" rows="5" placeholder="<h2>Section Heading</h2><p>Write your policy or company info here...</p>"></textarea>
+          </div>
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn-orange">Save Tab &amp; Page</button>
+            <button type="button" class="btn-outline" id="page-reset-btn">Reset Default Tabs</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">Configured Footer Tabs (<span id="pages-count">0</span>)</h2>
+          <select id="pg-filter-group">
+            <option value="All">All Groups</option>
+            <option value="terms">Terms &amp; Policies</option>
+            <option value="company">Company</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Group</th><th>Footer Label</th><th>Page URL</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="pages-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -335,6 +463,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="store-data.js"></script>
+<script src="filament-data.js"></script>
 <script src="admin-auth.js"></script>
 <script>
 (function () {
@@ -343,6 +472,9 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   var ORDER_STATUSES = ['Pending', 'Confirmed', 'Ready for Pickup', 'Shipped', 'Completed', 'Cancelled'];
   var cachedProducts = [];
   var cachedOrders = [];
+  var cachedHeroSlides = [];
+  var cachedFilamentStock = {};
+  var cachedPages = [];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -400,11 +532,17 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     try {
       cachedProducts = await StoreData.loadProducts();
       cachedOrders = await StoreData.loadOrders();
+      cachedHeroSlides = await StoreData.loadHeroSlides();
+      cachedFilamentStock = await StoreData.loadFilamentStock();
+      cachedPages = await StoreData.loadSitePages();
       var siteSettings = await StoreData.loadSiteSettings();
       populateTopnoteForm(siteSettings);
       renderProducts();
       renderOrders();
       renderReport();
+      renderHeroTable();
+      renderFilamentStockManager();
+      renderPagesTable();
     } catch (err) {
       toast('Error loading data: ' + (err && err.message ? err.message : err));
     }
@@ -464,11 +602,14 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       document.querySelectorAll('.tab').forEach(function (t) {
         t.classList.toggle('active', t === btn);
       });
-      ['products', 'orders', 'reports', 'settings'].forEach(function (name) {
+      ['products', 'filaments', 'orders', 'reports', 'hero', 'pages', 'settings'].forEach(function (name) {
         document.querySelector('#tab-' + name).classList.toggle('hidden-view', name !== target);
       });
       if (target === 'orders') renderOrders();
       if (target === 'reports') renderReport();
+      if (target === 'hero') renderHeroTable();
+      if (target === 'filaments') renderFilamentStockManager();
+      if (target === 'pages') renderPagesTable();
     });
   });
 
@@ -928,6 +1069,353 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       toast('Reset failed: ' + (err && err.message ? err.message : err));
     }
   });
+
+  // ---------------- TAB 5: HERO SECTION MANAGER ----------------
+  var heroForm = document.querySelector('#hero-form');
+  var heroEditIdx = document.querySelector('#hero-edit-idx');
+  var heroFormTitle = document.querySelector('#hero-form-title');
+  var heroCancelBtn = document.querySelector('#hero-cancel-edit');
+
+  function resetHeroForm() {
+    heroForm.reset();
+    heroEditIdx.value = '-1';
+    heroFormTitle.textContent = 'Add Hero Slide';
+    heroCancelBtn.style.display = 'none';
+  }
+
+  heroCancelBtn.addEventListener('click', resetHeroForm);
+
+  heroForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var idx = Number(heroEditIdx.value);
+    var slide = {
+      eyebrow: document.querySelector('#hero-eyebrow').value.trim(),
+      title: document.querySelector('#hero-title').value.trim(),
+      sub: document.querySelector('#hero-sub').value.trim(),
+      image: document.querySelector('#hero-image').value.trim(),
+      pos: 'center 50%',
+      dark: document.querySelector('#hero-dark').value === 'true',
+      categoryUrl: document.querySelector('#hero-shop-url').value.trim() || 'store.html',
+      learnUrl: document.querySelector('#hero-learn-url').value.trim() || 'store.html',
+    };
+    var next = cachedHeroSlides.slice();
+    if (idx >= 0 && next[idx]) next[idx] = slide;
+    else next.push(slide);
+    try {
+      cachedHeroSlides = await StoreData.saveHeroSlides(next);
+      resetHeroForm();
+      renderHeroTable();
+      toast(idx >= 0 ? 'Hero slide updated' : 'Hero slide added');
+    } catch (err) {
+      toast('Save failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#hero-reset-btn').addEventListener('click', async function () {
+    try {
+      cachedHeroSlides = await StoreData.saveHeroSlides(StoreData.DEFAULT_HERO_SLIDES.slice());
+      resetHeroForm();
+      renderHeroTable();
+      toast('Hero slides reset to default');
+    } catch (err) {
+      toast('Reset failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  function renderHeroTable() {
+    document.querySelector('#hero-count').textContent = String(cachedHeroSlides.length);
+    document.querySelector('#hero-tbody').innerHTML =
+      cachedHeroSlides
+        .map(function (s, i) {
+          return (
+            '<tr>' +
+            '<td><strong>' + (i + 1) + '</strong></td>' +
+            '<td><img class="prod-thumb" style="width:78px;height:44px;object-fit:cover" src="' + esc(s.image) + '" alt=""></td>' +
+            '<td><div style="font-size:10.5px;color:#ea580c;font-weight:700">' + esc(s.eyebrow || '') + '</div><strong>' + esc(s.title) + '</strong><div style="font-size:11.5px;color:#444">' + esc(s.sub || '') + '</div></td>' +
+            '<td style="font-size:11px">Shop: ' + esc(s.categoryUrl || '-') + '<br>Learn: ' + esc(s.learnUrl || '-') + '</td>' +
+            '<td><span class="pill-tag">' + (s.dark ? 'Dark Overlay' : 'Light Overlay') + '</span></td>' +
+            '<td style="white-space:nowrap">' +
+            '  <button type="button" class="btn-outline" data-hero-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>↑</button> ' +
+            '  <button type="button" class="btn-outline" data-hero-down="' + i + '"' + (i === cachedHeroSlides.length - 1 ? ' disabled' : '') + '>↓</button> ' +
+            '  <button type="button" class="btn-outline" data-hero-edit="' + i + '">Edit</button> ' +
+            '  <button type="button" class="btn-danger" data-hero-del="' + i + '">Remove</button>' +
+            '</td>' +
+            '</tr>'
+          );
+        })
+        .join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:#555">No hero slides (hero section hidden on homepage). Add one above or click Reset Default Slides.</td></tr>';
+
+    document.querySelectorAll('[data-hero-edit]').forEach(function (b) {
+      b.onclick = function () {
+        var i = Number(b.dataset.heroEdit);
+        var s = cachedHeroSlides[i];
+        if (!s) return;
+        heroEditIdx.value = String(i);
+        heroFormTitle.textContent = 'Edit Hero Slide #' + (i + 1);
+        heroCancelBtn.style.display = 'inline-block';
+        document.querySelector('#hero-eyebrow').value = s.eyebrow || '';
+        document.querySelector('#hero-title').value = s.title || '';
+        document.querySelector('#hero-sub').value = s.sub || '';
+        document.querySelector('#hero-image').value = s.image || '';
+        document.querySelector('#hero-shop-url').value = s.categoryUrl || '';
+        document.querySelector('#hero-learn-url').value = s.learnUrl || '';
+        document.querySelector('#hero-dark').value = s.dark ? 'true' : 'false';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    document.querySelectorAll('[data-hero-del]').forEach(function (b) {
+      b.onclick = async function () {
+        var next = cachedHeroSlides.slice();
+        next.splice(Number(b.dataset.heroDel), 1);
+        try {
+          cachedHeroSlides = await StoreData.saveHeroSlides(next);
+          renderHeroTable();
+          toast('Hero slide removed');
+        } catch (err) {
+          toast('Remove failed: ' + (err && err.message ? err.message : err));
+        }
+      };
+    });
+
+    document.querySelectorAll('[data-hero-up]').forEach(function (b) {
+      b.onclick = async function () {
+        var i = Number(b.dataset.heroUp);
+        if (i <= 0) return;
+        var next = cachedHeroSlides.slice();
+        var tmp = next[i - 1]; next[i - 1] = next[i]; next[i] = tmp;
+        cachedHeroSlides = await StoreData.saveHeroSlides(next);
+        renderHeroTable();
+      };
+    });
+
+    document.querySelectorAll('[data-hero-down]').forEach(function (b) {
+      b.onclick = async function () {
+        var i = Number(b.dataset.heroDown);
+        if (i >= cachedHeroSlides.length - 1) return;
+        var next = cachedHeroSlides.slice();
+        var tmp = next[i + 1]; next[i + 1] = next[i]; next[i] = tmp;
+        cachedHeroSlides = await StoreData.saveHeroSlides(next);
+        renderHeroTable();
+      };
+    });
+  }
+
+  // ---------------- TAB 6: FILAMENT COLOR STOCK ----------------
+  document.querySelector('#adm-fil-family').addEventListener('change', renderFilamentStockManager);
+  document.querySelector('#adm-fil-search').addEventListener('input', renderFilamentStockManager);
+
+  document.querySelector('#save-fil-stock-btn').addEventListener('click', async function () {
+    try {
+      await StoreData.saveFilamentStock(cachedFilamentStock);
+      toast('Filament color stock saved live to Firebase');
+    } catch (err) {
+      toast('Save failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  function renderFilamentStockManager() {
+    var fam = document.querySelector('#adm-fil-family').value;
+    var q = (document.querySelector('#adm-fil-search').value || '').trim().toLowerCase();
+    var wrap = document.querySelector('#adm-fil-list');
+
+    var list = FilamentCatalog.FILAMENTS.filter(function (fil) {
+      if (fam !== 'All' && fil.family !== fam) return false;
+      if (q) {
+        var hay = (fil.name + ' ' + fil.family + ' ' + fil.colors.map(function (c) { return c.name; }).join(' ')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    wrap.innerHTML = list.map(function (fil) {
+      var inCount = fil.colors.filter(function (c) {
+        return FilamentCatalog.isColorInStock(fil.id, c, cachedFilamentStock);
+      }).length;
+      var chips = fil.colors.map(function (c) {
+        var ok = FilamentCatalog.isColorInStock(fil.id, c, cachedFilamentStock);
+        return (
+          '<button type="button" data-toggle-fil="' + esc(fil.id) + '" data-toggle-col="' + esc(c.id) + '" ' +
+          'style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;border:1px solid ' + (ok ? '#fed7aa' : '#fca5a5') + ';background:' + (ok ? '#fff' : '#fef2f2') + ';cursor:pointer;font-size:11.5px;color:#000;' + (ok ? '' : 'text-decoration:line-through;opacity:.75') + '">' +
+          '<span class="fil-swatch ' + (ok ? '' : 'oos') + '" style="background:' + esc(c.hex) + ';width:16px;height:16px;pointer-events:none"></span>' +
+          esc(c.name) +
+          '</button>'
+        );
+      }).join('');
+
+      return (
+        '<div style="border:1px solid #fed7aa;border-radius:6px;padding:14px;background:#fff">' +
+        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
+        '    <div><span class="pill-tag">' + esc(fil.family) + '</span> <strong style="font-size:15px;margin-left:6px">' + esc(fil.name) + '</strong> <span style="font-size:12px;color:#555">(' + inCount + '/' + fil.colors.length + ' in stock)</span></div>' +
+        '    <div style="display:flex;gap:6px">' +
+        '      <button type="button" class="btn-outline" style="padding:5px 9px;font-size:11px" data-fil-all-in="' + esc(fil.id) + '">All In Stock</button>' +
+        '      <button type="button" class="btn-danger" style="padding:5px 9px;font-size:11px" data-fil-all-out="' + esc(fil.id) + '">All Out</button>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div style="display:flex;flex-wrap:wrap;gap:6px">' + chips + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    wrap.querySelectorAll('[data-toggle-fil]').forEach(function (b) {
+      b.onclick = function () {
+        var fId = b.dataset.toggleFil;
+        var cId = b.dataset.toggleCol;
+        var fil = FilamentCatalog.findById(fId);
+        var col = fil && fil.colors.find(function (x) { return x.id === cId; });
+        if (!col) return;
+        var cur = FilamentCatalog.isColorInStock(fId, col, cachedFilamentStock);
+        cachedFilamentStock[FilamentCatalog.colorKey(fId, cId)] = !cur;
+        renderFilamentStockManager();
+      };
+    });
+
+    wrap.querySelectorAll('[data-fil-all-in]').forEach(function (b) {
+      b.onclick = function () {
+        var fil = FilamentCatalog.findById(b.dataset.filAllIn);
+        if (!fil) return;
+        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = true; });
+        renderFilamentStockManager();
+      };
+    });
+
+    wrap.querySelectorAll('[data-fil-all-out]').forEach(function (b) {
+      b.onclick = function () {
+        var fil = FilamentCatalog.findById(b.dataset.filAllOut);
+        if (!fil) return;
+        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = false; });
+        renderFilamentStockManager();
+      };
+    });
+  }
+
+  // ---------------- TAB 7: TERMS & POLICIES / COMPANY PAGES ----------------
+  var pageForm = document.querySelector('#page-form');
+  var pageEditIdx = document.querySelector('#page-edit-idx');
+  var pageFormTitle = document.querySelector('#page-form-title');
+  var pageCancelBtn = document.querySelector('#page-cancel-edit');
+
+  function resetPageForm() {
+    pageForm.reset();
+    pageEditIdx.value = '-1';
+    pageFormTitle.textContent = 'Add or Edit Footer Tab ("Terms & Policies" / "Company")';
+    pageCancelBtn.style.display = 'none';
+  }
+
+  pageCancelBtn.addEventListener('click', resetPageForm);
+  document.querySelector('#pg-filter-group').addEventListener('change', renderPagesTable);
+
+  pageForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var idx = Number(pageEditIdx.value);
+    var existing = idx >= 0 ? cachedPages[idx] : null;
+    var group = document.querySelector('#pg-group').value;
+    var label = document.querySelector('#pg-label').value.trim();
+    var title = document.querySelector('#pg-title').value.trim();
+    var subtitle = document.querySelector('#pg-subtitle').value.trim();
+    var rawUrl = document.querySelector('#pg-url').value.trim();
+    var content = document.querySelector('#pg-content').value.trim();
+    var visible = document.querySelector('#pg-visible').value === 'true';
+    var slug = existing && existing.slug
+      ? existing.slug
+      : label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3);
+
+    var url = rawUrl || (existing && existing.url ? existing.url : ('info.html?slug=' + encodeURIComponent(slug)));
+    var item = {
+      slug: slug,
+      group: group,
+      label: label,
+      url: url,
+      title: title,
+      subtitle: subtitle,
+      content: content,
+      visible: visible,
+      customOverride: !!content,
+    };
+
+    var next = cachedPages.slice();
+    if (idx >= 0 && next[idx]) next[idx] = item;
+    else next.push(item);
+
+    try {
+      cachedPages = await StoreData.saveSitePages(next);
+      resetPageForm();
+      renderPagesTable();
+      toast(idx >= 0 ? 'Footer tab & page updated' : 'New footer tab added');
+    } catch (err) {
+      toast('Save failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#page-reset-btn').addEventListener('click', async function () {
+    try {
+      cachedPages = await StoreData.saveSitePages(StoreData.DEFAULT_FOOTER_PAGES.slice());
+      resetPageForm();
+      renderPagesTable();
+      toast('Footer tabs reset to defaults');
+    } catch (err) {
+      toast('Reset failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  function renderPagesTable() {
+    var filterGroup = document.querySelector('#pg-filter-group').value;
+    var rows = cachedPages
+      .map(function (p, i) { return { p: p, i: i }; })
+      .filter(function (row) { return filterGroup === 'All' || row.p.group === filterGroup; });
+
+    document.querySelector('#pages-count').textContent = String(rows.length);
+    document.querySelector('#pages-tbody').innerHTML =
+      rows.map(function (row) {
+        var p = row.p;
+        var grpName = p.group === 'terms' ? 'Terms & Policies' : 'Company';
+        return (
+          '<tr>' +
+          '<td><span class="pill-tag">' + grpName + '</span></td>' +
+          '<td><strong>' + esc(p.label) + '</strong><div style="font-size:11px;color:#444">' + esc(p.title || '') + '</div></td>' +
+          '<td><a href="' + esc(p.url) + '" target="_blank" style="color:#ea580c;font-weight:600">' + esc(p.url) + '</a></td>' +
+          '<td><span class="pill-tag ' + (p.visible === false ? 'hidden' : '') + '">' + (p.visible === false ? 'Hidden' : 'Visible') + '</span></td>' +
+          '<td style="white-space:nowrap">' +
+          '  <button type="button" class="btn-outline" data-pg-edit="' + row.i + '">Edit</button> ' +
+          '  <button type="button" class="btn-danger" data-pg-del="' + row.i + '">Remove</button>' +
+          '</td>' +
+          '</tr>'
+        );
+      }).join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;color:#555">No footer tabs configured.</td></tr>';
+
+    document.querySelectorAll('[data-pg-edit]').forEach(function (b) {
+      b.onclick = function () {
+        var i = Number(b.dataset.pgEdit);
+        var p = cachedPages[i];
+        if (!p) return;
+        pageEditIdx.value = String(i);
+        pageFormTitle.textContent = 'Edit Tab: ' + p.label;
+        pageCancelBtn.style.display = 'inline-block';
+        document.querySelector('#pg-group').value = p.group || 'terms';
+        document.querySelector('#pg-label').value = p.label || '';
+        document.querySelector('#pg-title').value = p.title || '';
+        document.querySelector('#pg-subtitle').value = p.subtitle || '';
+        document.querySelector('#pg-url').value = p.url || '';
+        document.querySelector('#pg-content').value = p.content || '';
+        document.querySelector('#pg-visible').value = p.visible === false ? 'false' : 'true';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    document.querySelectorAll('[data-pg-del]').forEach(function (b) {
+      b.onclick = async function () {
+        var next = cachedPages.slice();
+        next.splice(Number(b.dataset.pgDel), 1);
+        try {
+          cachedPages = await StoreData.saveSitePages(next);
+          renderPagesTable();
+          toast('Footer tab removed');
+        } catch (err) {
+          toast('Remove failed: ' + (err && err.message ? err.message : err));
+        }
+      };
+    });
+  }
 })();
 </script>
 </body>

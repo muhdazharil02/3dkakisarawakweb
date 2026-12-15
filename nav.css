@@ -214,7 +214,48 @@ header.nav .navtools button:hover {
 
 header.nav .navtools .cartbtn {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #000000;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+header.nav .navtools .cartbtn:hover {
+  background: #ffedd5;
+  border-color: #f97316;
+  color: #ea580c;
+}
+
+header.nav .navtools .cartbtn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+header.nav .navtools .cartbtn #cart-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 header.nav .navtools .pill {

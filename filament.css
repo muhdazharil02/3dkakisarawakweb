@@ -1,0 +1,487 @@
+/* Bambu Lab-Inspired Filament Storefront & Color Picker Modal Styles
+   White & Orange Theme with Black Text */
+.fil-hero {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  border-bottom: 1px solid #fed7aa;
+  padding: 40px 6% 28px;
+}
+
+.fil-hero-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.fil-hero h1 {
+  font: 800 clamp(28px, 3.8vw, 44px) Manrope, sans-serif;
+  letter-spacing: -1.3px;
+  margin: 10px 0 8px;
+  color: #000000;
+}
+
+.fil-hero p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #222222;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.fil-controls-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 6% 10px;
+}
+
+.fil-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.fil-tab {
+  border: 1.5px solid #fed7aa;
+  background: #ffffff;
+  color: #000000;
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fil-tab:hover,
+.fil-tab.active {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+.fil-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.fil-search {
+  flex: 1;
+  min-width: 220px;
+  max-width: 420px;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: #000000;
+  background: #ffffff;
+}
+
+.fil-search:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.fil-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #222222;
+}
+
+.fil-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fil-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #000000;
+  cursor: pointer;
+}
+
+.fil-grid {
+  max-width: 1360px;
+  margin: 0 auto 72px;
+  padding: 10px 6% 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fil-card {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fil-card:hover {
+  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.12);
+  transform: translateY(-2px);
+}
+
+.fil-stage {
+  position: relative;
+  height: 230px;
+  background: #fff7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #f5e5d5;
+}
+
+.fil-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.fil-stage-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ffffff;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.fil-stock-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 99px;
+}
+
+.fil-stock-pill.in {
+  background: #ffffff;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.fil-stock-pill.out {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.fil-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fil-family {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #ea580c;
+  margin-bottom: 4px;
+}
+
+.fil-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.fil-title-row h2 {
+  font: 800 18px Manrope, sans-serif;
+  margin: 0;
+  color: #000000;
+}
+
+.fil-price {
+  font: 800 16px Manrope, sans-serif;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.fil-desc {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.5;
+  margin: 6px 0 10px;
+}
+
+.fil-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.fil-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #fff7ed;
+  color: #000000;
+  border: 1px solid #fed7aa;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.fil-selected-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.fil-selected-row .oos-text {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.fil-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.fil-swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #d4d4d4;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.fil-swatch:hover {
+  transform: scale(1.12);
+}
+
+.fil-swatch.selected {
+  border-color: #f97316;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #f97316;
+  transform: scale(1.08);
+}
+
+/* Crossed-out style for Out-of-Stock colors (always clearly visible!) */
+.fil-swatch.oos {
+  opacity: 0.55;
+  border-color: #ef4444;
+}
+
+.fil-swatch.oos::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    -45deg,
+    transparent 42%,
+    #dc2626 42%,
+    #dc2626 58%,
+    transparent 58%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fil-swatch.oos.selected {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #dc2626;
+}
+
+.fil-variants {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.fil-variant-btn {
+  flex: 1;
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  color: #000000;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fil-variant-btn.active {
+  background: #fff7ed;
+  border-color: #f97316;
+  color: #ea580c;
+}
+
+.fil-buy-row {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fil-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fil-qty button {
+  border: 0;
+  background: #fff7ed;
+  color: #000000;
+  width: 28px;
+  height: 36px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fil-qty span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.fil-add-btn {
+  flex: 1;
+  border: 0;
+  background: #f97316;
+  color: #ffffff;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fil-add-btn:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.fil-add-btn:disabled {
+  background: #e5e5e5;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+/* Color Picker Modal (used on store.html when adding filament to cart) */
+.fil-modal-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.fil-modal-shade.open {
+  display: flex;
+}
+
+.fil-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 2px solid #f97316;
+  border-radius: 8px;
+  padding: 20px;
+  color: #000000;
+}
+
+.fil-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #fed7aa;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.fil-modal-head h3 {
+  font: 800 18px Manrope, sans-serif;
+  margin: 0;
+  color: #000000;
+}
+
+.fil-modal-close {
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  color: #000000;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.fil-modal-preview {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.fil-modal-preview img {
+  width: 110px;
+  height: 96px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+  .fil-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .fil-grid {
+    grid-template-columns: 1fr;
+    padding: 8px 14px 0;
+  }
+  .fil-controls-wrap,
+  .fil-hero {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

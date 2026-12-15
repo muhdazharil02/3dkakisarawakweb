@@ -83,7 +83,7 @@
    * Returns a wa.me URL for GDEX manual shipping.
    */
   Shipping.getGdexWhatsAppUrl = function (opts) {
-    var number = (Shipping.BUSINESS_CONFIG && Shipping.BUSINESS_CONFIG.whatsappNumber) || '60128883352';
+    var number = (Shipping.BUSINESS_CONFIG && Shipping.BUSINESS_CONFIG.whatsappNumber) || '60182868038';
     var message = Shipping.buildGdexWhatsAppMessage(opts || {});
     return 'https://wa.me/' + encodeURIComponent(number) + '?text=' + encodeURIComponent(message);
   };
@@ -92,7 +92,7 @@
    * Returns a wa.me URL for Kuching local delivery inquiries.
    */
   Shipping.getKuchingDeliveryWhatsAppUrl = function (opts) {
-    var number = (Shipping.BUSINESS_CONFIG && Shipping.BUSINESS_CONFIG.whatsappNumber) || '60128883352';
+    var number = (Shipping.BUSINESS_CONFIG && Shipping.BUSINESS_CONFIG.whatsappNumber) || '60182868038';
     var message = Shipping.buildKuchingDeliveryMessage(opts || {});
     return 'https://wa.me/' + encodeURIComponent(number) + '?text=' + encodeURIComponent(message);
   };

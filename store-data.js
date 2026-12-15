@@ -304,4 +304,123 @@
     } catch (e) {}
     return next;
   };
+
+  // ---------------- HERO SLIDES (settings/hero) ----------------
+  var HERO_KEY = '3dkaki-hero-slides';
+  StoreData.DEFAULT_HERO_SLIDES = [
+    { title: 'Make it real.', sub: 'Your next big idea starts with the right tools.', image: 'assets/home-carousel/bambu-a1-pc.jpg', eyebrow: 'Made for makers in Sarawak', pos: 'center 50%', dark: false, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'a-series.html' },
+    { title: 'Big ideas. Beautiful prints.', sub: 'Your creativity deserves a printer that can keep up.', image: 'assets/home-carousel/bambu-h2d-pc.jpg', eyebrow: 'Meet your new creative partner', pos: 'center 50%', dark: true, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'h-series.html' },
+    { title: 'Bambu Lab P2S', sub: 'The Icon, Redefined.', image: 'assets/home-carousel/bambu-p2s-pc.jpg', eyebrow: 'Flagship performance. Mid-range price.', pos: 'center 50%', dark: false, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'p-series.html' },
+    { title: 'Start making today.', sub: 'Easy to start. Impossible to put down.', image: 'assets/home-carousel/bambu-a1-mini-pc.jpeg', eyebrow: 'Your first print starts here', pos: 'center 50%', dark: true, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'a-series.html' },
+    { title: 'Bambu Lab P3C', sub: 'Bring H3C technology home.', image: 'assets/home-carousel/bambu-p3c.jpg', eyebrow: 'New generation printing', pos: 'center 50%', dark: false, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'p-series.html' },
+    { title: 'Bambu Lab H3C', sub: 'Tool changer. Game changer.', image: 'assets/home-carousel/bambu-h3c.jpg', eyebrow: 'A defining new generation', pos: 'center 50%', dark: true, categoryUrl: 'store.html?category=3D%20Printers#products', learnUrl: 'h-series.html' },
+    { title: 'Bambu Lab S1', sub: 'Easy in hand. Pro in every scan.', image: 'assets/home-carousel/bambu-s1.jpg', eyebrow: 'Meet the 3D scanner', pos: 'center 50%', dark: false, categoryUrl: 'store.html?category=Accessories#products', learnUrl: 's1-3d-scanner.html' },
+    { title: 'Bambu Lab R1', sub: 'Big job. Light work.', image: 'assets/home-carousel/bambu-r1.jpg', eyebrow: '55W CO₂ laser cutter & engraver', pos: 'center 50%', dark: true, categoryUrl: 'co2-laser.html', learnUrl: 'co2-laser.html' },
+  ];
+
+  StoreData.loadHeroSlides = async function () {
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('settings').doc('hero').get();
+        if (doc.exists && Array.isArray(doc.data().slides)) {
+          var s = doc.data().slides;
+          try { localStorage.setItem(HERO_KEY, JSON.stringify({ slides: s })); } catch (e) {}
+          return s;
+        }
+      } catch (e) {}
+    }
+    try {
+      var cached = JSON.parse(localStorage.getItem(HERO_KEY) || 'null');
+      if (cached && Array.isArray(cached.slides)) return cached.slides;
+    } catch (e) {}
+    return StoreData.DEFAULT_HERO_SLIDES.slice();
+  };
+
+  StoreData.saveHeroSlides = async function (slides) {
+    var payload = { slides: Array.isArray(slides) ? slides : [], updatedAt: new Date().toISOString() };
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('hero').set(payload);
+    }
+    try { localStorage.setItem(HERO_KEY, JSON.stringify(payload)); } catch (e) {}
+    return payload.slides;
+  };
+
+  // ---------------- FILAMENT COLOR STOCK (settings/filaments) ----------------
+  var FIL_STOCK_KEY = '3dkaki-filament-stock';
+
+  StoreData.loadFilamentStock = async function () {
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('settings').doc('filaments').get();
+        if (doc.exists && doc.data().stock && typeof doc.data().stock === 'object') {
+          var st = doc.data().stock;
+          try { localStorage.setItem(FIL_STOCK_KEY, JSON.stringify(st)); } catch (e) {}
+          return st;
+        }
+      } catch (e) {}
+    }
+    try {
+      return JSON.parse(localStorage.getItem(FIL_STOCK_KEY) || '{}') || {};
+    } catch (e) {
+      return {};
+    }
+  };
+
+  StoreData.saveFilamentStock = async function (stockMap) {
+    var payload = { stock: stockMap || {}, updatedAt: new Date().toISOString() };
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('filaments').set(payload);
+    }
+    try { localStorage.setItem(FIL_STOCK_KEY, JSON.stringify(payload.stock)); } catch (e) {}
+    return payload.stock;
+  };
+
+  // ---------------- TERMS & POLICIES + COMPANY PAGES (settings/pages) ----------------
+  var PAGES_KEY = '3dkaki-site-pages';
+  StoreData.DEFAULT_FOOTER_PAGES = [
+    { slug: 'return-refund-policy', group: 'terms', label: 'Return & Refund Policy', url: 'return-refund-policy.html', title: 'Return & Refund Policy', subtitle: '7-day return window and warranty support in Sarawak.', content: '', visible: true, customOverride: false },
+    { slug: 'shipping-policy', group: 'terms', label: 'Shipping Policy', url: 'shipping-policy.html', title: 'Shipping Policy', subtitle: 'Kuching Self-Pickup FREE, Bus Asia Cargo, and GDEX quotation.', content: '', visible: true, customOverride: false },
+    { slug: 'privacy-policy', group: 'terms', label: 'Privacy Policy', url: 'privacy-policy.html', title: 'Privacy Policy', subtitle: 'Malaysian PDPA-aligned handling of customer contact and order data.', content: '', visible: true, customOverride: false },
+    { slug: 'terms-of-service', group: 'terms', label: 'Terms of Service', url: 'terms-of-service.html', title: 'Terms of Service', subtitle: 'Terms governing purchases at 3DKaki Sarawak.', content: '', visible: true, customOverride: false },
+    { slug: 'contact-information', group: 'terms', label: 'Contact Information', url: 'contact-information.html', title: 'Contact Information', subtitle: 'Email: 3dkakisarawak@gmail.com · Phone / WhatsApp: 018-2868038', content: '', visible: true, customOverride: false },
+    { slug: 'about-us', group: 'company', label: 'About Us', url: 'about-us.html', title: 'About 3DKaki Sarawak', subtitle: 'Your local Sarawak partner for 3D printing and maker tools.', content: '', visible: true, customOverride: false },
+    { slug: 'contact-us', group: 'company', label: 'Contact Us', url: 'contact-us.html', title: 'Contact Us', subtitle: 'Reach our Kuching team via form, email, or WhatsApp.', content: '', visible: true, customOverride: false },
+    { slug: 'careers', group: 'company', label: 'Career with Us', url: 'careers.html', title: 'Career with Us', subtitle: 'Join the 3DKaki Sarawak team in Kuching.', content: '', visible: true, customOverride: false },
+    { slug: 'financing-options', group: 'company', label: 'Financing Options', url: 'financing-options.html', title: 'Financing Options', subtitle: 'Installment plans and corporate/education PO support.', content: '', visible: true, customOverride: false },
+    { slug: 'news-insights', group: 'company', label: 'News & Insights', url: 'news-insights.html', title: 'News & Insights', subtitle: 'Maker tips, product launches, and store announcements.', content: '', visible: true, customOverride: false },
+    { slug: 'kol-b2b-portal', group: 'company', label: '🤝 KOL & B2B Portal', url: 'kol-b2b-portal.html', title: '🤝 KOL & B2B Portal', subtitle: 'Creator collaborations and institutional/B2B procurement.', content: '', visible: true, customOverride: false },
+  ];
+
+  StoreData.loadSitePages = async function () {
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('settings').doc('pages').get();
+        if (doc.exists && Array.isArray(doc.data().items)) {
+          var items = doc.data().items;
+          try { localStorage.setItem(PAGES_KEY, JSON.stringify({ items: items })); } catch (e) {}
+          return items;
+        }
+      } catch (e) {}
+    }
+    try {
+      var cached = JSON.parse(localStorage.getItem(PAGES_KEY) || 'null');
+      if (cached && Array.isArray(cached.items)) return cached.items;
+    } catch (e) {}
+    return StoreData.DEFAULT_FOOTER_PAGES.slice();
+  };
+
+  StoreData.saveSitePages = async function (items) {
+    var payload = { items: Array.isArray(items) ? items : [], updatedAt: new Date().toISOString() };
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('pages').set(payload);
+    }
+    try { localStorage.setItem(PAGES_KEY, JSON.stringify(payload)); } catch (e) {}
+    return payload.items;
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

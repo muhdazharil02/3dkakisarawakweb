@@ -76,7 +76,7 @@
         'support for pla',
       ],
       patterns: [
-        /^bambu lab (pla basic|pla matte|pla silk\+|petg basic|abs|tpu 95a hf)\b/i,
+        /^bambu lab (pla|petg|abs|asa|tpu)\b/i,
         /\bfilament\b/i,
       ],
     },
