@@ -331,6 +331,7 @@ button,input,select{font:inherit}
         CustomerEmail: email,
         Postcode: result.postcode + ' (' + (result.locationLabel || '') + ')',
         ShippingMethod: result.methodLabel,
+        DeliveryAddress: address || '-',
         CollectionPoint: result.collectionDestination || '-',
         Items: items.map(function (it) { return it.qty + 'x ' + it.name; }).join(', '),
         Subtotal: fmt(result.subtotal),
@@ -349,13 +350,18 @@ button,input,select{font:inherit}
     }
 
     localStorage.setItem('3dkaki-cart', JSON.stringify({}));
+    localStorage.setItem('3dkaki-cart-prices', JSON.stringify({}));
     placeOrderBtn.textContent = 'Order Submitted (' + ref + ')';
 
+    var addrLine = address
+      ? '<div><strong>Delivery Address:</strong> ' + esc(address) + '</div>'
+      : '';
     var destLine = result.collectionDestination
       ? '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>'
       : '';
     var weightLine =
-      result.category === Shipping.CATEGORIES.BUS_ASIA_CARGO
+      result.category === Shipping.CATEGORIES.BUS_ASIA_CARGO ||
+      result.category === Shipping.CATEGORIES.GDEX_DOORSTEP
         ? '<div><strong>Total Shipment Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>'
         : '';
 
@@ -365,6 +371,7 @@ button,input,select{font:inherit}
       '  <p style="margin:0 0 8px">Thank you, <strong>' + esc(name) + '</strong>! We will contact you via <strong>' + esc(phone) + '</strong> or <strong>' + esc(email) + '</strong> to confirm your order.</p>' +
       '  <div><strong>Postcode:</strong> ' + esc(result.postcode) + ' (' + esc(result.locationLabel) + ')</div>' +
       '  <div><strong>Shipping Method:</strong> ' + esc(result.methodLabel) + '</div>' +
+      addrLine +
       destLine +
       weightLine +
       '  <div><strong>Shipping Fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
