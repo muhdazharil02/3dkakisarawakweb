@@ -473,4 +473,55 @@
     try { localStorage.setItem(PAGES_KEY, JSON.stringify(payload)); } catch (e) {}
     return payload.items;
   };
+
+  // ---------------- SHIPPING POSTCODES & GDEX LIGHT RULES (settings/shipping) ----------------
+  var SHIPPING_CFG_KEY = '3dkaki-shipping-config';
+
+  StoreData.loadShippingConfig = async function () {
+    var fallback = {
+      postcodes: (global.Shipping && global.Shipping.DEFAULT_POSTCODE_COVERAGE) ? Object.assign({}, global.Shipping.DEFAULT_POSTCODE_COVERAGE) : {},
+      gdexLight: (global.Shipping && global.Shipping.DEFAULT_GDEX_LIGHT_RULES) ? Object.assign({}, global.Shipping.DEFAULT_GDEX_LIGHT_RULES) : { enabled: true, maxWeightKg: 5, baseWeightKg: 2, baseFee: 12, extraPerKgFee: 4 },
+    };
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('settings').doc('shipping').get();
+        if (doc.exists && doc.data()) {
+          var d = doc.data();
+          var merged = {
+            postcodes: d.postcodes && Object.keys(d.postcodes).length ? d.postcodes : fallback.postcodes,
+            gdexLight: Object.assign({}, fallback.gdexLight, d.gdexLight || {}),
+          };
+          try { localStorage.setItem(SHIPPING_CFG_KEY, JSON.stringify(merged)); } catch (e) {}
+          if (global.Shipping && global.Shipping.applyLiveConfig) global.Shipping.applyLiveConfig(merged);
+          return merged;
+        }
+      } catch (e) {}
+    }
+    try {
+      var cached = JSON.parse(localStorage.getItem(SHIPPING_CFG_KEY) || 'null');
+      if (cached && cached.postcodes) {
+        return {
+          postcodes: cached.postcodes,
+          gdexLight: Object.assign({}, fallback.gdexLight, cached.gdexLight || {}),
+        };
+      }
+    } catch (e) {}
+    return fallback;
+  };
+
+  StoreData.saveShippingConfig = async function (cfg) {
+    var payload = {
+      postcodes: (cfg && cfg.postcodes) || {},
+      gdexLight: (cfg && cfg.gdexLight) || {},
+      updatedAt: new Date().toISOString(),
+    };
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('shipping').set(payload);
+    }
+    try { localStorage.setItem(SHIPPING_CFG_KEY, JSON.stringify(payload)); } catch (e) {}
+    if (global.Shipping && global.Shipping.applyLiveConfig) global.Shipping.applyLiveConfig(payload);
+    return payload;
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

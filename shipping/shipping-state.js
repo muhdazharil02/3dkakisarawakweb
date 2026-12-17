@@ -91,13 +91,14 @@
   /**
    * Verifies a postcode against current cart items and persists the calculation.
    */
-  Shipping.verifyAndSave = function (rawPostcode, cartItems, discountAmount) {
-    var result = Shipping.calculateShipping(rawPostcode, cartItems, discountAmount);
+  Shipping.verifyAndSave = function (rawPostcode, cartItems, discountAmount, preferredMethod) {
+    var result = Shipping.calculateShipping(rawPostcode, cartItems, discountAmount, preferredMethod);
     if (result.status === 'VERIFIED' || result.status === 'MANUAL_REQUIRED') {
       Shipping.saveState({
         postcode: result.postcode,
         verified: true,
         category: result.category,
+        preferredMethod: preferredMethod || result.category,
         methodLabel: result.methodLabel,
         locationLabel: result.locationLabel || null,
         collectionDestination: result.collectionDestination,
@@ -114,6 +115,7 @@
       Shipping.saveState({
         postcode: result.postcode,
         verified: false,
+        preferredMethod: null,
         subtotal: result.subtotal,
         discount: result.discount,
         totalWeightKg: result.totalWeightKg,
@@ -142,6 +144,7 @@
         category: null,
         methodLabel: null,
         collectionDestination: null,
+        availableMethods: [],
         subtotal: Math.round(subtotal * 100) / 100,
         discount: Math.max(0, Number(discountAmount) || 0),
         totalWeightKg: 0,
@@ -153,6 +156,6 @@
         error: null,
       };
     }
-    return Shipping.verifyAndSave(saved.postcode, cartItems, discountAmount);
+    return Shipping.verifyAndSave(saved.postcode, cartItems, discountAmount, saved.preferredMethod);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

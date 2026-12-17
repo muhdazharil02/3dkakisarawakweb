@@ -239,28 +239,37 @@ button,input,select{font:inherit}
     var canSubmit = !!(result && result.canCheckout);
     placeOrderBtn.disabled = !canSubmit;
     if (canSubmit) {
-      placeOrderBtn.textContent =
-        result.category === Shipping.CATEGORIES.KUCHING_PICKUP
-          ? 'Confirm Self-Pickup Order (Local Test)'
-          : 'Confirm Bus Asia Cargo Order (Local Test)';
+      if (result.category === Shipping.CATEGORIES.KUCHING_PICKUP) {
+        placeOrderBtn.textContent = 'Confirm Self-Pickup Order';
+      } else if (result.category === Shipping.CATEGORIES.GDEX_DOORSTEP) {
+        placeOrderBtn.textContent = 'Confirm GDEX Doorstep Order';
+      } else {
+        placeOrderBtn.textContent = 'Confirm Bus Asia Cargo Order';
+      }
     } else if (result && result.status === 'MANUAL_REQUIRED') {
       placeOrderBtn.textContent = 'Manual Shipping Required — Use WhatsApp Above';
     } else {
       placeOrderBtn.textContent = 'Verify postcode to confirm order';
     }
 
-    // Self-pickup and Bus Asia collection-point customers do not need a doorstep delivery address
+    // Self-pickup and Bus Asia collection-point customers do not need a doorstep delivery address;
+    // GDEX Doorstep light-parcel customers DO enter a delivery address.
     var needsAddress = !!(result && result.requiresDeliveryAddress && result.canCheckout);
     addressWrap.style.display = needsAddress ? 'flex' : 'none';
     addressInput.required = needsAddress;
   }
 
-  // Re-sync whenever postcode input or check form updates
+  // Re-sync whenever postcode input, check form, or shipping method switcher updates
   shippingEl.addEventListener('input', syncCheckoutFormState);
+  shippingEl.addEventListener('shipping-changed', syncCheckoutFormState);
   shippingEl.addEventListener('submit', function () {
     setTimeout(syncCheckoutFormState, 0);
   });
   syncCheckoutFormState();
+  Shipping.loadLiveConfig().then(function () {
+    checkoutShippingUI.refresh();
+    syncCheckoutFormState();
+  }).catch(function () {});
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();

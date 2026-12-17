@@ -49,15 +49,42 @@
       );
     }
 
-    if (result.category === CAT.BUS_ASIA_CARGO) {
+    if (result.category === CAT.GDEX_DOORSTEP || result.category === CAT.BUS_ASIA_CARGO) {
+      var switcherHtml = '';
+      if (result.availableMethods && result.availableMethods.length > 1) {
+        switcherHtml =
+          '<div style="display:grid;gap:6px;margin:8px 0">' +
+          '<div style="font-size:11px;font-weight:700;color:#000">Choose preferred shipping method:</div>' +
+          result.availableMethods
+            .map(function (m) {
+              var active = m.code === result.category;
+              return (
+                '<button type="button" data-pick-method="' + esc(m.code) + '" ' +
+                'style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:5px;border:' +
+                (active ? '2px solid #f97316;background:#fff' : '1px solid #fed7aa;background:rgba(255,255,255,.65)') +
+                ';cursor:pointer;text-align:left;font-size:11.5px;color:#000">' +
+                '<span><strong>' + esc(m.label) + '</strong>' + (m.recommended ? ' <span style="color:#ea580c;font-size:10px;font-weight:800">(Recommended)</span>' : '') + '</span>' +
+                '<strong>' + esc(m.feeDisplay) + '</strong>' +
+                '</button>'
+              );
+            })
+            .join('') +
+          '</div>';
+      }
+
+      var destHtml = result.collectionDestination
+        ? '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>'
+        : '<div><strong>Delivery Type:</strong> Doorstep delivery (enter address at checkout)</div>';
+
       return (
         '<div class="ship-card cargo" role="status">' +
         '<div class="ship-card-head">' + esc(result.heading) + '</div>' +
         '<p>' + esc(result.message) + '</p>' +
+        switcherHtml +
         '<p class="ship-notice">' + esc(result.notice) + '</p>' +
         '<div class="ship-meta">' +
-        '<div><strong>Method:</strong> ' + esc(result.methodLabel) + '</div>' +
-        '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>' +
+        '<div><strong>Selected Method:</strong> ' + esc(result.methodLabel) + '</div>' +
+        destHtml +
         '<div><strong>Total Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>' +
         '<div><strong>Shipping fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
         '</div>' +
@@ -177,6 +204,21 @@
       }
     }
 
+    function bindMethodSwitchers() {
+      statusEl.querySelectorAll('[data-pick-method]').forEach(function (btn) {
+        btn.onclick = function () {
+          var cartItems = options.getCartItems();
+          var discount = options.getDiscount ? options.getDiscount() : 0;
+          var method = btn.dataset.pickMethod;
+          lastResult = Shipping.verifyAndSave(input.value, cartItems, discount, method);
+          statusEl.innerHTML = Shipping.renderStatusCard(lastResult, cartItems);
+          bindMethodSwitchers();
+          renderSummary(lastResult, cartItems);
+          container.dispatchEvent(new CustomEvent('shipping-changed', { detail: lastResult }));
+        };
+      });
+    }
+
     function updateFromCart() {
       var cartItems = options.getCartItems();
       var discount = options.getDiscount ? options.getDiscount() : 0;
@@ -186,6 +228,7 @@
         lastResult = Shipping.recalculateFromState([], discount);
         statusEl.innerHTML = '';
         renderSummary(lastResult, []);
+        container.dispatchEvent(new CustomEvent('shipping-changed', { detail: lastResult }));
         return;
       }
 
@@ -193,12 +236,15 @@
         statusEl.innerHTML = '<p class="ship-error" role="alert">' + esc(lastError) + '</p>';
         lastResult = Shipping.recalculateFromState(cartItems, discount);
         renderSummary(lastResult, cartItems);
+        container.dispatchEvent(new CustomEvent('shipping-changed', { detail: lastResult }));
         return;
       }
 
       lastResult = Shipping.recalculateFromState(cartItems, discount);
       statusEl.innerHTML = Shipping.renderStatusCard(lastResult, cartItems);
+      bindMethodSwitchers();
       renderSummary(lastResult, cartItems);
+      container.dispatchEvent(new CustomEvent('shipping-changed', { detail: lastResult }));
     }
 
     form.addEventListener('submit', function (e) {
@@ -215,7 +261,9 @@
       lastResult = result;
       lastError = result.status === 'INVALID_POSTCODE' ? result.error : null;
       statusEl.innerHTML = Shipping.renderStatusCard(result, cartItems);
+      bindMethodSwitchers();
       renderSummary(result, cartItems);
+      container.dispatchEvent(new CustomEvent('shipping-changed', { detail: result }));
     });
 
     // Changing the postcode invalidates previous shipping calculation immediately

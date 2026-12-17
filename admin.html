@@ -141,6 +141,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
     <button type="button" class="tab" data-tab="orders">Check Orders (<span id="orders-tab-count">0</span>)</button>
     <button type="button" class="tab" data-tab="reports">Generate Report</button>
     <button type="button" class="tab" data-tab="hero">Hero Section</button>
+    <button type="button" class="tab" data-tab="shipping">Shipping &amp; Postcodes</button>
     <button type="button" class="tab" data-tab="pages">Terms &amp; Company</button>
     <button type="button" class="tab" data-tab="settings">Topnote Banner</button>
   </nav>
@@ -453,6 +454,63 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         </div>
       </div>
     </section>
+
+    <!-- TAB 8: SHIPPING & POSTCODES MANAGER -->
+    <section id="tab-shipping" class="hidden-view">
+      <div class="panel">
+        <h2>Light-Parcel GDEX Doorstep Delivery Rules (Sarawak Bus Asia Routes)</h2>
+        <p style="margin:-6px 0 14px;font-size:13px;color:#333">When a Sarawak Bus Asia postcode order contains only light items (such as 1–3 filament spools under the max weight threshold, with no printer boxes), customers are offered <strong>GDEX Doorstep Delivery</strong> alongside Bus Asia Cargo.</p>
+        <form id="gdex-rules-form" class="form-grid">
+          <div class="field">
+            <label for="gx-enabled">Enable Light-Parcel GDEX Option</label>
+            <select id="gx-enabled">
+              <option value="true">Enabled (Recommended)</option>
+              <option value="false">Disabled (Bus Asia Cargo Only)</option>
+            </select>
+          </div>
+          <div class="field"><label for="gx-max-kg">Max Weight Threshold (kg)</label><input id="gx-max-kg" type="number" step="0.5" min="1" value="5"></div>
+          <div class="field"><label for="gx-base-kg">Base Weight Covered (kg)</label><input id="gx-base-kg" type="number" step="0.5" min="0.5" value="2"></div>
+          <div class="field"><label for="gx-base-fee">Base Fee (RM)</label><input id="gx-base-fee" type="number" step="0.5" min="0" value="12"></div>
+          <div class="field"><label for="gx-extra-fee">Additional Fee per kg (RM)</label><input id="gx-extra-fee" type="number" step="0.5" min="0" value="4"></div>
+          <div class="field" style="justify-content:flex-end"><button type="submit" class="btn-orange">Save GDEX Light-Parcel Rules</button></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="pc-form-title" style="margin:0">Add or Update Postcode Coverage</h2>
+          <button type="button" class="btn-outline" id="pc-reset-btn">Reset Default Postcodes</button>
+        </div>
+        <form id="postcode-form" class="form-grid">
+          <div class="field"><label for="pc-code">5-Digit Postcode *</label><input id="pc-code" type="text" maxlength="5" required placeholder="e.g. 96100"></div>
+          <div class="field"><label for="pc-city">City / Town *</label><input id="pc-city" type="text" required placeholder="e.g. Sarikei"></div>
+          <div class="field"><label for="pc-state">State *</label><input id="pc-state" type="text" required value="Sarawak"></div>
+          <div class="field">
+            <label for="pc-cat">Shipping Category *</label>
+            <select id="pc-cat" required>
+              <option value="KUCHING_PICKUP">Kuching Self-Pickup (FREE)</option>
+              <option value="BUS_ASIA_CARGO">Bus Asia Cargo (+ Light GDEX)</option>
+              <option value="MANUAL_GDEX">Manual GDEX Quotation (WhatsApp)</option>
+            </select>
+          </div>
+          <div class="field full"><label for="pc-dest">Collection Terminal / Pickup Location (for Self-Pickup or Bus Asia)</label><input id="pc-dest" type="text" placeholder="e.g. Bus Asia Sarikei Terminal"></div>
+          <div class="full"><button type="submit" class="btn-orange">Save Postcode</button></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">Configured Postcodes (<span id="pc-count">0</span>)</h2>
+          <input id="pc-search" type="search" placeholder="Search postcode or town…" style="border:1px solid #d4d4d4;border-radius:4px;padding:8px 11px;font-size:12.5px">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Postcode</th><th>City &amp; State</th><th>Zone Category</th><th>Collection Terminal</th><th>Actions</th></tr></thead>
+            <tbody id="pc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -464,6 +522,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 <script src="firebase-config.js"></script>
 <script src="store-data.js"></script>
 <script src="filament-data.js"></script>
+<script src="shipping/postcode-coverage.config.js"></script>
 <script src="admin-auth.js"></script>
 <script>
 (function () {
@@ -475,6 +534,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   var cachedHeroSlides = [];
   var cachedFilamentStock = {};
   var cachedPages = [];
+  var cachedShippingConfig = { postcodes: {}, gdexLight: {} };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -535,14 +595,17 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       cachedHeroSlides = await StoreData.loadHeroSlides();
       cachedFilamentStock = await StoreData.loadFilamentStock();
       cachedPages = await StoreData.loadSitePages();
+      cachedShippingConfig = await StoreData.loadShippingConfig();
       var siteSettings = await StoreData.loadSiteSettings();
       populateTopnoteForm(siteSettings);
+      populateGdexRulesForm(cachedShippingConfig.gdexLight);
       renderProducts();
       renderOrders();
       renderReport();
       renderHeroTable();
       renderFilamentStockManager();
       renderPagesTable();
+      renderPostcodesTable();
     } catch (err) {
       toast('Error loading data: ' + (err && err.message ? err.message : err));
     }
@@ -602,12 +665,13 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       document.querySelectorAll('.tab').forEach(function (t) {
         t.classList.toggle('active', t === btn);
       });
-      ['products', 'filaments', 'orders', 'reports', 'hero', 'pages', 'settings'].forEach(function (name) {
+      ['products', 'filaments', 'orders', 'reports', 'hero', 'shipping', 'pages', 'settings'].forEach(function (name) {
         document.querySelector('#tab-' + name).classList.toggle('hidden-view', name !== target);
       });
       if (target === 'orders') renderOrders();
       if (target === 'reports') renderReport();
       if (target === 'hero') renderHeroTable();
+      if (target === 'shipping') renderPostcodesTable();
       if (target === 'filaments') renderFilamentStockManager();
       if (target === 'pages') renderPagesTable();
     });
@@ -1413,6 +1477,139 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
           toast('Footer tab removed');
         } catch (err) {
           toast('Remove failed: ' + (err && err.message ? err.message : err));
+        }
+      };
+    });
+  }
+
+  // ---------------- TAB 8: SHIPPING & POSTCODES MANAGER ----------------
+  function populateGdexRulesForm(rules) {
+    var r = Object.assign({}, Shipping.DEFAULT_GDEX_LIGHT_RULES, rules || {});
+    document.querySelector('#gx-enabled').value = r.enabled === false ? 'false' : 'true';
+    document.querySelector('#gx-max-kg').value = r.maxWeightKg;
+    document.querySelector('#gx-base-kg').value = r.baseWeightKg;
+    document.querySelector('#gx-base-fee').value = r.baseFee;
+    document.querySelector('#gx-extra-fee').value = r.extraPerKgFee;
+  }
+
+  document.querySelector('#gdex-rules-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    cachedShippingConfig.gdexLight = {
+      enabled: document.querySelector('#gx-enabled').value === 'true',
+      maxWeightKg: Number(document.querySelector('#gx-max-kg').value) || 5,
+      baseWeightKg: Number(document.querySelector('#gx-base-kg').value) || 2,
+      baseFee: Number(document.querySelector('#gx-base-fee').value) || 12,
+      extraPerKgFee: Number(document.querySelector('#gx-extra-fee').value) || 4,
+    };
+    try {
+      await StoreData.saveShippingConfig(cachedShippingConfig);
+      toast('GDEX light-parcel rules saved live');
+    } catch (err) {
+      toast('Save failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#postcode-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var code = document.querySelector('#pc-code').value.trim();
+    if (!/^\d{5}$/.test(code)) {
+      toast('Postcode must be exactly 5 digits');
+      return;
+    }
+    var city = document.querySelector('#pc-city').value.trim();
+    var state = document.querySelector('#pc-state').value.trim() || 'Sarawak';
+    var cat = document.querySelector('#pc-cat').value;
+    var dest = document.querySelector('#pc-dest').value.trim() || null;
+
+    cachedShippingConfig.postcodes = Object.assign({}, cachedShippingConfig.postcodes);
+    cachedShippingConfig.postcodes[code] = {
+      postcode: code,
+      city: city,
+      state: state,
+      category: cat,
+      collectionDestination: cat === 'MANUAL_GDEX' ? null : (dest || (cat === 'KUCHING_PICKUP' ? Shipping.BUSINESS_CONFIG.pickupLocation : 'Bus Asia ' + city + ' Terminal')),
+    };
+
+    try {
+      await StoreData.saveShippingConfig(cachedShippingConfig);
+      document.querySelector('#postcode-form').reset();
+      document.querySelector('#pc-state').value = 'Sarawak';
+      renderPostcodesTable();
+      toast('Postcode ' + code + ' (' + city + ') saved');
+    } catch (err) {
+      toast('Save failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#pc-reset-btn').addEventListener('click', async function () {
+    cachedShippingConfig = {
+      postcodes: Object.assign({}, Shipping.DEFAULT_POSTCODE_COVERAGE),
+      gdexLight: Object.assign({}, Shipping.DEFAULT_GDEX_LIGHT_RULES),
+    };
+    try {
+      await StoreData.saveShippingConfig(cachedShippingConfig);
+      populateGdexRulesForm(cachedShippingConfig.gdexLight);
+      renderPostcodesTable();
+      toast('Shipping postcodes & GDEX rules reset to defaults');
+    } catch (err) {
+      toast('Reset failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  document.querySelector('#pc-search').addEventListener('input', renderPostcodesTable);
+
+  function renderPostcodesTable() {
+    var map = (cachedShippingConfig && cachedShippingConfig.postcodes) || {};
+    var q = (document.querySelector('#pc-search').value || '').trim().toLowerCase();
+    var keys = Object.keys(map).sort().filter(function (k) {
+      var r = map[k];
+      if (!q) return true;
+      return (k + ' ' + (r.city || '') + ' ' + (r.state || '') + ' ' + (r.category || '')).toLowerCase().indexOf(q) !== -1;
+    });
+
+    document.querySelector('#pc-count').textContent = String(keys.length);
+    document.querySelector('#pc-tbody').innerHTML =
+      keys.map(function (k) {
+        var r = map[k];
+        var label = r.category === 'KUCHING_PICKUP' ? 'Self-Pickup (FREE)' : (r.category === 'BUS_ASIA_CARGO' ? 'Bus Asia (+ Light GDEX)' : 'Manual GDEX');
+        return (
+          '<tr>' +
+          '<td><strong>' + esc(k) + '</strong></td>' +
+          '<td>' + esc(r.city) + ', ' + esc(r.state) + '</td>' +
+          '<td><span class="pill-tag">' + label + '</span></td>' +
+          '<td style="font-size:12px">' + esc(r.collectionDestination || 'WhatsApp Quotation') + '</td>' +
+          '<td style="white-space:nowrap">' +
+          '  <button type="button" class="btn-outline" data-pc-edit="' + esc(k) + '">Edit</button> ' +
+          '  <button type="button" class="btn-danger" data-pc-del="' + esc(k) + '">Delete</button>' +
+          '</td>' +
+          '</tr>'
+        );
+      }).join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;color:#555">No postcodes match your search.</td></tr>';
+
+    document.querySelectorAll('[data-pc-edit]').forEach(function (b) {
+      b.onclick = function () {
+        var r = map[b.dataset.pcEdit];
+        if (!r) return;
+        document.querySelector('#pc-code').value = r.postcode || b.dataset.pcEdit;
+        document.querySelector('#pc-city').value = r.city || '';
+        document.querySelector('#pc-state').value = r.state || 'Sarawak';
+        document.querySelector('#pc-cat').value = r.category || 'BUS_ASIA_CARGO';
+        document.querySelector('#pc-dest').value = r.collectionDestination || '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    document.querySelectorAll('[data-pc-del]').forEach(function (b) {
+      b.onclick = async function () {
+        var nextMap = Object.assign({}, cachedShippingConfig.postcodes);
+        delete nextMap[b.dataset.pcDel];
+        cachedShippingConfig.postcodes = nextMap;
+        try {
+          await StoreData.saveShippingConfig(cachedShippingConfig);
+          renderPostcodesTable();
+          toast('Postcode ' + b.dataset.pcDel + ' removed');
+        } catch (err) {
+          toast('Delete failed: ' + (err && err.message ? err.message : err));
         }
       };
     });
