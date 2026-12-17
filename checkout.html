@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f97316">
 <title>Checkout | 3DKaki Sarawak</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
+<link rel="shortcut icon" href="favicon.ico?v=20261218">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
 <meta name="description" content="Complete your 3DKaki Sarawak order with verified postcode-based shipping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,8 +195,15 @@ button,input,select{font:inherit}
     '        <div class="field full" id="delivery-address-wrap" style="display:none"><label for="cust-address">Delivery Address</label><textarea id="cust-address" rows="2" placeholder="Street address, city, state"></textarea></div>' +
     '        <div class="field full"><label for="cust-notes">Order Notes (optional)</label><input id="cust-notes" type="text" placeholder="Preferred pickup time or collection notes"></div>' +
     '      </div>' +
-    '      <button type="submit" class="btn-primary" id="place-order-btn" disabled>Verify postcode to confirm order</button>' +
-    '      <div class="test-note">Local testing mode: submitting this form generates a local order summary only and does not process real payments.</div>' +
+    '      <div class="manual-pay-box" style="margin:6px 0 14px;padding:13px 14px;border-radius:6px;background:#fff7ed;border:1.5px solid #fed7aa;color:#000;font-size:12.5px;line-height:1.55">' +
+    '        <div style="font-weight:800;color:#ea580c;margin-bottom:4px">Manual Payment (Online Bank Transfer / DuitNow QR)</div>' +
+    '        <div>For the time being, we are using <strong>manual payment</strong> while our HitPay online payment gateway application is being finalized. After you review your cart and submit your order below, our Kuching staff will contact you via <strong>WhatsApp or phone (018-2868038)</strong> with our official Online Bank Transfer / DuitNow QR payment details.</div>' +
+    '      </div>' +
+    '      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#111;margin:0 0 14px;cursor:pointer;line-height:1.45">' +
+    '        <input type="checkbox" id="cust-agree" required style="margin-top:2px;accent-color:#f97316">' +
+    '        <span>I have reviewed my cart and agree to the <a href="terms-of-service.html" target="_blank" style="color:#ea580c;font-weight:700;text-decoration:underline">Terms of Service</a> and <a href="return-refund-policy.html" target="_blank" style="color:#ea580c;font-weight:700;text-decoration:underline">Return &amp; Refund Policy</a>.</span>' +
+    '      </label>' +
+    '      <button type="submit" class="btn-primary" id="place-order-btn" disabled>Verify postcode to send order</button>' +
     '    </form>' +
     '    <div id="order-confirm"></div>' +
     '  </section>' +
@@ -240,16 +250,16 @@ button,input,select{font:inherit}
     placeOrderBtn.disabled = !canSubmit;
     if (canSubmit) {
       if (result.category === Shipping.CATEGORIES.KUCHING_PICKUP) {
-        placeOrderBtn.textContent = 'Confirm Self-Pickup Order';
+        placeOrderBtn.textContent = 'Submit Self-Pickup Order (Manual Payment)';
       } else if (result.category === Shipping.CATEGORIES.GDEX_DOORSTEP) {
-        placeOrderBtn.textContent = 'Confirm GDEX Doorstep Order';
+        placeOrderBtn.textContent = 'Submit GDEX Doorstep Order (Manual Payment)';
       } else {
-        placeOrderBtn.textContent = 'Confirm Bus Asia Cargo Order';
+        placeOrderBtn.textContent = 'Submit Bus Asia Cargo Order (Manual Payment)';
       }
     } else if (result && result.status === 'MANUAL_REQUIRED') {
       placeOrderBtn.textContent = 'Manual Shipping Required — Use WhatsApp Above';
     } else {
-      placeOrderBtn.textContent = 'Verify postcode to confirm order';
+      placeOrderBtn.textContent = 'Verify postcode to send order';
     }
 
     // Self-pickup and Bus Asia collection-point customers do not need a doorstep delivery address;
@@ -293,7 +303,8 @@ button,input,select{font:inherit}
     var orderRecord = {
       id: ref,
       createdAt: new Date().toISOString(),
-      status: 'Pending',
+      status: 'Pending Payment',
+      paymentMethod: 'Manual Transfer / DuitNow QR',
       customer: {
         name: name,
         phone: phone,
@@ -365,10 +376,21 @@ button,input,select{font:inherit}
         ? '<div><strong>Total Shipment Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>'
         : '';
 
+    var waOrderMsg =
+      'Hi 3DKaki Sarawak, I just submitted Order ' + ref + '.\n\n' +
+      'Name: ' + name + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Shipping: ' + result.methodLabel + ' (' + result.postcode + ' ' + (result.locationLabel || '') + ')\n' +
+      'Items:\n' + items.map(function (it) { return '- ' + it.qty + 'x ' + it.name; }).join('\n') + '\n' +
+      'Grand Total: ' + result.grandTotalDisplay + '\n\n' +
+      'Please send me the Online Bank Transfer / DuitNow QR details to complete payment. Thank you!';
+    var waOrderUrl = 'https://wa.me/60182868038?text=' + encodeURIComponent(waOrderMsg);
+
     confirmEl.innerHTML =
       '<div class="confirm-box" role="status">' +
-      '  <h3>Order Confirmed (' + esc(ref) + ')</h3>' +
-      '  <p style="margin:0 0 8px">Thank you, <strong>' + esc(name) + '</strong>! We will contact you via <strong>' + esc(phone) + '</strong> or <strong>' + esc(email) + '</strong> to confirm your order.</p>' +
+      '  <h3>Order Received (' + esc(ref) + ')</h3>' +
+      '  <p style="margin:0 0 8px">Thank you, <strong>' + esc(name) + '</strong>! Because we are currently using <strong>manual payment (Online Bank Transfer / DuitNow QR)</strong>, our Kuching staff will contact you via <strong>' + esc(phone) + '</strong> (WhatsApp/Phone) or <strong>' + esc(email) + '</strong> shortly with payment details.</p>' +
+      '  <div><strong>Payment Method:</strong> Manual Online Transfer / DuitNow QR (Pending Payment)</div>' +
       '  <div><strong>Postcode:</strong> ' + esc(result.postcode) + ' (' + esc(result.locationLabel) + ')</div>' +
       '  <div><strong>Shipping Method:</strong> ' + esc(result.methodLabel) + '</div>' +
       addrLine +
@@ -376,7 +398,11 @@ button,input,select{font:inherit}
       weightLine +
       '  <div><strong>Shipping Fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
       '  <div><strong>Grand Total:</strong> ' + esc(result.grandTotalDisplay) + '</div>' +
-      '  <div style="margin-top:12px"><a class="btn-secondary" href="store.html">← Continue Shopping</a></div>' +
+      '  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '    <a class="btn-secondary" style="background:#f97316;border-color:#f97316;color:#fff" href="' + esc(waOrderUrl) + '" target="_blank" rel="noopener">Send Order on WhatsApp for QR / Bank Details →</a>' +
+      '    <a class="btn-secondary" href="track-order.html?id=' + encodeURIComponent(ref) + '">Track Order Status</a>' +
+      '    <a class="btn-secondary" href="store.html">← Continue Shopping</a>' +
+      '  </div>' +
       '</div>';
   });
 })();

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f97316">
 <title>Admin Portal | 3DKaki Sarawak</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
+<link rel="shortcut icon" href="favicon.ico?v=20261218">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
 <meta name="description" content="3DKaki Sarawak admin dashboard for managing products, checking orders, and generating sales reports.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,6 +223,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
             <input id="order-search" type="search" placeholder="Search order ID, name, phone, email…">
             <select id="order-status-filter">
               <option value="All">All Statuses</option>
+              <option value="Pending Payment">Pending Payment</option>
               <option value="Pending">Pending</option>
               <option value="Confirmed">Confirmed</option>
               <option value="Ready for Pickup">Ready for Pickup</option>
@@ -528,7 +532,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 (function () {
   'use strict';
 
-  var ORDER_STATUSES = ['Pending', 'Confirmed', 'Ready for Pickup', 'Shipped', 'Completed', 'Cancelled'];
+  var ORDER_STATUSES = ['Pending Payment', 'Pending', 'Confirmed', 'Ready for Pickup', 'Shipped', 'Completed', 'Cancelled'];
   var cachedProducts = [];
   var cachedOrders = [];
   var cachedHeroSlides = [];
@@ -918,7 +922,13 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
             '  <div>Ship: ' + fmt(s.shippingFee || 0) + '</div>' +
             '  <div><strong>Total: ' + fmt(o.grandTotal) + '</strong></div>' +
             '</td>' +
-            '<td><select data-status-id="' + esc(o.id) + '">' + statusOpts + '</select></td>' +
+            '<td>' +
+            '  <div><select data-status-id="' + esc(o.id) + '">' + statusOpts + '</select></div>' +
+            '  <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">' +
+            '    <input type="text" data-track-input="' + esc(o.id) + '" value="' + esc(o.trackingNumber || '') + '" placeholder="Tracking / Bus Asia No." style="width:130px;padding:4px 6px;font-size:11px;border:1px solid #d4d4d4;border-radius:4px">' +
+            '    <button type="button" class="btn-outline" data-track-save="' + esc(o.id) + '" style="padding:4px 8px;font-size:11px">Save</button>' +
+            '  </div>' +
+            '</td>' +
             '<td><button type="button" class="btn-danger" data-del-order="' + esc(o.id) + '">Delete</button></td>' +
             '</tr>'
           );
@@ -933,6 +943,21 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
           toast('Order ' + sel.dataset.statusId + ' → ' + sel.value);
         } catch (err) {
           toast('Status update failed: ' + (err && err.message ? err.message : err));
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-track-save]').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var oid = btn.dataset.trackSave;
+        var inp = document.querySelector('[data-track-input="' + oid + '"]');
+        var ord = cachedOrders.find(function (x) { return x.id === oid; });
+        var carrier = (ord && ord.shipping && ord.shipping.methodLabel) || 'Courier / Cargo';
+        try {
+          cachedOrders = await StoreData.updateOrderTracking(oid, inp ? inp.value : '', carrier);
+          toast('Tracking saved for ' + oid);
+        } catch (err) {
+          toast('Tracking update failed: ' + (err && err.message ? err.message : err));
         }
       });
     });

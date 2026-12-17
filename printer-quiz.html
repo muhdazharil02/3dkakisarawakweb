@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f97316">
+<title>Help Me Choose a 3D Printer | 3DKaki Sarawak</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
+<link rel="shortcut icon" href="favicon.ico?v=20261218">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
+<meta name="description" content="Take our 30-second interactive quiz to find the best Bambu Lab 3D printer and starter filament for your needs in Sarawak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css?v=20261218">
+<link rel="stylesheet" href="page.css?v=20261218">
+<link rel="stylesheet" href="footer.css?v=20261218">
+<link rel="stylesheet" href="theme.css?v=20261218">
+<script src="nav.js?v=20261218" defer></script>
+<style>
+.quiz-wrap{max-width:960px;margin:28px auto 72px;padding:0 24px}
+.quiz-card{background:#fff;border:1.5px solid #fed7aa;border-radius:10px;padding:28px}
+.quiz-progress{height:7px;background:#ffedd5;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.quiz-progress-bar{height:100%;background:#f97316;transition:width .25s ease}
+.quiz-step-label{font-size:11.5px;font-weight:800;color:#ea580c;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.quiz-q{font-size:clamp(20px,2.8vw,26px);font-weight:800;margin:0 0 18px;color:#000}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{border:1.5px solid #fed7aa;background:#fff;border-radius:8px;padding:16px;text-align:left;cursor:pointer;transition:all .15s ease;display:flex;flex-direction:column;gap:4px}
+.quiz-opt:hover,.quiz-opt.selected{background:#fff7ed;border-color:#f97316;transform:translateY(-1px)}
+.quiz-opt strong{font-size:14.5px;color:#000}
+.quiz-opt span{font-size:12px;color:#444;line-height:1.45}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.rec-grid{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:center}
+.rec-img{background:#f4f4f2;border-radius:8px;height:250px;display:flex;align-items:center;justify-content:center;padding:14px}
+.rec-img img{max-width:100%;max-height:100%;object-fit:contain}
+.rec-badge{display:inline-block;background:#f97316;color:#fff;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.rec-title{font-size:26px;font-weight:800;margin:0 0 4px}
+.rec-price{font-size:20px;font-weight:800;color:#ea580c;margin-bottom:10px}
+.rec-reasons{margin:10px 0 16px;padding-left:18px;font-size:13px;line-height:1.65;color:#222}
+.rec-subgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.rec-mini{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:16px}
+.rec-mini small{font-size:10px;font-weight:800;text-transform:uppercase;color:#ea580c;letter-spacing:.7px}
+.rec-mini h3{margin:4px 0 6px;font-size:16px;font-weight:800}
+.rec-mini p{margin:0 0 12px;font-size:12.5px;color:#222;line-height:1.5}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-left:4px solid #f97316;padding:11px 18px;border-radius:6px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:120}
+.toast.show{opacity:1}
+@media(max-width:740px){.quiz-opts,.rec-grid,.rec-subgrid{grid-template-columns:1fr}.quiz-card{padding:20px}}
+</style>
+</head>
+<body class="info-page">
+<div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
+<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="filament.html">Filament</a><div class="submenu"><a href="filament.html">All Filaments</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart"><span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="filament.html">All Filaments</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
+
+<section class="info-hero">
+  <div class="info-hero-inner">
+    <div class="info-crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="printers.html">3D Printers</a> &nbsp;›&nbsp; Help Me Choose</div>
+    <h1>Help Me Choose a 3D Printer</h1>
+    <p>Answer 4 quick questions (takes 30 seconds) and get a personalized Bambu Lab printer + starter filament recommendation.</p>
+  </div>
+</section>
+
+<main class="quiz-wrap">
+  <div class="quiz-card" id="quiz-root"></div>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col"><h3>Shop</h3><a href="printers.html">3D Printers</a><a href="laser-combo-printers.html">Laser &amp; Crafting</a><a href="s1-3d-scanner.html">S1 3D Scanner</a><a href="ams.html">AMS Systems</a><a href="filament.html">Filament</a><a href="learning-guides.html">Learning Guides</a></div>
+    <div class="sf-col"><h3>Terms &amp; Policies</h3><a href="return-refund-policy.html">Return &amp; Refund Policy</a><a href="shipping-policy.html">Shipping Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="contact-information.html">Contact Information</a></div>
+    <div class="sf-col"><h3>Company</h3><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="careers.html">Career with Us</a><a href="financing-options.html">Financing Options</a><a href="news-insights.html">News &amp; Insights</a><a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a></div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links"><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="shipping-policy.html">Shipping</a><a href="admin.html">Admin Portal</a></div>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var QUESTIONS = [
+    {
+      key: 'use',
+      title: 'What will you mostly 3D print?',
+      options: [
+        { val: 'hobby', title: 'Hobby, Figurines, Toys & Home Organizers', desc: 'Everyday PLA & PETG models, gifts, desk accessories.' },
+        { val: 'functional', title: 'Outdoor, Automotive & Strong Engineering Parts', desc: 'Heat & UV resistant ABS, ASA, PETG-CF, or Carbon Fiber.' },
+        { val: 'large', title: 'Large Cosplay Helmets, Props & Big Prototypes', desc: 'Needs extra-large build volume (320mm+).' },
+        { val: 'pro', title: 'Print Farm, Multi-Material or Business Production', desc: 'High-speed dual-nozzle, laser/cutting, or workshop output.' },
+      ],
+    },
+    {
+      key: 'color',
+      title: 'Do you want multi-color printing (AMS)?',
+      options: [
+        { val: 'yes', title: 'Yes — Multi-Color Combo out of the box', desc: 'Print 4+ colors automatically or use clean support interfaces.' },
+        { val: 'later', title: 'Maybe later — Keep upgrade option open', desc: 'Start with the single printer and add AMS later.' },
+        { val: 'no', title: 'Single color is fine — Maximize budget', desc: 'Best value for single-color functional or painted prints.' },
+      ],
+    },
+    {
+      key: 'budget',
+      title: 'What is your comfortable budget range?',
+      options: [
+        { val: 'entry', title: 'Under RM 1,600', desc: 'Best value entry-level printers (A1 Mini / A1).' },
+        { val: 'mid', title: 'RM 1,600 – RM 3,000', desc: 'Full-size combos, mega volume A2L, or enclosed P2S.' },
+        { val: 'high', title: 'RM 3,000 – RM 5,500', desc: 'Enclosed P2S Combo or dual-nozzle X2D.' },
+        { val: 'pro', title: 'RM 5,500+ (Flagship / Pro)', desc: 'H2S / H2D / H2C heated chamber & multi-function systems.' },
+      ],
+    },
+    {
+      key: 'exp',
+      title: 'What is your 3D printing experience?',
+      options: [
+        { val: 'beginner', title: 'Complete Beginner (First 3D Printer)', desc: 'Want easy setup, auto-calibration & Kuching guidance.' },
+        { val: 'maker', title: 'Hobbyist / Maker', desc: 'Already familiar with slicers and filament profiles.' },
+        { val: 'business', title: 'Business, School or Engineering Lab', desc: 'Need reliability, official quotation & after-sales support.' },
+      ],
+    },
+  ];
+
+  var step = 0;
+  var answers = {};
+
+  function showToast(msg) {
+    var t = document.querySelector('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function addItem(name, price) {
+    var c = JSON.parse(localStorage.getItem('3dkaki-cart') || '{}');
+    var p = JSON.parse(localStorage.getItem('3dkaki-cart-prices') || '{}');
+    c[name] = (c[name] || 0) + 1;
+    p[name] = price;
+    localStorage.setItem('3dkaki-cart', JSON.stringify(c));
+    localStorage.setItem('3dkaki-cart-prices', JSON.stringify(p));
+  }
+
+  function pickRecommendation() {
+    var wantCombo = answers.color === 'yes';
+    var primary, runnerUp, starterFil;
+
+    if (answers.use === 'functional') {
+      starterFil = { name: 'Bambu Lab PETG HF - Black', price: 89, desc: 'Weatherproof, high-speed Sarawak outdoor filament (RM 89 / 1 kg spool).' };
+      if (answers.budget === 'pro') {
+        primary = {
+          name: wantCombo ? 'Bambu Lab H2D AMS Combo' : 'Bambu Lab H2D',
+          price: wantCombo ? 8399 : 7299,
+          image: wantCombo ? 'assets/h2d/1.png' : 'assets/h2d/5.png',
+          url: 'h-series.html',
+          reasons: ['Actively heated 65°C chamber prints ABS, ASA & PPA-CF without warping', 'Massive 350×320×325 mm build volume + dual-nozzle multi-material capability', 'Ready for optional laser & cutting upgrades'],
+        };
+        runnerUp = { name: 'Bambu Lab P2S Combo', price: 3699, url: 'p-series.html', desc: 'Compact enclosed CoreXY workhorse with AMS 2 Pro at half the footprint.' };
+      } else if (answers.budget === 'high') {
+        primary = wantCombo
+          ? { name: 'Bambu Lab P2S Combo', price: 3699, image: 'assets/p2s/2.png', url: 'p-series.html', reasons: ['Fully enclosed CoreXY chassis built for ABS, ASA & Carbon Fiber', 'Includes AMS 2 Pro for multi-color & automatic spool backup', 'Hardened components + reliable 256mm³ workspace'] }
+          : { name: 'Bambu Lab X2D', price: 3599, image: 'assets/x2d/1.png', url: 'x-series.html', reasons: ['Dual-nozzle enclosed CoreXY for engineering filaments & dedicated supports', 'Fast multi-material switching with minimal purge waste', 'Rock-solid reliability for workshop & outdoor parts'] };
+        runnerUp = { name: 'Bambu Lab P2S', price: 2599, url: 'p-series.html', desc: 'Save RM 1,100 if you do not need AMS right away.' };
+      } else {
+        primary = {
+          name: 'Bambu Lab P2S',
+          price: 2599,
+          image: 'assets/p2s/1.png',
+          url: 'p-series.html',
+          reasons: ['Most affordable enclosed Bambu Lab CoreXY for ABS, ASA & CF filaments', 'Protects prints from air-conditioning drafts & Sarawak humidity', 'Upgradeable with AMS 2 Pro anytime'],
+        };
+        runnerUp = { name: 'Bambu Lab A1 Combo', price: 1899, url: 'a-series.html', desc: 'If you mainly print PETG & PLA, A1 Combo gives 4-color printing under RM 1,900.' };
+      }
+    } else if (answers.use === 'large') {
+      starterFil = { name: 'Bambu Lab PLA Matte - Ivory White', price: 89, desc: 'Low-sheen matte PLA that hides layer lines on helmets & large props (RM 89).' };
+      if (answers.budget === 'pro') {
+        primary = {
+          name: wantCombo ? 'Bambu Lab H2S AMS Combo' : 'Bambu Lab H2S',
+          price: wantCombo ? 6799 : 5699,
+          image: wantCombo ? 'assets/h2s/1.png' : 'assets/h2s/3.png',
+          url: 'h-series.html',
+          reasons: ['Huge 340×320×340 mm enclosed build volume with heated chamber', 'Handles both giant cosplay PLA and outdoor ABS/ASA prototypes', 'Industrial-grade speed and rigidity'],
+        };
+        runnerUp = { name: 'Bambu Lab A2L Combo', price: 2599, url: 'a-series.html', desc: 'Mega 330×320×325 mm open-frame build volume at a much lower price.' };
+      } else {
+        primary = {
+          name: wantCombo ? 'Bambu Lab A2L Combo' : 'Bambu Lab A2L',
+          price: wantCombo ? 2599 : 2099,
+          image: wantCombo ? 'assets/a2l/2.png' : 'assets/a2l/1.png',
+          url: 'a-series.html',
+          reasons: ['Expanded 330×320×325 mm mega build volume fits full-size helmets in one piece', 'Full-auto calibration & active vibration compensation for tall models', wantCombo ? 'Includes AMS for multi-color large builds' : 'Supports AMS upgrade whenever you are ready'],
+        };
+        runnerUp = { name: 'Bambu Lab A1 Combo', price: 1899, url: 'a-series.html', desc: 'Standard 256mm³ 4-color printer if 330mm width is more than you need.' };
+      }
+    } else if (answers.use === 'pro') {
+      starterFil = { name: 'Bambu Lab PLA-CF - Black', price: 129, desc: 'Carbon-fiber reinforced PLA for stiff, matte professional prototypes (RM 129).' };
+      if (answers.budget === 'pro') {
+        primary = {
+          name: wantCombo ? 'Bambu Lab H2D AMS Combo' : 'Bambu Lab H2D',
+          price: wantCombo ? 8399 : 7299,
+          image: wantCombo ? 'assets/h2d/1.png' : 'assets/h2d/5.png',
+          url: 'h-series.html',
+          reasons: ['Flagship dual-nozzle manufacturing hub with 65°C heated chamber', 'Huge 350×320×325 mm volume for commercial prototyping & labs', 'Optional 10W/40W laser & blade cutting ecosystem'],
+        };
+        runnerUp = { name: 'Bambu Lab X2D AMS Combo', price: 4699, url: 'x-series.html', desc: 'Dual-nozzle enclosed CoreXY at a lower investment per machine.' };
+      } else {
+        primary = {
+          name: wantCombo ? 'Bambu Lab X2D AMS Combo' : 'Bambu Lab X2D',
+          price: wantCombo ? 4699 : 3599,
+          image: wantCombo ? 'assets/x2d/2.png' : 'assets/x2d/1.png',
+          url: 'x-series.html',
+          reasons: ['Dual-nozzle speed dramatically cuts filament purge waste in production', 'Enclosed CoreXY supports engineering & soluble support materials', 'Ideal for SMEs, schools & small print farms in Sarawak'],
+        };
+        runnerUp = { name: 'Bambu Lab P2S Combo', price: 3699, url: 'p-series.html', desc: 'High-value enclosed workhorse for scaling multiple units.' };
+      }
+    } else {
+      // Hobby / Beginner
+      starterFil = { name: 'Bambu Lab PLA Basic - Jade White', price: 89, desc: 'Bestseller easy-to-print high-speed PLA (RM 89 / 1 kg spool).' };
+      if (answers.budget === 'entry') {
+        primary = wantCombo
+          ? { name: 'Bambu Lab A1 Mini Combo', price: 1499, image: 'assets/a1-mini/1.png', url: 'a-series.html', reasons: ['4-color printing with AMS lite under RM 1,500', 'Pre-assembled, whisper-quiet (<48 dB) & full-auto calibrated', 'Perfect first printer for beginners, students & desk setups'] }
+          : { name: 'Bambu Lab A1', price: 1299, image: 'assets/a1/2.png', url: 'a-series.html', reasons: ['Full 256×256×256 mm build size for only RM 1,299', '1-clip quick-swap nozzle & effortless auto bed leveling', 'Add AMS lite later whenever you want multi-color'] };
+        runnerUp = wantCombo
+          ? { name: 'Bambu Lab A1 Mini', price: 999, url: 'a-series.html', desc: 'Single-color entry king at RM 999.' }
+          : { name: 'Bambu Lab A1 Mini Combo', price: 1499, url: 'a-series.html', desc: 'Trade bed size (180mm³) to get 4-color AMS lite included.' };
+      } else {
+        primary = {
+          name: wantCombo ? 'Bambu Lab A1 Combo' : 'Bambu Lab A1',
+          price: wantCombo ? 1899 : 1299,
+          image: wantCombo ? 'assets/a1/1.png' : 'assets/a1/2.png',
+          url: 'a-series.html',
+          reasons: ['Full 256×256×256 mm build volume handles 95% of MakerWorld designs', 'Beginner-friendly touchscreen, auto calibration & ultra-quiet motor', wantCombo ? 'Includes AMS lite for vibrant 4-color prints right away' : 'Ready for AMS lite upgrade anytime'],
+        };
+        runnerUp = { name: 'Bambu Lab P2S', price: 2599, url: 'p-series.html', desc: 'Upgrade to a fully enclosed CoreXY if you plan to print ABS/ASA later.' };
+      }
+    }
+
+    return { primary: primary, runnerUp: runnerUp, starterFil: starterFil };
+  }
+
+  function render() {
+    var root = document.querySelector('#quiz-root');
+    if (step < QUESTIONS.length) {
+      var q = QUESTIONS[step];
+      var pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
+      root.innerHTML =
+        '<div class="quiz-progress"><div class="quiz-progress-bar" style="width:' + pct + '%"></div></div>' +
+        '<div class="quiz-step-label">Question ' + (step + 1) + ' of ' + QUESTIONS.length + '</div>' +
+        '<h2 class="quiz-q">' + q.title + '</h2>' +
+        '<div class="quiz-opts">' +
+        q.options.map(function (opt) {
+          var sel = answers[q.key] === opt.val ? ' selected' : '';
+          return (
+            '<button type="button" class="quiz-opt' + sel + '" data-val="' + opt.val + '">' +
+            '  <strong>' + opt.title + '</strong>' +
+            '  <span>' + opt.desc + '</span>' +
+            '</button>'
+          );
+        }).join('') +
+        '</div>' +
+        '<div class="quiz-nav">' +
+        (step > 0 ? '<button type="button" class="info-btn outline" id="quiz-back">← Back</button>' : '<span></span>') +
+        '<a href="compare-printers.html" style="font-size:12.5px;font-weight:700;color:#ea580c">Or compare all printers side-by-side →</a>' +
+        '</div>';
+
+      root.querySelectorAll('.quiz-opt').forEach(function (btn) {
+        btn.onclick = function () {
+          answers[q.key] = btn.dataset.val;
+          step++;
+          render();
+        };
+      });
+      var back = root.querySelector('#quiz-back');
+      if (back) back.onclick = function () { step--; render(); };
+      return;
+    }
+
+    var rec = pickRecommendation();
+    var bundlePrice = rec.primary.price + rec.starterFil.price;
+    var waMsg =
+      'Hi 3DKaki Sarawak! I took the Help Me Choose quiz:\n' +
+      '- Use: ' + answers.use + '\n' +
+      '- Multi-color: ' + answers.color + '\n' +
+      '- Budget: ' + answers.budget + '\n' +
+      '- Experience: ' + answers.exp + '\n' +
+      '- Recommended: ' + rec.primary.name + '\n\n' +
+      'Can you help confirm local Kuching stock and best bundle?';
+    var waUrl = 'https://wa.me/60182868038?text=' + encodeURIComponent(waMsg);
+
+    root.innerHTML =
+      '<div class="quiz-progress"><div class="quiz-progress-bar" style="width:100%"></div></div>' +
+      '<div class="rec-grid">' +
+      '  <div class="rec-img"><img src="' + rec.primary.image + '" alt="' + rec.primary.name + '"></div>' +
+      '  <div>' +
+      '    <span class="rec-badge">★ #1 Best Match For You</span>' +
+      '    <h2 class="rec-title">' + rec.primary.name + '</h2>' +
+      '    <div class="rec-price">RM ' + rec.primary.price.toLocaleString('en-MY') + '</div>' +
+      '    <ul class="rec-reasons">' + rec.primary.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '    <div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '      <button type="button" class="info-btn" id="rec-add-printer">Add Printer to Cart</button>' +
+      '      <button type="button" class="info-btn outline" id="rec-add-bundle">Add Printer + Starter Spool (RM ' + bundlePrice.toLocaleString('en-MY') + ')</button>' +
+      '      <a class="info-btn outline" href="' + rec.primary.url + '">View Specs</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="rec-subgrid">' +
+      '  <div class="rec-mini">' +
+      '    <small>Recommended Starter Filament</small>' +
+      '    <h3>' + rec.starterFil.name + '</h3>' +
+      '    <p>' + rec.starterFil.desc + '</p>' +
+      '    <a href="filament.html" style="font-size:12.5px;font-weight:700;color:#ea580c">Browse all 219 filament colors →</a>' +
+      '  </div>' +
+      '  <div class="rec-mini">' +
+      '    <small>Strong Runner-Up</small>' +
+      '    <h3>' + rec.runnerUp.name + ' (RM ' + rec.runnerUp.price.toLocaleString('en-MY') + ')</h3>' +
+      '    <p>' + rec.runnerUp.desc + '</p>' +
+      '    <a href="compare-printers.html" style="font-size:12.5px;font-weight:700;color:#ea580c">Compare side-by-side →</a>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="quiz-nav" style="border-top:1px solid #fed7aa;padding-top:16px">' +
+      '  <button type="button" class="info-btn outline" id="quiz-restart">↺ Retake Quiz</button>' +
+      '  <a class="info-btn" href="' + waUrl + '" target="_blank" rel="noopener">Chat with Kuching Team on WhatsApp →</a>' +
+      '</div>';
+
+    root.querySelector('#rec-add-printer').onclick = function () {
+      addItem(rec.primary.name, rec.primary.price);
+      showToast(rec.primary.name + ' added to cart');
+    };
+    root.querySelector('#rec-add-bundle').onclick = function () {
+      addItem(rec.primary.name, rec.primary.price);
+      addItem(rec.starterFil.name, rec.starterFil.price);
+      showToast('Starter bundle added to cart');
+    };
+    root.querySelector('#quiz-restart').onclick = function () {
+      step = 0;
+      answers = {};
+      render();
+    };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

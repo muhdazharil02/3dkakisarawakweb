@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f97316">
+<title>Track Your Order | 3DKaki Sarawak</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
+<link rel="shortcut icon" href="favicon.ico?v=20261218">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
+<meta name="description" content="Check live order status, manual payment confirmation, Kuching pickup readiness, and Bus Asia / GDEX tracking at 3DKaki Sarawak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css?v=20261218">
+<link rel="stylesheet" href="page.css?v=20261218">
+<link rel="stylesheet" href="footer.css?v=20261218">
+<link rel="stylesheet" href="theme.css?v=20261218">
+<script src="nav.js?v=20261218" defer></script>
+<style>
+.trk-wrap{max-width:860px;margin:28px auto 72px;padding:0 24px}
+.trk-card{background:#fff;border:1.5px solid #fed7aa;border-radius:10px;padding:26px}
+.trk-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.trk-field{display:flex;flex-direction:column;gap:6px}
+.trk-field label{font-size:12px;font-weight:700;color:#000}
+.trk-field input{border:1px solid #d4d4d4;border-radius:6px;padding:11px 12px;font-size:13px;background:#fff;color:#000}
+.trk-field input:focus{outline:none;border-color:#f97316}
+.trk-err{margin-top:14px;padding:12px 14px;border-radius:6px;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;font-size:13px;font-weight:600}
+.trk-result{margin-top:22px;border-top:1.5px solid #fed7aa;padding-top:22px}
+.trk-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.trk-status-pill{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;background:#fff7ed;color:#ea580c;border:1.5px solid #f97316}
+.trk-status-pill.cancelled{background:#fef2f2;color:#b91c1c;border-color:#fca5a5}
+.trk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+.trk-step{padding:12px;border-radius:8px;border:1px solid #e5e5e5;background:#fafafa;text-align:center}
+.trk-step.done{border-color:#f97316;background:#fff7ed}
+.trk-step .num{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;background:#e5e5e5;color:#333;margin-bottom:6px}
+.trk-step.done .num{background:#f97316;color:#fff}
+.trk-step strong{display:block;font-size:12px;color:#000}
+.trk-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fafafa;border:1px solid #eee;border-radius:8px;padding:16px;font-size:13px}
+.trk-meta div strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#555;margin-bottom:2px}
+.trk-notice{margin-top:16px;padding:13px 15px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;font-size:12.5px;line-height:1.55;color:#000}
+@media(max-width:740px){.trk-form,.trk-steps,.trk-meta{grid-template-columns:1fr}.trk-card{padding:20px}}
+</style>
+</head>
+<body class="info-page">
+<div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
+<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="filament.html">Filament</a><div class="submenu"><a href="filament.html">All Filaments</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart"><span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="filament.html">All Filaments</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
+
+<section class="info-hero">
+  <div class="info-hero-inner">
+    <div class="info-crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Support &nbsp;›&nbsp; Track Order</div>
+    <h1>Track Your Order</h1>
+    <p>Enter your Order ID and email address (or last 4 digits of your phone number) to check payment confirmation, pickup readiness, or Bus Asia / GDEX tracking.</p>
+  </div>
+</section>
+
+<main class="trk-wrap">
+  <div class="trk-card">
+    <form id="track-form" class="trk-form">
+      <div class="trk-field">
+        <label for="trk-id">Order ID *</label>
+        <input id="trk-id" type="text" required placeholder="e.g. 3DK-123456">
+      </div>
+      <div class="trk-field">
+        <label for="trk-verify">Email or Last 4 Phone Digits *</label>
+        <input id="trk-verify" type="text" required placeholder="you@example.com or 8038">
+      </div>
+      <button type="submit" class="info-btn" id="trk-btn" style="height:42px">Check Status</button>
+    </form>
+    <div id="trk-output"></div>
+  </div>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col"><h3>Shop</h3><a href="printers.html">3D Printers</a><a href="laser-combo-printers.html">Laser &amp; Crafting</a><a href="s1-3d-scanner.html">S1 3D Scanner</a><a href="ams.html">AMS Systems</a><a href="filament.html">Filament</a><a href="learning-guides.html">Learning Guides</a></div>
+    <div class="sf-col"><h3>Terms &amp; Policies</h3><a href="return-refund-policy.html">Return &amp; Refund Policy</a><a href="shipping-policy.html">Shipping Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="contact-information.html">Contact Information</a></div>
+    <div class="sf-col"><h3>Company</h3><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="careers.html">Career with Us</a><a href="financing-options.html">Financing Options</a><a href="news-insights.html">News &amp; Insights</a><a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a></div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links"><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="shipping-policy.html">Shipping</a><a href="admin.html">Admin Portal</a></div>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=20261218"></script>
+<script src="store-data.js?v=20261218"></script>
+<script>
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n) {
+    return 'RM ' + (Number(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2 });
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('id')) {
+    document.querySelector('#trk-id').value = params.get('id');
+  }
+
+  function stageIndex(status) {
+    var s = String(status || '').toLowerCase();
+    if (s === 'cancelled') return -1;
+    if (s === 'completed') return 4;
+    if (s === 'ready for pickup' || s === 'shipped') return 3;
+    if (s === 'confirmed' || s === 'paid') return 2;
+    return 1; // Pending Payment / Pending
+  }
+
+  document.querySelector('#track-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var out = document.querySelector('#trk-output');
+    var btn = document.querySelector('#trk-btn');
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+
+    var res = await StoreData.lookupOrderTracking(
+      document.querySelector('#trk-id').value,
+      document.querySelector('#trk-verify').value
+    );
+
+    btn.disabled = false;
+    btn.textContent = 'Check Status';
+
+    if (!res.ok) {
+      out.innerHTML = '<div class="trk-err" role="alert">' + esc(res.error) + '</div>';
+      return;
+    }
+
+    var o = res.order;
+    var stage = stageIndex(o.status);
+    var isCancelled = stage === -1;
+    var waHref = 'https://wa.me/60182868038?text=' + encodeURIComponent('Hi 3DKaki Sarawak, I would like an update on my order ' + o.id + '.');
+    var dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString('en-MY') : '-';
+
+    var stepsHtml = isCancelled
+      ? '<div class="trk-err">This order has been cancelled. Contact us on WhatsApp (018-2868038) if you need help placing a new order.</div>'
+      : '<div class="trk-steps">' +
+        '  <div class="trk-step ' + (stage >= 1 ? 'done' : '') + '"><span class="num">1</span><strong>Order Submitted</strong></div>' +
+        '  <div class="trk-step ' + (stage >= 2 ? 'done' : '') + '"><span class="num">2</span><strong>Payment Confirmed</strong></div>' +
+        '  <div class="trk-step ' + (stage >= 3 ? 'done' : '') + '"><span class="num">3</span><strong>Ready / Shipped</strong></div>' +
+        '  <div class="trk-step ' + (stage >= 4 ? 'done' : '') + '"><span class="num">4</span><strong>Completed</strong></div>' +
+        '</div>';
+
+    var payNotice =
+      stage === 1
+        ? '<div class="trk-notice"><strong>Waiting for Manual Payment Verification:</strong> Our Kuching team will reach out via WhatsApp/phone with our Online Bank Transfer / DuitNow QR details. Already paid? Send your transfer receipt via WhatsApp below so we can confirm your order faster.</div>'
+        : '';
+
+    var trackingBox = o.trackingNumber
+      ? '<div class="trk-notice" style="background:#fff;border:1.5px solid #f97316"><strong>Tracking / Waybill Reference:</strong> ' + esc(o.trackingNumber) + (o.trackingCarrier ? ' (' + esc(o.trackingCarrier) + ')' : '') + '</div>'
+      : '';
+
+    out.innerHTML =
+      '<div class="trk-result" role="status">' +
+      '  <div class="trk-head">' +
+      '    <div><h2 style="margin:0;font-size:20px">Order ' + esc(o.id) + '</h2><div style="font-size:12px;color:#555;margin-top:2px">Placed on ' + esc(dateStr) + ' · Hi ' + esc(o.customerFirstName || 'Customer') + '</div></div>' +
+      '    <span class="trk-status-pill ' + (isCancelled ? 'cancelled' : '') + '">' + esc(o.status) + '</span>' +
+      '  </div>' +
+      stepsHtml +
+      payNotice +
+      trackingBox +
+      '  <div class="trk-meta" style="margin-top:16px">' +
+      '    <div><strong>Shipping Method</strong>' + esc(o.shippingMethod) + '</div>' +
+      '    <div><strong>Destination / Postcode</strong>' + esc(o.postcode || '-') + (o.locationLabel ? ' (' + esc(o.locationLabel) + ')' : '') + '</div>' +
+      (o.collectionDestination ? '    <div><strong>Collection Point</strong>' + esc(o.collectionDestination) + '</div>' : '') +
+      '    <div><strong>Order Total</strong>' + esc(fmt(o.grandTotal)) + '</div>' +
+      '    <div style="grid-column:1/-1"><strong>Items (' + esc(o.itemsCount || 0) + ')</strong>' + (o.itemNames && o.itemNames.length ? o.itemNames.map(esc).join('<br>') : '-') + '</div>' +
+      '  </div>' +
+      '  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '    <a class="info-btn" href="' + esc(waHref) + '" target="_blank" rel="noopener">WhatsApp Kuching Team About ' + esc(o.id) + ' →</a>' +
+      '    <a class="info-btn outline" href="store.html">Continue Shopping</a>' +
+      '  </div>' +
+      '</div>';
+  });
+})();
+</script>
+</body>
+</html>

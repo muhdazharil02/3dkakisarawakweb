@@ -9,6 +9,7 @@
       "firebase.json",
       ".firebaserc",
       "firestore.rules",
+      "workers/**",
       ".nojekyll",
       ".git/**",
       ".github/**",

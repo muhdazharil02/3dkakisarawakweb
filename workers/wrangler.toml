@@ -1,0 +1,6 @@
+name = "3dkaki-hitpay-worker"
+main = "hitpay-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+HITPAY_ENV = "sandbox"

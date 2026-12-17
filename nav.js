@@ -144,6 +144,53 @@
       }
     });
 
+    // 2b. Ensure 3D Printers & Support dropdowns include Compare Printers, Help Me Choose, Track Order & Custom 3D Printing
+    document.querySelectorAll('header.nav .navitem').forEach(function (item) {
+      var topLink = item.querySelector(':scope > a');
+      var sub = item.querySelector(':scope > .submenu');
+      if (!topLink || !sub) return;
+      var label = topLink.textContent.trim().toLowerCase();
+      if (label === '3d printers') {
+        if (!sub.querySelector('a[href="compare-printers.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="compare-printers.html">Compare Printers</a>');
+        }
+        if (!sub.querySelector('a[href="printer-quiz.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="printer-quiz.html">Help Me Choose Quiz</a>');
+        }
+      } else if (label === 'support') {
+        if (!sub.querySelector('a[href="track-order.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="track-order.html">Track Your Order</a>');
+        }
+        if (!sub.querySelector('a[href="printing-service.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="printing-service.html">Custom 3D Printing Service</a>');
+        }
+        var contactLink = sub.querySelector('a[href="index.html#footer"]');
+        if (contactLink) contactLink.setAttribute('href', 'contact-us.html');
+      }
+    });
+
+    document.querySelectorAll('#mobile-drawer .m-group').forEach(function (grp) {
+      var sum = grp.querySelector('summary');
+      var sub = grp.querySelector('.m-sub');
+      if (!sum || !sub) return;
+      var label = sum.textContent.trim().toLowerCase();
+      if (label === '3d printers') {
+        if (!sub.querySelector('a[href="compare-printers.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="compare-printers.html">Compare Printers</a>');
+        }
+        if (!sub.querySelector('a[href="printer-quiz.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="printer-quiz.html">Help Me Choose Quiz</a>');
+        }
+      } else if (label === 'support') {
+        if (!sub.querySelector('a[href="track-order.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="track-order.html">Track Your Order</a>');
+        }
+        if (!sub.querySelector('a[href="printing-service.html"]')) {
+          sub.insertAdjacentHTML('beforeend', '<a href="printing-service.html">Custom 3D Printing Service</a>');
+        }
+      }
+    });
+
     // 3. Upgrade Filament dropdown to point to the full Bambu Lab-style Filament Storefront
     document.querySelectorAll('header.nav .navitem').forEach(function (item) {
       var topLink = item.querySelector(':scope > a');
@@ -285,10 +332,28 @@
       bottomSpan.textContent = '© 2026 3DKaki Sarawak · Cerdas Wira Sdn. Bhd. 202401021664 (1567513-P) · Bambu Lab Authorized Dealer in Malaysia';
     }
 
-    // Update footer Shop -> Filament link to filament.html
-    footer.querySelectorAll('.sf-col a').forEach(function (a) {
-      if (a.textContent.trim().toLowerCase() === 'filament') {
-        a.setAttribute('href', 'filament.html');
+    // Update footer Shop -> Filament link to filament.html + append helpful retail shortcuts
+    footer.querySelectorAll('.sf-col').forEach(function (col) {
+      var h = col.querySelector('h3');
+      if (!h) return;
+      if (h.textContent.trim().toLowerCase() === 'shop') {
+        col.querySelectorAll('a').forEach(function (a) {
+          if (a.textContent.trim().toLowerCase() === 'filament') {
+            a.setAttribute('href', 'filament.html');
+          }
+        });
+        if (!col.querySelector('a[href="compare-printers.html"]')) {
+          col.insertAdjacentHTML('beforeend', '<a href="compare-printers.html">Compare Printers</a>');
+        }
+        if (!col.querySelector('a[href="printer-quiz.html"]')) {
+          col.insertAdjacentHTML('beforeend', '<a href="printer-quiz.html">Help Me Choose Quiz</a>');
+        }
+        if (!col.querySelector('a[href="printing-service.html"]')) {
+          col.insertAdjacentHTML('beforeend', '<a href="printing-service.html">Custom 3D Printing</a>');
+        }
+        if (!col.querySelector('a[href="track-order.html"]')) {
+          col.insertAdjacentHTML('beforeend', '<a href="track-order.html">Track Your Order</a>');
+        }
       }
     });
   }

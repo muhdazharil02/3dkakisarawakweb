@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f97316">
+<title>Compare 3D Printers | 3DKaki Sarawak</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
+<link rel="shortcut icon" href="favicon.ico?v=20261218">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
+<meta name="description" content="Compare Bambu Lab A1 Mini, A1, A2L, P2S, X2D, H2S, H2D, and H2C 3D printers side by side at 3DKaki Sarawak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css?v=20261218">
+<link rel="stylesheet" href="page.css?v=20261218">
+<link rel="stylesheet" href="footer.css?v=20261218">
+<link rel="stylesheet" href="theme.css?v=20261218">
+<script src="nav.js?v=20261218" defer></script>
+<style>
+.cmp-wrap{max-width:1400px;margin:28px auto 72px;padding:0 6%}
+.cmp-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.cmp-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cmp-pill{border:1.5px solid #fed7aa;background:#fff;color:#000;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+.cmp-pill.active,.cmp-pill:hover{background:#f97316;border-color:#f97316;color:#fff}
+.cmp-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding:12px 14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;align-items:center;font-size:12px}
+.cmp-picker label{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:#fff;border:1px solid #fed7aa;border-radius:99px;cursor:pointer;font-weight:600}
+.cmp-picker input{accent-color:#f97316}
+.cmp-table-wrap{overflow-x:auto;border:1px solid #fed7aa;border-radius:8px;background:#fff}
+.cmp-table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+.cmp-table th,.cmp-table td{padding:13px 14px;border-bottom:1px solid #f2ebe3;border-right:1px solid #f5f0ea;vertical-align:top;text-align:left}
+.cmp-table th:last-child,.cmp-table td:last-child{border-right:0}
+.cmp-table thead th{background:#fff;vertical-align:bottom}
+.cmp-spec-col{position:sticky;left:0;background:#fff7ed!important;font-weight:700;color:#000;width:175px;min-width:155px;z-index:2;border-right:1.5px solid #fed7aa!important}
+.cmp-img-box{height:150px;background:#f4f4f2;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:8px;margin-bottom:10px}
+.cmp-img-box img{max-width:100%;max-height:100%;object-fit:contain}
+.cmp-badge{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#ea580c;margin-bottom:3px}
+.cmp-name{font-size:16px;font-weight:800;margin:0 0 4px;color:#000}
+.cmp-price{font-size:14px;font-weight:800;color:#000}
+.cmp-combo{font-size:11.5px;color:#444;margin-top:2px}
+.cmp-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cmp-btn{border:0;background:#f97316;color:#fff;padding:8px 10px;border-radius:6px;font-size:11.5px;font-weight:700;cursor:pointer;text-align:center}
+.cmp-btn:hover{background:#ea580c}
+.cmp-btn.outline{background:#fff;color:#000;border:1.5px solid #fed7aa}
+.cmp-btn.outline:hover{background:#fff7ed;border-color:#f97316;color:#ea580c}
+.cmp-yes{color:#ea580c;font-weight:700}
+.cmp-cta-banner{margin-top:28px;padding:24px;border-radius:8px;background:#fff7ed;border:1.5px solid #fed7aa;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cmp-cta-banner h3{margin:0 0 4px;font-size:18px;font-weight:800}
+.cmp-cta-banner p{margin:0;font-size:13px;color:#222}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-left:4px solid #f97316;padding:11px 18px;border-radius:6px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:120}
+.toast.show{opacity:1}
+@media(max-width:640px){.cmp-wrap{padding:0 16px}}
+</style>
+</head>
+<body class="info-page">
+<div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
+<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="filament.html">Filament</a><div class="submenu"><a href="filament.html">All Filaments</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart"><span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="filament.html">All Filaments</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Order</a><a href="printing-service.html">Custom 3D Printing</a><a href="contact-us.html">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
+
+<section class="info-hero">
+  <div class="info-hero-inner" style="max-width:1400px">
+    <div class="info-crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="printers.html">3D Printers</a> &nbsp;›&nbsp; Compare Printers</div>
+    <h1>Compare Bambu Lab 3D Printers</h1>
+    <p>Compare build volume, enclosure, AMS multi-color support, material capability, and Sarawak MYR pricing side by side.</p>
+  </div>
+</section>
+
+<main class="cmp-wrap">
+  <div class="cmp-bar">
+    <div class="cmp-pills" id="cmp-presets" role="group" aria-label="Comparison presets">
+      <button type="button" class="cmp-pill active" data-preset="popular">Most Popular (4)</button>
+      <button type="button" class="cmp-pill" data-preset="beginner">Entry &amp; A Series</button>
+      <button type="button" class="cmp-pill" data-preset="enclosed">Enclosed / ABS &amp; ASA Ready</button>
+      <button type="button" class="cmp-pill" data-preset="all">Show All Models (8)</button>
+    </div>
+    <a class="info-btn outline" href="printer-quiz.html">Not sure? Take 30-sec Quiz →</a>
+  </div>
+
+  <div class="cmp-picker" id="cmp-picker">
+    <strong style="margin-right:4px">Pick models to compare:</strong>
+  </div>
+
+  <div class="cmp-table-wrap">
+    <table class="cmp-table" id="cmp-table"></table>
+  </div>
+
+  <div class="cmp-cta-banner">
+    <div>
+      <h3>Still deciding which Bambu Lab printer fits your project?</h3>
+      <p>Answer 4 quick questions in our Help Me Choose quiz or chat directly with our Kuching technicians on WhatsApp.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="info-btn" href="printer-quiz.html">Take Help Me Choose Quiz →</a>
+      <a class="info-btn outline" href="https://wa.me/60182868038?text=Hi%203DKaki%20Sarawak%2C%20I%20need%20help%20comparing%20Bambu%20Lab%203D%20printers." target="_blank" rel="noopener">Ask Kuching Team (018-2868038)</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="sf-grid">
+    <div>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a>
+      <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
+      <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
+      <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
+    </div>
+    <div class="sf-col"><h3>Shop</h3><a href="printers.html">3D Printers</a><a href="laser-combo-printers.html">Laser &amp; Crafting</a><a href="s1-3d-scanner.html">S1 3D Scanner</a><a href="ams.html">AMS Systems</a><a href="filament.html">Filament</a><a href="learning-guides.html">Learning Guides</a></div>
+    <div class="sf-col"><h3>Terms &amp; Policies</h3><a href="return-refund-policy.html">Return &amp; Refund Policy</a><a href="shipping-policy.html">Shipping Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="contact-information.html">Contact Information</a></div>
+    <div class="sf-col"><h3>Company</h3><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="careers.html">Career with Us</a><a href="financing-options.html">Financing Options</a><a href="news-insights.html">News &amp; Insights</a><a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a></div>
+  </div>
+  <div class="sf-bottom">
+    <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
+    <div class="sf-bottom-links"><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="shipping-policy.html">Shipping</a><a href="admin.html">Admin Portal</a></div>
+    <span>Malaysia · RM MYR</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PRINTERS = [
+    {
+      id: 'a1-mini',
+      name: 'Bambu Lab A1 Mini',
+      comboName: 'Bambu Lab A1 Mini Combo',
+      series: 'A Series',
+      badge: 'Best Starter',
+      price: 999,
+      comboPrice: 1499,
+      image: 'assets/a1-mini/2.png',
+      url: 'a-series.html',
+      buildVolume: '180 × 180 × 180 mm',
+      enclosure: 'Open-frame (Compact)',
+      nozzle: 'Single · Quick-Swap (300°C)',
+      bedTemp: '80°C',
+      ams: 'AMS lite (4 colors)',
+      materials: 'PLA, PETG, TPU, PVA',
+      enclosedMaterials: 'Not ideal for ABS / ASA',
+      noise: 'Ultra-quiet (<48 dB)',
+      bestFor: 'Beginners, students, desk printing & figurines',
+      tags: ['popular', 'beginner'],
+    },
+    {
+      id: 'a1',
+      name: 'Bambu Lab A1',
+      comboName: 'Bambu Lab A1 Combo',
+      series: 'A Series',
+      badge: 'Best Value',
+      price: 1299,
+      comboPrice: 1899,
+      image: 'assets/a1/2.png',
+      url: 'a-series.html',
+      buildVolume: '256 × 256 × 256 mm',
+      enclosure: 'Open-frame (Full-size)',
+      nozzle: 'Single · Quick-Swap (300°C)',
+      bedTemp: '100°C',
+      ams: 'AMS lite (4 colors)',
+      materials: 'PLA, PETG, TPU, PVA',
+      enclosedMaterials: 'Not ideal for ABS / ASA',
+      noise: 'Quiet (<48 dB)',
+      bestFor: 'Full-size hobby prints, home makers & gifts',
+      tags: ['popular', 'beginner'],
+    },
+    {
+      id: 'a2l',
+      name: 'Bambu Lab A2L',
+      comboName: 'Bambu Lab A2L Combo',
+      series: 'A Series',
+      badge: 'Mega Volume',
+      price: 2099,
+      comboPrice: 2599,
+      image: 'assets/a2l/1.png',
+      url: 'a-series.html',
+      buildVolume: '330 × 320 × 325 mm',
+      enclosure: 'Open-frame (Large format)',
+      nozzle: 'Single · Quick-Swap (300°C)',
+      bedTemp: '100°C',
+      ams: 'AMS Compatible',
+      materials: 'PLA, PETG, TPU',
+      enclosedMaterials: 'Best for large PLA / PETG prints',
+      noise: 'Active vibration compensation',
+      bestFor: 'Cosplay helmets, big prototypes & multi-tool add-ons',
+      tags: ['popular', 'beginner'],
+    },
+    {
+      id: 'p2s',
+      name: 'Bambu Lab P2S',
+      comboName: 'Bambu Lab P2S Combo',
+      series: 'P Series',
+      badge: 'Enclosed Workhorse',
+      price: 2599,
+      comboPrice: 3699,
+      image: 'assets/p2s/1.png',
+      url: 'p-series.html',
+      buildVolume: '256 × 256 × 256 mm',
+      enclosure: 'Fully Enclosed CoreXY',
+      nozzle: 'Hardened Steel (300°C)',
+      bedTemp: '110°C',
+      ams: 'AMS 2 Pro / AMS HT (up to 16+ colors)',
+      materials: 'PLA, PETG, TPU, ABS, ASA, PA, PC, CF/GF',
+      enclosedMaterials: 'Yes — Built for ABS / ASA & CF',
+      noise: 'Enclosed CoreXY damping',
+      bestFor: 'Outdoor Sarawak brackets, ABS/ASA parts & print farms',
+      tags: ['popular', 'enclosed'],
+    },
+    {
+      id: 'x2d',
+      name: 'Bambu Lab X2D',
+      comboName: 'Bambu Lab X2D AMS Combo',
+      series: 'X Series',
+      badge: 'Dual Nozzle',
+      price: 3599,
+      comboPrice: 4699,
+      image: 'assets/x2d/1.png',
+      url: 'x-series.html',
+      buildVolume: '256 × 256 × 256 mm',
+      enclosure: 'Fully Enclosed CoreXY',
+      nozzle: 'Dual Nozzle · Fast Multi-Material',
+      bedTemp: '110°C+',
+      ams: 'AMS 2 Pro / AMS HT',
+      materials: 'PLA, PETG, TPU, ABS, ASA, PA, PC, CF/GF, Support',
+      enclosedMaterials: 'Yes — Multi-material & engineering',
+      noise: 'Precision enclosed chassis',
+      bestFor: 'Fast dual-color / soluble supports with minimal waste',
+      tags: ['enclosed'],
+    },
+    {
+      id: 'h2s',
+      name: 'Bambu Lab H2S',
+      comboName: 'Bambu Lab H2S AMS Combo',
+      series: 'H Series',
+      badge: 'Large Enclosed',
+      price: 5699,
+      comboPrice: 6799,
+      image: 'assets/h2s/3.png',
+      url: 'h-series.html',
+      buildVolume: '340 × 320 × 340 mm',
+      enclosure: 'Actively Heated Chamber (65°C)',
+      nozzle: 'Single High-Flow (350°C)',
+      bedTemp: '120°C',
+      ams: 'AMS 2 Pro / AMS HT',
+      materials: 'PLA, PETG, ABS, ASA, PA, PC, PPA-CF, PPS',
+      enclosedMaterials: 'Yes — Industrial heated chamber',
+      noise: 'Insulated pro enclosure',
+      bestFor: 'Large-format engineering & optional 10W laser upgrade',
+      tags: ['enclosed'],
+    },
+    {
+      id: 'h2d',
+      name: 'Bambu Lab H2D',
+      comboName: 'Bambu Lab H2D AMS Combo',
+      series: 'H Series',
+      badge: 'Flagship Hub',
+      price: 7299,
+      comboPrice: 8399,
+      image: 'assets/h2d/5.png',
+      url: 'h-series.html',
+      buildVolume: '350 × 320 × 325 mm',
+      enclosure: 'Actively Heated Chamber (65°C)',
+      nozzle: 'Dual Nozzle (350°C)',
+      bedTemp: '120°C',
+      ams: 'AMS 2 Pro / AMS HT',
+      materials: 'Full spectrum incl. PPA-CF, PPS-CF, TPU+PLA',
+      enclosedMaterials: 'Yes — Heated chamber + laser/cutter ready',
+      noise: 'Insulated pro enclosure',
+      bestFor: 'Personal manufacturing hub: 3D print + laser + blade cutting',
+      tags: ['enclosed'],
+    },
+    {
+      id: 'h2c',
+      name: 'Bambu Lab H2C AMS Combo',
+      comboName: null,
+      series: 'H Series',
+      badge: 'Multi-Tool Pro',
+      price: 10999,
+      comboPrice: null,
+      image: 'assets/h2c/1.png',
+      url: 'h-series.html',
+      buildVolume: '350 × 320 × 325 mm',
+      enclosure: 'Actively Heated Chamber (65°C)',
+      nozzle: 'Multi-Tool / High-Speed Color Switch',
+      bedTemp: '120°C',
+      ams: 'Included (AMS Combo)',
+      materials: 'Full engineering & multi-material suite',
+      enclosedMaterials: 'Yes — Production grade',
+      noise: 'Insulated pro enclosure',
+      bestFor: 'Production print farms, universities & zero-waste multicolor',
+      tags: ['enclosed'],
+    },
+  ];
+
+  var selectedIds = ['a1-mini', 'a1', 'a2l', 'p2s'];
+
+  function fmt(n) {
+    return 'RM ' + Number(n).toLocaleString('en-MY');
+  }
+
+  function showToast(msg) {
+    var t = document.querySelector('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function addCart(name, price) {
+    var c = JSON.parse(localStorage.getItem('3dkaki-cart') || '{}');
+    var p = JSON.parse(localStorage.getItem('3dkaki-cart-prices') || '{}');
+    c[name] = (c[name] || 0) + 1;
+    p[name] = price;
+    localStorage.setItem('3dkaki-cart', JSON.stringify(c));
+    localStorage.setItem('3dkaki-cart-prices', JSON.stringify(p));
+    showToast(name + ' added to cart');
+  }
+
+  function renderPicker() {
+    var picker = document.querySelector('#cmp-picker');
+    picker.innerHTML =
+      '<strong style="margin-right:4px">Select models (' + selectedIds.length + '):</strong>' +
+      PRINTERS.map(function (pr) {
+        var checked = selectedIds.indexOf(pr.id) !== -1;
+        return (
+          '<label><input type="checkbox" value="' + pr.id + '"' + (checked ? ' checked' : '') + '> ' +
+          pr.name.replace('Bambu Lab ', '') + '</label>'
+        );
+      }).join('');
+    picker.querySelectorAll('input').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        if (cb.checked) {
+          if (selectedIds.indexOf(cb.value) === -1) selectedIds.push(cb.value);
+        } else {
+          if (selectedIds.length <= 1) {
+            cb.checked = true;
+            return;
+          }
+          selectedIds = selectedIds.filter(function (id) { return id !== cb.value; });
+        }
+        renderPicker();
+        renderTable();
+      });
+    });
+  }
+
+  function renderTable() {
+    var cols = PRINTERS.filter(function (pr) { return selectedIds.indexOf(pr.id) !== -1; });
+    var thead =
+      '<thead><tr><th class="cmp-spec-col">Model Overview</th>' +
+      cols.map(function (pr) {
+        return (
+          '<th>' +
+          '  <div class="cmp-img-box"><img src="' + pr.image + '" alt="' + pr.name + '"></div>' +
+          '  <div class="cmp-badge">' + pr.series + ' · ' + pr.badge + '</div>' +
+          '  <h2 class="cmp-name">' + pr.name + '</h2>' +
+          '  <div class="cmp-price">' + fmt(pr.price) + '</div>' +
+          (pr.comboPrice ? '  <div class="cmp-combo">Combo: <strong>' + fmt(pr.comboPrice) + '</strong></div>' : '  <div class="cmp-combo">Includes AMS Combo</div>') +
+          '  <div class="cmp-actions">' +
+          '    <button type="button" class="cmp-btn" data-add-name="' + pr.name + '" data-add-price="' + pr.price + '">Add to Cart · ' + fmt(pr.price) + '</button>' +
+          (pr.comboPrice ? '    <button type="button" class="cmp-btn outline" data-add-name="' + pr.comboName + '" data-add-price="' + pr.comboPrice + '">Add Combo · ' + fmt(pr.comboPrice) + '</button>' : '') +
+          '    <a class="cmp-btn outline" href="' + pr.url + '">Full Details →</a>' +
+          '  </div>' +
+          '</th>'
+        );
+      }).join('') +
+      '</tr></thead>';
+
+    var rows = [
+      ['Build Volume', function (p) { return '<strong>' + p.buildVolume + '</strong>'; }],
+      ['Enclosure', function (p) { return p.enclosure; }],
+      ['Nozzle & Max Temp', function (p) { return p.nozzle; }],
+      ['Max Hotbed Temp', function (p) { return p.bedTemp; }],
+      ['Multi-Color (AMS)', function (p) { return '<span class="cmp-yes">' + p.ams + '</span>'; }],
+      ['Supported Filaments', function (p) { return p.materials; }],
+      ['ABS / ASA / Engineering', function (p) { return p.enclosedMaterials; }],
+      ['Acoustics / Motion', function (p) { return p.noise; }],
+      ['Best For', function (p) { return p.bestFor; }],
+    ];
+
+    var tbody =
+      '<tbody>' +
+      rows.map(function (r) {
+        return (
+          '<tr><th class="cmp-spec-col">' + r[0] + '</th>' +
+          cols.map(function (p) { return '<td>' + r[1](p) + '</td>'; }).join('') +
+          '</tr>'
+        );
+      }).join('') +
+      '</tbody>';
+
+    var tbl = document.querySelector('#cmp-table');
+    tbl.innerHTML = thead + tbody;
+    tbl.querySelectorAll('[data-add-name]').forEach(function (b) {
+      b.onclick = function () { addCart(b.dataset.addName, Number(b.dataset.addPrice)); };
+    });
+  }
+
+  document.querySelectorAll('#cmp-presets .cmp-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#cmp-presets .cmp-pill').forEach(function (x) { x.classList.remove('active'); });
+      btn.classList.add('active');
+      var p = btn.dataset.preset;
+      if (p === 'all') {
+        selectedIds = PRINTERS.map(function (x) { return x.id; });
+      } else {
+        selectedIds = PRINTERS.filter(function (x) { return x.tags.indexOf(p) !== -1; }).map(function (x) { return x.id; });
+      }
+      renderPicker();
+      renderTable();
+    });
+  });
+
+  renderPicker();
+  renderTable();
+})();
+</script>
+</body>
+</html>

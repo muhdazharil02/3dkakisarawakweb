@@ -32,7 +32,7 @@
     { id: 'x2d', sortOrder: 9, name: 'Bambu Lab X2D', category: '3D Printers', price: 3599, desc: 'The Dual-Nozzle 3D Printer for Everyone', tag: 'Dual-nozzle', image: 'assets/x2d/1.png', active: true },
     { id: 'x2d-ams-combo', sortOrder: 10, name: 'Bambu Lab X2D AMS Combo', category: '3D Printers', price: 4699, desc: 'The Dual-Nozzle 3D Printer for Everyone with AMS.', tag: 'Multicolor combo', image: 'assets/x2d/2.png', active: true },
     { id: 'p1s', sortOrder: 11, name: 'Bambu Lab P1S', category: '3D Printers', price: 1699, desc: 'A versatile enclosed workhorse.', tag: 'Maker favorite', image: 'https://portal.bblmw.com/home/banner/mo-P1S.jpg', active: true },
-    { id: 'h2d', sortOrder: 12, name: 'Bambu Lab H2D', category: '3D Printers', price: 4999, desc: 'Your personal manufacturing hub.', tag: 'Multi-function', image: 'assets/h2d/1.png', active: true },
+    { id: 'h2d', sortOrder: 12, name: 'Bambu Lab H2D', category: '3D Printers', price: 7299, desc: 'Your personal manufacturing hub.', tag: 'Multi-function', image: 'assets/h2d/1.png', active: true },
     { id: 'x1-carbon', sortOrder: 13, name: 'Bambu Lab X1 Carbon', category: '3D Printers', price: 2799, desc: 'Advanced printing, made approachable.', tag: 'Advanced', image: 'https://portal.bblmw.com/home/banner/H2D-mo-139c8d33e2ed.jpg', active: true },
     { id: 'pla-basic', sortOrder: 14, name: 'PLA Basic Filament', category: 'Filament', price: 89, desc: 'Everyday PLA · 1 kg spool.', tag: 'Bestseller', image: 'assets/pla-basic/jade-white.jpg', active: true },
     { id: 'pla-matte', sortOrder: 15, name: 'PLA Matte Filament', category: 'Filament', price: 89, desc: 'Matte finish PLA filament in multiple colors.', tag: 'Popular', image: 'assets/pla-matte/bone-white.jpg', active: true },
@@ -188,11 +188,40 @@
     return StoreData.resetProducts();
   };
 
+  function buildTrackingSummary(record) {
+    var phoneDigits = String((record.customer && record.customer.phone) || '').replace(/\D/g, '');
+    var emailLower = String((record.customer && record.customer.email) || '').trim().toLowerCase();
+    var firstName = String((record.customer && record.customer.name) || 'Customer').trim().split(/\s+/)[0];
+    return {
+      id: record.id,
+      status: record.status || 'Pending Payment',
+      paymentMethod: record.paymentMethod || 'Manual Transfer / DuitNow QR',
+      createdAt: record.createdAt || new Date().toISOString(),
+      updatedAt: record.updatedAt || record.createdAt || new Date().toISOString(),
+      customerFirstName: firstName,
+      phoneLast4: phoneDigits.slice(-4),
+      emailLower: emailLower,
+      shippingMethod: (record.shipping && record.shipping.methodLabel) || 'Standard',
+      postcode: (record.shipping && record.shipping.postcode) || '',
+      locationLabel: (record.shipping && record.shipping.locationLabel) || '',
+      collectionDestination: (record.shipping && record.shipping.collectionDestination) || null,
+      trackingNumber: record.trackingNumber || '',
+      trackingCarrier: record.trackingCarrier || '',
+      itemsCount: Array.isArray(record.items) ? record.items.reduce(function (s, it) { return s + (Number(it.qty) || 1); }, 0) : 0,
+      itemNames: Array.isArray(record.items) ? record.items.map(function (it) { return (it.qty || 1) + '× ' + it.name; }) : [],
+      grandTotal: Number(record.grandTotal) || 0,
+    };
+  }
+
   StoreData.addOrder = async function (order) {
     var record = Object.assign({}, order);
+    var trackingDoc = buildTrackingSummary(record);
     var db = getDb();
     if (db) {
       await db.collection('orders').doc(record.id).set(record);
+      try {
+        await db.collection('order_tracking').doc(record.id).set(trackingDoc);
+      } catch (e) {}
     }
     var localOrders = StoreData.getOrders().filter(function (o) {
       return o.id !== record.id;
@@ -223,6 +252,13 @@
         status: newStatus,
         updatedAt: updatedAt,
       });
+      try {
+        await db.collection('order_tracking').doc(orderId).set({
+          id: orderId,
+          status: newStatus,
+          updatedAt: updatedAt,
+        }, { merge: true });
+      } catch (e) {}
     }
     var orders = StoreData.getOrders();
     for (var i = 0; i < orders.length; i++) {
@@ -236,10 +272,83 @@
     return orders;
   };
 
+  StoreData.updateOrderTracking = async function (orderId, trackingNumber, trackingCarrier) {
+    var updatedAt = new Date().toISOString();
+    var tn = String(trackingNumber || '').trim();
+    var tc = String(trackingCarrier || '').trim();
+    var db = getDb();
+    if (db) {
+      await db.collection('orders').doc(orderId).update({
+        trackingNumber: tn,
+        trackingCarrier: tc,
+        updatedAt: updatedAt,
+      });
+      try {
+        await db.collection('order_tracking').doc(orderId).set({
+          id: orderId,
+          trackingNumber: tn,
+          trackingCarrier: tc,
+          updatedAt: updatedAt,
+        }, { merge: true });
+      } catch (e) {}
+    }
+    var orders = StoreData.getOrders();
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].id === orderId) {
+        orders[i].trackingNumber = tn;
+        orders[i].trackingCarrier = tc;
+        orders[i].updatedAt = updatedAt;
+        break;
+      }
+    }
+    StoreData.saveOrders(orders);
+    return orders;
+  };
+
+  /**
+   * Public Order Tracking lookup (requires exact Order ID + matching phone last-4 or email).
+   * Reads non-PII `order_tracking/{orderId}` in Firestore (no login required), with localStorage fallback.
+   */
+  StoreData.lookupOrderTracking = async function (orderId, verifyInput) {
+    var cleanId = String(orderId || '').trim().toUpperCase();
+    var verifyRaw = String(verifyInput || '').trim().toLowerCase();
+    var verifyDigits = verifyRaw.replace(/\D/g, '');
+    if (!cleanId) return { ok: false, error: 'Please enter your Order ID (e.g. 3DK-123456).' };
+    if (!verifyRaw) return { ok: false, error: 'Please enter your email address or the last 4 digits of your phone number.' };
+
+    var data = null;
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('order_tracking').doc(cleanId).get();
+        if (doc.exists) data = doc.data();
+      } catch (e) {}
+    }
+    if (!data) {
+      var local = StoreData.getOrders().find(function (o) {
+        return String(o.id || '').toUpperCase() === cleanId;
+      });
+      if (local) data = buildTrackingSummary(local);
+    }
+    if (!data) {
+      return { ok: false, error: 'Order "' + cleanId + '" was not found. Please check your Order ID or contact us on WhatsApp (018-2868038).' };
+    }
+
+    var emailMatch = data.emailLower && verifyRaw === data.emailLower;
+    var phoneMatch = data.phoneLast4 && verifyDigits.length >= 4 && verifyDigits.slice(-4) === data.phoneLast4;
+    if (!emailMatch && !phoneMatch) {
+      return { ok: false, error: 'Verification failed. The email or phone number does not match Order "' + cleanId + '".' };
+    }
+    return { ok: true, order: data };
+  };
+
   StoreData.deleteOrder = async function (orderId) {
     var db = getDb();
     if (db) {
       await db.collection('orders').doc(orderId).delete();
+      try {
+        await db.collection('order_tracking').doc(orderId).delete();
+      } catch (e) {}
     }
     var orders = StoreData.getOrders().filter(function (o) {
       return o.id !== orderId;
@@ -301,7 +410,9 @@
       _subject:
         record.type === 'kol_b2b'
           ? '[3DKaki Website] New KOL / B2B Inquiry from ' + (record.name || 'Customer')
-          : '[3DKaki Website] New Customer Message from ' + (record.name || 'Customer'),
+          : record.type === 'custom_print'
+            ? '[3DKaki Website] Custom 3D Printing Quote from ' + (record.name || 'Customer')
+            : '[3DKaki Website] New Customer Message from ' + (record.name || 'Customer'),
       _replyto: record.email || '',
       Name: record.name || '',
       Phone: record.phone || '',
