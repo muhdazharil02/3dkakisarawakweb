@@ -1,5 +1,10 @@
-/* 3DKaki Sarawak — Unified White & Orange Theme with Black Text */
+/* 3DKaki Sarawak — Unified Design System
+   Font: Plus Jakarta Sans (consistent across all pages)
+   Palette: White (#ffffff) + Soft Orange (#fff7ed) + Orange (#f97316 / #ea580c) + Black Text (#000000) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --orange: #f97316;
   --orange-dark: #ea580c;
   --orange-deep: #c2410c;
@@ -9,16 +14,35 @@
   --ink: #000000;
   --text: #111111;
   --muted: #333333;
+  --line: #fed7aa;
   --paper: #fff7ed;
   --white: #ffffff;
+}
+
+/* Global Typography Consistency */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, td, th, label, summary,
+button, input, select, textarea,
+header.nav,
+footer.site-footer,
+#mobile-drawer {
+  font-family: var(--font-main) !important;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: #ffffff;
   color: #000000;
+  line-height: 1.5;
 }
 
-/* Announcement & top bars: crisp orange banner with high-contrast text */
+/* Announcement & Topnote Bar */
 .topnote,
 .announce {
   background: #f97316 !important;
@@ -30,13 +54,19 @@ body {
 .announce a {
   color: #000000 !important;
   background: #ffffff;
-  padding: 2px 8px;
-  border-radius: 3px;
+  padding: 2px 9px;
+  border-radius: 4px;
   font-weight: 700;
-  margin-left: 8px;
+  margin-left: 6px;
 }
 
-/* Navbar accents: white background, black text, orange hover/CTA */
+.topnote a:hover,
+.announce a:hover {
+  background: #fff7ed !important;
+  color: #ea580c !important;
+}
+
+/* Navbar Consistency */
 header.nav {
   background: #ffffff !important;
   border-bottom: 2px solid #fed7aa !important;
@@ -62,6 +92,7 @@ header.nav .navtools button:hover,
 
 header.nav .submenu {
   border-color: #fed7aa !important;
+  border-radius: 6px !important;
 }
 
 header.nav .submenu a:hover {
@@ -69,61 +100,78 @@ header.nav .submenu a:hover {
 }
 
 header.nav .navtools .pill,
-.storepill,
-.pill {
+.storepill {
   background: #f97316 !important;
   color: #ffffff !important;
   border-color: #f97316 !important;
+  border-radius: 6px !important;
 }
 
 header.nav .navtools .pill:hover,
-.storepill:hover,
-.pill:hover {
+.storepill:hover {
   background: #ea580c !important;
 }
 
-/* Buttons & interactive controls */
+/* Primary Buttons & Controls */
 .btn,
 .buy button,
 .checkout,
 .ship-form button,
-.btn-primary {
+.btn-primary,
+.add-to-cart,
+.series .row a,
+.info-btn,
+.btn-orange {
   background: #f97316 !important;
   color: #ffffff !important;
-  border-color: #f97316 !important;
+  border: 1px solid #f97316 !important;
+  border-radius: 6px !important;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:hover:not(:disabled),
 .buy button:hover,
 .checkout:hover:not(:disabled),
 .ship-form button:hover,
-.btn-primary:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled),
+.add-to-cart:hover,
+.series .row a:hover,
+.info-btn:hover,
+.btn-orange:hover {
   background: #ea580c !important;
   border-color: #ea580c !important;
 }
 
-.btn.light {
+.btn.light,
+.info-btn.outline,
+.btn-outline {
   background: #ffffff !important;
   color: #000000 !important;
   border: 1.5px solid #f97316 !important;
+  border-radius: 6px !important;
 }
 
-.btn.light:hover {
+.btn.light:hover,
+.info-btn.outline:hover,
+.btn-outline:hover {
   background: #fff7ed !important;
   color: #ea580c !important;
 }
 
 .checkout:disabled,
-.btn-primary:disabled {
-  background: #d4d4d4 !important;
-  color: #555555 !important;
-  border-color: #d4d4d4 !important;
+.btn-primary:disabled,
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .filter {
   color: #000000 !important;
-  border-color: #fed7aa !important;
+  border: 1.5px solid #fed7aa !important;
   background: #ffffff !important;
+  border-radius: 6px !important;
+  font-weight: 600;
 }
 
 .filter.active,
@@ -133,7 +181,7 @@ header.nav .navtools .pill:hover,
   border-color: #f97316 !important;
 }
 
-/* Accents, eyebrows, category tags, links */
+/* Consistent Accents, Eyebrows, Links across ALL Pages */
 .card small,
 .cat,
 .family,
@@ -141,24 +189,74 @@ header.nav .navtools .pill:hover,
 .featured-head > a,
 .link,
 .series-shortcuts a,
-.eyebrow {
+.series-head a,
+.eyebrow,
+.label,
+.back,
+.shop,
+.sources a,
+.crumb a:hover {
   color: #ea580c !important;
 }
 
+/* Consistent Card Design & Vertical Alignment */
 .card,
-.product,
-.featured-card {
+article.product,
+.featured-card,
+.material,
+.video-card {
   background: #ffffff !important;
-  border-color: #f1e4d8 !important;
+  border: 1px solid #fed7aa !important;
+  border-radius: 8px !important;
   color: #000000 !important;
 }
 
+.card,
+article.product {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card .price-row,
+.card .row,
+article.product .buy {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+article.product .description {
+  height: auto !important;
+  min-height: 32px;
+  line-height: 1.45;
+}
+
+.art,
+.photo,
+.card img,
+.main-image,
+.material-image {
+  background: #fff7ed !important;
+  border-radius: 6px;
+}
+
 .card h3,
-.product h2,
+article.product h2,
 .featured-card h3,
 .featured-card strong,
 .price,
 .name,
+.series-head h2,
+.material h2,
+.video-info h3,
 h1, h2, h3, h4 {
   color: #000000;
 }
@@ -172,15 +270,31 @@ h1, h2, h3, h4 {
 .maker p,
 .intro p,
 .crumb,
-.count {
+.count,
+.subtitle,
+.material p,
+.material li,
+.video-info p,
+.note {
   color: #222222 !important;
 }
 
-/* Soft & learning sections: white / light orange with black text */
+/* Section Surfaces: Consistent White & Soft Orange */
 .soft,
-.page-intro {
+.page-intro,
+.intro,
+.page-head {
   background: #fff7ed !important;
   color: #000000 !important;
+}
+
+.page-intro,
+.intro {
+  border-bottom: 1px solid #fed7aa;
+}
+
+main .page-head {
+  background: transparent !important;
 }
 
 .learning {
@@ -198,19 +312,61 @@ h1, h2, h3, h4 {
 .learn-card {
   background: #ffffff !important;
   border: 1px solid #fed7aa !important;
-  border-radius: 6px;
-}
-
-.learn-card h3 {
-  color: #000000 !important;
+  border-radius: 8px !important;
+  display: flex;
+  flex-direction: column;
 }
 
 .learn-card a {
+  margin-top: auto;
   color: #ea580c !important;
   font-weight: 700;
 }
 
-/* Hero text contrast on index.html */
+/* Filament Guide Material Badge Pill (keep subtle, not solid nav pill) */
+.material .pill {
+  background: #fff7ed !important;
+  color: #ea580c !important;
+  border: 1px solid #fed7aa !important;
+  font-weight: 700 !important;
+  padding: 5px 10px !important;
+  border-radius: 99px !important;
+}
+
+.material-top,
+.material-footer,
+.series-head {
+  border-color: #fed7aa !important;
+}
+
+/* Learning Guides Tabs & Play Icons */
+.tabs {
+  border-bottom-color: #fed7aa !important;
+}
+
+.tabs button.active {
+  color: #ea580c !important;
+}
+
+.tabs button.active::after {
+  background: #f97316 !important;
+}
+
+.play {
+  color: #f97316 !important;
+  border: 2px solid #fed7aa;
+}
+
+.studio-wordmark::before {
+  background: linear-gradient(90deg, #f97316 0 45%, transparent 45% 55%, #000000 55%) !important;
+}
+
+/* Scanner Features Checkmarks */
+.features li::before {
+  color: #f97316 !important;
+}
+
+/* Hero Text Contrast on index.html */
 .hero.dark,
 .hero.dark h1,
 .hero.dark p,
@@ -227,12 +383,13 @@ h1, h2, h3, h4 {
   background: #f97316 !important;
 }
 
-/* Collection page add-to-cart buttons */
+/* Collection Page Add-to-Cart & Thumbnails */
 .soon[data-add] {
   background: #f97316 !important;
   color: #ffffff !important;
   border-color: #f97316 !important;
-  font-weight: 600;
+  border-radius: 6px !important;
+  font-weight: 700;
 }
 
 .soon[data-add]:hover {
@@ -243,44 +400,15 @@ h1, h2, h3, h4 {
   border-color: #f97316 !important;
 }
 
-/* Footer: clean white & orange border with crisp black text */
-.footer {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border-top: 3px solid #f97316 !important;
-}
-
-.footer h3,
-.footer h4 {
-  color: #000000 !important;
-}
-
-.footer a,
-.footer p,
-.footbottom,
-.bottom {
-  color: #222222 !important;
-}
-
-.footer a:hover {
-  color: #ea580c !important;
-}
-
-.footbottom,
-.bottom {
-  border-top: 1px solid #fed7aa !important;
-}
-
-/* Shipping calculator cards & badges in orange/white/black */
-.ship-form input:focus {
+/* Shipping Calculator Cards & Badges */
+.ship-form input:focus,
+.controls input:focus,
+.controls select:focus,
+.searchbox:focus-within {
   border-color: #f97316 !important;
 }
 
-.ship-card.pickup {
-  background: #fff7ed !important;
-  border-color: #fdba74 !important;
-}
-
+.ship-card.pickup,
 .ship-card.cargo {
   background: #fff7ed !important;
   border-color: #f97316 !important;
@@ -303,6 +431,7 @@ h1, h2, h3, h4 {
 .ship-wa-link {
   background: #f97316 !important;
   color: #ffffff !important;
+  border-radius: 6px !important;
 }
 
 .ship-wa-link:hover {
@@ -319,4 +448,5 @@ h1, h2, h3, h4 {
   background: #111111 !important;
   color: #ffffff !important;
   border-left: 4px solid #f97316;
+  border-radius: 6px !important;
 }

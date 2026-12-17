@@ -379,7 +379,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         <div class="panel-head">
           <div>
             <h2 style="margin:0">Filament Color Stock Manager (PLA, PETG, ABS/ASA, TPU)</h2>
-            <p style="margin:4px 0 0;font-size:12.5px;color:#333">Click any color swatch below to toggle <strong>In Stock</strong> vs <strong>Out of Stock (Crossed Out)</strong>, then click <strong>Save Stock Changes</strong>.</p>
+            <p style="margin:4px 0 0;font-size:12.5px;color:#333">Enter the exact <strong>spool quantity</strong> for each individual filament color (<strong>0</strong> = Out of Stock / crossed out), then click <strong>Save Stock Changes</strong>.</p>
           </div>
           <div class="toolbar" style="margin:0">
             <select id="adm-fil-family">
@@ -1230,26 +1230,30 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
     wrap.innerHTML = list.map(function (fil) {
       var inCount = fil.colors.filter(function (c) {
-        return FilamentCatalog.isColorInStock(fil.id, c, cachedFilamentStock);
+        return FilamentCatalog.getColorStockQty(fil.id, c, cachedFilamentStock) > 0;
       }).length;
+      var totalSpools = fil.colors.reduce(function (sum, c) {
+        return sum + FilamentCatalog.getColorStockQty(fil.id, c, cachedFilamentStock);
+      }, 0);
       var chips = fil.colors.map(function (c) {
-        var ok = FilamentCatalog.isColorInStock(fil.id, c, cachedFilamentStock);
+        var qty = FilamentCatalog.getColorStockQty(fil.id, c, cachedFilamentStock);
+        var ok = qty > 0;
         return (
-          '<button type="button" data-toggle-fil="' + esc(fil.id) + '" data-toggle-col="' + esc(c.id) + '" ' +
-          'style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;border:1px solid ' + (ok ? '#fed7aa' : '#fca5a5') + ';background:' + (ok ? '#fff' : '#fef2f2') + ';cursor:pointer;font-size:11.5px;color:#000;' + (ok ? '' : 'text-decoration:line-through;opacity:.75') + '">' +
-          '<span class="fil-swatch ' + (ok ? '' : 'oos') + '" style="background:' + esc(c.hex) + ';width:16px;height:16px;pointer-events:none"></span>' +
-          esc(c.name) +
-          '</button>'
+          '<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;border:1px solid ' + (ok ? '#fed7aa' : '#fca5a5') + ';background:' + (ok ? '#fff' : '#fef2f2') + ';font-size:11.5px;color:#000">' +
+          '  <span class="fil-swatch ' + (ok ? '' : 'oos') + '" style="background:' + esc(c.hex) + ';width:16px;height:16px;pointer-events:none;flex-shrink:0"></span>' +
+          '  <span style="' + (ok ? 'font-weight:600' : 'text-decoration:line-through;color:#666') + '">' + esc(c.name) + '</span>' +
+          '  <input type="number" min="0" max="999" value="' + qty + '" data-qty-fil="' + esc(fil.id) + '" data-qty-col="' + esc(c.id) + '" aria-label="Stock for ' + esc(fil.name + ' ' + c.name) + '" style="width:52px;padding:3px 5px;border:1px solid #d4d4d4;border-radius:4px;font-size:11.5px;font-weight:700;text-align:center;background:#fff;color:#000">' +
+          '</div>'
         );
       }).join('');
 
       return (
         '<div style="border:1px solid #fed7aa;border-radius:6px;padding:14px;background:#fff">' +
         '  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
-        '    <div><span class="pill-tag">' + esc(fil.family) + '</span> <strong style="font-size:15px;margin-left:6px">' + esc(fil.name) + '</strong> <span style="font-size:12px;color:#555">(' + inCount + '/' + fil.colors.length + ' in stock)</span></div>' +
+        '    <div><span class="pill-tag">' + esc(fil.family) + '</span> <strong style="font-size:15px;margin-left:6px">' + esc(fil.name) + '</strong> <span style="font-size:12px;color:#333">(' + inCount + '/' + fil.colors.length + ' colors · <strong>' + totalSpools + ' spools</strong>)</span></div>' +
         '    <div style="display:flex;gap:6px">' +
-        '      <button type="button" class="btn-outline" style="padding:5px 9px;font-size:11px" data-fil-all-in="' + esc(fil.id) + '">All In Stock</button>' +
-        '      <button type="button" class="btn-danger" style="padding:5px 9px;font-size:11px" data-fil-all-out="' + esc(fil.id) + '">All Out</button>' +
+        '      <button type="button" class="btn-outline" style="padding:5px 9px;font-size:11px" data-fil-all-in="' + esc(fil.id) + '">Set All = 12</button>' +
+        '      <button type="button" class="btn-danger" style="padding:5px 9px;font-size:11px" data-fil-all-out="' + esc(fil.id) + '">Set All = 0</button>' +
         '    </div>' +
         '  </div>' +
         '  <div style="display:flex;flex-wrap:wrap;gap:6px">' + chips + '</div>' +
@@ -1257,15 +1261,12 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       );
     }).join('');
 
-    wrap.querySelectorAll('[data-toggle-fil]').forEach(function (b) {
-      b.onclick = function () {
-        var fId = b.dataset.toggleFil;
-        var cId = b.dataset.toggleCol;
-        var fil = FilamentCatalog.findById(fId);
-        var col = fil && fil.colors.find(function (x) { return x.id === cId; });
-        if (!col) return;
-        var cur = FilamentCatalog.isColorInStock(fId, col, cachedFilamentStock);
-        cachedFilamentStock[FilamentCatalog.colorKey(fId, cId)] = !cur;
+    wrap.querySelectorAll('[data-qty-fil]').forEach(function (inp) {
+      inp.onchange = function () {
+        var fId = inp.dataset.qtyFil;
+        var cId = inp.dataset.qtyCol;
+        var val = Math.max(0, Math.floor(Number(inp.value) || 0));
+        cachedFilamentStock[FilamentCatalog.colorKey(fId, cId)] = val;
         renderFilamentStockManager();
       };
     });
@@ -1274,7 +1275,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       b.onclick = function () {
         var fil = FilamentCatalog.findById(b.dataset.filAllIn);
         if (!fil) return;
-        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = true; });
+        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = 12; });
         renderFilamentStockManager();
       };
     });
@@ -1283,7 +1284,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       b.onclick = function () {
         var fil = FilamentCatalog.findById(b.dataset.filAllOut);
         if (!fil) return;
-        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = false; });
+        fil.colors.forEach(function (c) { cachedFilamentStock[FilamentCatalog.colorKey(fil.id, c.id)] = 0; });
         renderFilamentStockManager();
       };
     });

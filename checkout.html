@@ -312,6 +312,23 @@ button,input,select{font:inherit}
     placeOrderBtn.textContent = 'Submitting order…';
     try {
       await StoreData.addOrder(orderRecord);
+      // Also notify 3dkakisarawak@gmail.com of the new customer order
+      StoreData.sendEmailToAdmin({
+        _subject: '[3DKaki Order] ' + ref + ' — ' + name + ' (' + result.grandTotalDisplay + ')',
+        _replyto: email,
+        OrderID: ref,
+        CustomerName: name,
+        CustomerPhone: phone,
+        CustomerEmail: email,
+        Postcode: result.postcode + ' (' + (result.locationLabel || '') + ')',
+        ShippingMethod: result.methodLabel,
+        CollectionPoint: result.collectionDestination || '-',
+        Items: items.map(function (it) { return it.qty + 'x ' + it.name; }).join(', '),
+        Subtotal: fmt(result.subtotal),
+        ShippingFee: result.shippingFeeDisplay,
+        GrandTotal: result.grandTotalDisplay,
+        Notes: notes || '-',
+      }).catch(function () {});
     } catch (err) {
       placeOrderBtn.disabled = false;
       syncCheckoutFormState();

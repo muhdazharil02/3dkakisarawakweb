@@ -16,11 +16,13 @@
   }
 
   function c(name, hex, inStock, imgFolder) {
+    var available = inStock !== false;
     var obj = {
       id: slug(name),
       name: name,
       hex: hex,
-      inStock: inStock !== false,
+      inStock: available,
+      defaultQty: available ? 12 : 0,
     };
     if (imgFolder) {
       obj.image = 'assets/' + imgFolder + '/' + slug(name) + '.jpg';
@@ -638,11 +640,22 @@
     } catch (e) {}
   };
 
-  FilamentCatalog.isColorInStock = function (filamentId, colorObj, overrides) {
+  FilamentCatalog.getColorStockQty = function (filamentId, colorObj, overrides) {
     var map = overrides || FilamentCatalog.getStockOverrides();
     var key = FilamentCatalog.colorKey(filamentId, colorObj.id);
-    if (typeof map[key] === 'boolean') return map[key];
-    return colorObj.inStock !== false;
+    if (typeof map[key] === 'number' && !isNaN(map[key])) {
+      return Math.max(0, Math.floor(map[key]));
+    }
+    if (typeof map[key] === 'boolean') {
+      return map[key] ? (colorObj.defaultQty || 12) : 0;
+    }
+    return typeof colorObj.defaultQty === 'number'
+      ? colorObj.defaultQty
+      : (colorObj.inStock !== false ? 12 : 0);
+  };
+
+  FilamentCatalog.isColorInStock = function (filamentId, colorObj, overrides) {
+    return FilamentCatalog.getColorStockQty(filamentId, colorObj, overrides) > 0;
   };
 
   FilamentCatalog.loadLiveStock = function () {

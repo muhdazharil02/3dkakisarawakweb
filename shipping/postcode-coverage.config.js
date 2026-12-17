@@ -25,7 +25,7 @@
     pickupLocation: '3DKaki Sarawak Store, Kuching, Sarawak',
     contactPhone: '018-2868038',
     whatsappNumber: '60182868038',
-    supportEmail: '3dkakisarawak@gmail.com',
+    supportEmail: 'hello@3dkaki.com',
   };
 
   /**

@@ -159,18 +159,24 @@
   function renderCardHtml(fil) {
     var st = getCardState(fil);
     var col = fil.colors[st.colorIdx] || fil.colors[0];
-    var inStock = FilamentCatalog.isColorInStock(fil.id, col, stockOverrides);
+    var stockQty = FilamentCatalog.getColorStockQty(fil.id, col, stockOverrides);
+    var inStock = stockQty > 0;
+    if (inStock && st.qty > stockQty) st.qty = stockQty;
     var inStockCount = fil.colors.filter(function (c) {
       return FilamentCatalog.isColorInStock(fil.id, c, stockOverrides);
     }).length;
+    var totalSpools = fil.colors.reduce(function (sum, c) {
+      return sum + FilamentCatalog.getColorStockQty(fil.id, c, stockOverrides);
+    }, 0);
     var unitPrice = st.variant === 'refill' && fil.hasRefill ? fil.refillPrice : fil.price;
     var imgSrc = col.image || FilamentCatalog.spoolSvgDataUri(col.hex, fil.name + ' · ' + col.name);
 
     var swatchesHtml = fil.colors
       .map(function (cObj, idx) {
-        var cStock = FilamentCatalog.isColorInStock(fil.id, cObj, stockOverrides);
+        var cQty = FilamentCatalog.getColorStockQty(fil.id, cObj, stockOverrides);
+        var cStock = cQty > 0;
         var cls = 'fil-swatch' + (idx === st.colorIdx ? ' selected' : '') + (cStock ? '' : ' oos');
-        var title = cObj.name + (cStock ? ' (In Stock)' : ' (Out of Stock)');
+        var title = cObj.name + (cStock ? ' (' + cQty + ' in stock)' : ' (Out of Stock — 0)');
         return (
           '<button type="button" class="' + cls + '" style="background:' + esc(cObj.hex) + '"' +
           ' data-fil="' + esc(fil.id) + '" data-idx="' + idx + '"' +
@@ -191,16 +197,16 @@
       '  <div class="fil-stage">' +
       '    <img src="' + esc(imgSrc) + '" alt="' + esc(fil.name + ' - ' + col.name) + '" loading="lazy">' +
       '    <span class="fil-stage-badge">' + esc(fil.badge) + '</span>' +
-      '    <span class="fil-stock-pill ' + (inStock ? 'in' : 'out') + '">' + (inStock ? 'In Stock' : 'Out of Stock') + '</span>' +
+      '    <span class="fil-stock-pill ' + (inStock ? 'in' : 'out') + '">' + (inStock ? stockQty + ' in stock' : 'Out of Stock (0)') + '</span>' +
       '  </div>' +
       '  <div class="fil-body">' +
-      '    <div class="fil-family">' + esc(fil.family) + ' · ' + inStockCount + '/' + fil.colors.length + ' colors available</div>' +
+      '    <div class="fil-family">' + esc(fil.family) + ' · ' + inStockCount + '/' + fil.colors.length + ' colors · ' + totalSpools + ' spools</div>' +
       '    <div class="fil-title-row"><h2>' + esc(fil.name) + '</h2><span class="fil-price">RM ' + unitPrice + '</span></div>' +
       '    <p class="fil-desc">' + esc(fil.desc) + '</p>' +
       '    <div class="fil-tags">' + fil.tags.map(function (t) { return '<span class="fil-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '    <div class="fil-selected-row">' +
       '      <span>Color: <strong>' + esc(col.name) + '</strong></span>' +
-      (inStock ? '<span style="color:#15803d;font-weight:700">Available</span>' : '<span class="oos-text">Out of Stock</span>') +
+      (inStock ? '<span style="color:#15803d;font-weight:700">' + stockQty + ' spools left</span>' : '<span class="oos-text">Out of Stock (0)</span>') +
       '    </div>' +
       '    <div class="fil-swatches">' + swatchesHtml + '</div>' +
       variantsHtml +
@@ -289,7 +295,9 @@
     card.querySelectorAll('[data-qty-fil]').forEach(function (btn) {
       btn.onclick = function () {
         var st = getCardState(fil);
-        st.qty = Math.max(1, st.qty + Number(btn.dataset.delta));
+        var col = fil.colors[st.colorIdx];
+        var maxQty = Math.max(1, FilamentCatalog.getColorStockQty(fil.id, col, stockOverrides));
+        st.qty = Math.min(maxQty, Math.max(1, st.qty + Number(btn.dataset.delta)));
         card.outerHTML = renderCardHtml(fil);
         bindSingleCard(fil);
       };

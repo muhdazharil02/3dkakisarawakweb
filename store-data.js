@@ -248,6 +248,39 @@
     return orders;
   };
 
+  StoreData.ADMIN_NOTIFICATION_EMAIL = '3dkakisarawak@gmail.com';
+
+  /**
+   * Sends customer messages / order notifications directly to 3dkakisarawak@gmail.com
+   * via FormSubmit AJAX endpoint (zero backend server required).
+   */
+  StoreData.sendEmailToAdmin = async function (payload) {
+    if (typeof fetch !== 'function') return { ok: false, skipped: true };
+    try {
+      var body = Object.assign(
+        {
+          _captcha: 'false',
+          _template: 'table',
+        },
+        payload || {}
+      );
+      var res = await fetch(
+        'https://formsubmit.co/ajax/' + encodeURIComponent(StoreData.ADMIN_NOTIFICATION_EMAIL),
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(body),
+        }
+      );
+      return { ok: res.ok };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : String(err) };
+    }
+  };
+
   StoreData.addInquiry = async function (inquiry) {
     var record = Object.assign(
       { createdAt: new Date().toISOString(), status: 'New' },
@@ -262,6 +295,23 @@
       list.unshift(record);
       localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list));
     } catch (e) {}
+
+    // Automatically email 3dkakisarawak@gmail.com whenever a customer submits a website message
+    StoreData.sendEmailToAdmin({
+      _subject:
+        record.type === 'kol_b2b'
+          ? '[3DKaki Website] New KOL / B2B Inquiry from ' + (record.name || 'Customer')
+          : '[3DKaki Website] New Customer Message from ' + (record.name || 'Customer'),
+      _replyto: record.email || '',
+      Name: record.name || '',
+      Phone: record.phone || '',
+      Email: record.email || '',
+      Organization: record.organization || '-',
+      Topic: record.topic || record.partnershipType || 'General Inquiry',
+      Message: record.message || '',
+      SubmittedAt: record.createdAt,
+    }).catch(function () {});
+
     return record;
   };
 
@@ -386,7 +436,7 @@
     { slug: 'shipping-policy', group: 'terms', label: 'Shipping Policy', url: 'shipping-policy.html', title: 'Shipping Policy', subtitle: 'Kuching Self-Pickup FREE, Bus Asia Cargo, and GDEX quotation.', content: '', visible: true, customOverride: false },
     { slug: 'privacy-policy', group: 'terms', label: 'Privacy Policy', url: 'privacy-policy.html', title: 'Privacy Policy', subtitle: 'Malaysian PDPA-aligned handling of customer contact and order data.', content: '', visible: true, customOverride: false },
     { slug: 'terms-of-service', group: 'terms', label: 'Terms of Service', url: 'terms-of-service.html', title: 'Terms of Service', subtitle: 'Terms governing purchases at 3DKaki Sarawak.', content: '', visible: true, customOverride: false },
-    { slug: 'contact-information', group: 'terms', label: 'Contact Information', url: 'contact-information.html', title: 'Contact Information', subtitle: 'Email: 3dkakisarawak@gmail.com · Phone / WhatsApp: 018-2868038', content: '', visible: true, customOverride: false },
+    { slug: 'contact-information', group: 'terms', label: 'Contact Information', url: 'contact-information.html', title: 'Contact Information', subtitle: 'Email: hello@3dkaki.com · Phone / WhatsApp: 018-2868038', content: '', visible: true, customOverride: false },
     { slug: 'about-us', group: 'company', label: 'About Us', url: 'about-us.html', title: 'About 3DKaki Sarawak', subtitle: 'Your local Sarawak partner for 3D printing and maker tools.', content: '', visible: true, customOverride: false },
     { slug: 'contact-us', group: 'company', label: 'Contact Us', url: 'contact-us.html', title: 'Contact Us', subtitle: 'Reach our Kuching team via form, email, or WhatsApp.', content: '', visible: true, customOverride: false },
     { slug: 'careers', group: 'company', label: 'Career with Us', url: 'careers.html', title: 'Career with Us', subtitle: 'Join the 3DKaki Sarawak team in Kuching.', content: '', visible: true, customOverride: false },

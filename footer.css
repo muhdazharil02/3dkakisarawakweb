@@ -4,14 +4,13 @@ footer.site-footer {
   color: #000000;
   border-top: 3px solid #f97316;
   padding: 52px 6% 26px;
-  font-family: 'DM Sans', sans-serif;
 }
 
 footer.site-footer .sf-grid {
   max-width: 1340px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.4fr 0.9fr 1fr 1fr;
+  grid-template-columns: 1.5fr 0.85fr 1fr 1fr;
   gap: 36px;
   align-items: start;
 }
@@ -20,7 +19,7 @@ footer.site-footer .sf-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 footer.site-footer .sf-brand img:first-child {
@@ -35,18 +34,48 @@ footer.site-footer .sf-brand img:last-child {
   display: block;
 }
 
+footer.site-footer .sf-dealer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff7ed;
+  border: 1px solid #f97316;
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+
+footer.site-footer .sf-company-reg {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000000;
+}
+
 footer.site-footer .sf-desc {
   margin: 0 0 10px;
   font-size: 13px;
   line-height: 1.6;
   color: #222222;
-  max-width: 300px;
+  max-width: 340px;
 }
 
 footer.site-footer .sf-meta {
   margin: 0 0 14px;
   font-size: 12.5px;
-  color: #333333;
+  line-height: 1.65;
+  color: #222222;
+}
+
+footer.site-footer .sf-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 footer.site-footer .sf-cta {
@@ -57,10 +86,11 @@ footer.site-footer .sf-cta {
   border: 1px solid #f97316;
   color: #ea580c;
   padding: 8px 13px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 footer.site-footer .sf-cta:hover {
@@ -68,8 +98,53 @@ footer.site-footer .sf-cta:hover {
   color: #ffffff;
 }
 
+footer.site-footer .sf-cta.sf-wa-btn {
+  background: #f97316;
+  color: #ffffff;
+}
+
+footer.site-footer .sf-cta.sf-wa-btn:hover {
+  background: #ea580c;
+}
+
+footer.site-footer .sf-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+footer.site-footer .sf-social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+footer.site-footer .sf-social-link:hover {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+footer.site-footer .sf-social-link svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  display: block;
+}
+
 footer.site-footer .sf-col h3 {
-  font: 800 13px Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: #000000;
@@ -81,8 +156,8 @@ footer.site-footer .sf-col a {
   font-size: 13.5px;
   color: #111111;
   text-decoration: none;
-  margin: 0 0 12px;
-  line-height: 1.4;
+  margin: 0 0 11px;
+  line-height: 1.45;
   transition: color 0.15s ease;
 }
 
@@ -101,7 +176,7 @@ footer.site-footer .sf-bottom {
   flex-wrap: wrap;
   gap: 12px;
   font-size: 12px;
-  color: #333333;
+  color: #222222;
 }
 
 footer.site-footer .sf-bottom-links {
@@ -112,7 +187,7 @@ footer.site-footer .sf-bottom-links {
 }
 
 footer.site-footer .sf-bottom a {
-  color: #222222;
+  color: #111111;
   text-decoration: none;
   font-weight: 600;
 }
