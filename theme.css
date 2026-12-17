@@ -449,4 +449,18 @@ main .page-head {
   color: #ffffff !important;
   border-left: 4px solid #f97316;
   border-radius: 6px !important;
+  z-index: 120 !important;
+}
+
+/* Ensure cart drawer, backdrop, and modals always stack cleanly ABOVE sticky header (z-index: 50) */
+.shade {
+  z-index: 95 !important;
+}
+
+aside.drawer {
+  z-index: 100 !important;
+}
+
+.fil-modal-shade {
+  z-index: 110 !important;
 }

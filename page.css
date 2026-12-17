@@ -102,7 +102,8 @@ body.info-page {
 }
 
 .info-card.highlight {
-  background: #fff7ed;
+  background: #ffffff;
+  border-color: #fed7aa;
 }
 
 .info-card small {
