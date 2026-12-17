@@ -3,7 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
-    "site": "3dkakisarawak",
+    "site": "dkakisarawak",
     "public": ".",
     "ignore": [
       "firebase.json",
