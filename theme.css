@@ -31,15 +31,25 @@ footer.site-footer,
   font-family: var(--font-main) !important;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  margin: 0;
   background: #ffffff;
   color: #000000;
   line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Announcement & Topnote Bar */

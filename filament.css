@@ -1,52 +1,80 @@
-/* Bambu Lab-Inspired Filament Storefront & Color Picker Modal Styles
-   White & Orange Theme with Black Text */
+/* Bambu Lab Filament Storefront & Color Picker Modal Styles
+   Aligned 100% with Store, Printers, and Info Page Design System
+   (White #ffffff + Soft Orange #fff7ed + Orange #f97316/#ea580c + Black #000000) */
+
 .fil-hero {
-  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  background: #fff7ed;
   border-bottom: 1px solid #fed7aa;
-  padding: 40px 6% 28px;
+  padding: 46px 6% 32px;
 }
 
 .fil-hero-inner {
-  max-width: 1360px;
+  max-width: 1340px;
   margin: 0 auto;
 }
 
+.fil-crumb {
+  font-size: 12px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.fil-crumb a {
+  color: #ea580c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fil-crumb a:hover {
+  text-decoration: underline;
+}
+
 .fil-hero h1 {
-  font: 800 clamp(28px, 3.8vw, 44px) Manrope, sans-serif;
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 800;
   letter-spacing: -1.3px;
-  margin: 10px 0 8px;
+  margin: 0 0 8px;
   color: #000000;
+  line-height: 1.12;
 }
 
 .fil-hero p {
   margin: 0;
   font-size: 14.5px;
   color: #222222;
-  max-width: 680px;
-  line-height: 1.55;
+  max-width: 700px;
+  line-height: 1.6;
 }
 
 .fil-controls-wrap {
-  max-width: 1360px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 22px 6% 10px;
+  padding: 26px 6% 14px;
+}
+
+.fil-top-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
 .fil-tabs {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
 }
 
 .fil-tab {
   border: 1.5px solid #fed7aa;
   background: #ffffff;
   color: #000000;
-  padding: 9px 18px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -58,30 +86,45 @@
   color: #ffffff;
 }
 
-.fil-toolbar {
+.fil-search-controls {
   display: flex;
-  gap: 12px;
+  gap: 9px;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 12px;
 }
 
-.fil-search {
-  flex: 1;
-  min-width: 220px;
-  max-width: 420px;
+.fil-search,
+.fil-sort {
   border: 1px solid #d4d4d4;
-  border-radius: 4px;
-  padding: 10px 13px;
-  font-size: 13px;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 12.5px;
   color: #000000;
   background: #ffffff;
 }
 
-.fil-search:focus {
+.fil-search {
+  width: 240px;
+}
+
+.fil-search:focus,
+.fil-sort:focus {
   outline: none;
   border-color: #f97316;
+}
+
+.fil-meta-bar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #222222;
 }
 
 .fil-legend {
@@ -89,59 +132,61 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  font-size: 12px;
-  color: #222222;
 }
 
 .fil-legend-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-weight: 600;
+  color: #000000;
 }
 
 .fil-toggle-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #000000;
   cursor: pointer;
 }
 
 .fil-grid {
-  max-width: 1360px;
+  max-width: 1340px;
   margin: 0 auto 72px;
-  padding: 10px 6% 0;
+  padding: 12px 6% 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
+/* Card structure mirrors store.html .product & printers.html .card */
 .fil-card {
   background: #ffffff;
   border: 1px solid #fed7aa;
   border-radius: 8px;
-  overflow: hidden;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .fil-card:hover {
-  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.12);
+  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.12);
   transform: translateY(-2px);
 }
 
 .fil-stage {
   position: relative;
-  height: 230px;
+  height: 220px;
   background: #fff7ed;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: 1px solid #f5e5d5;
+  padding: 8px;
 }
 
 .fil-stage img {
@@ -149,6 +194,7 @@
   height: 100%;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 
 .fil-stage-badge {
@@ -159,7 +205,7 @@
   color: #ea580c;
   border: 1px solid #fed7aa;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 4px 8px;
@@ -173,13 +219,13 @@
   font-size: 10.5px;
   font-weight: 700;
   padding: 4px 8px;
-  border-radius: 99px;
+  border-radius: 4px;
 }
 
 .fil-stock-pill.in {
   background: #ffffff;
-  color: #15803d;
-  border: 1px solid #86efac;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
 }
 
 .fil-stock-pill.out {
@@ -189,7 +235,7 @@
 }
 
 .fil-body {
-  padding: 16px;
+  padding: 14px 4px 2px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -197,7 +243,7 @@
 
 .fil-family {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #ea580c;
@@ -212,22 +258,25 @@
 }
 
 .fil-title-row h2 {
-  font: 800 18px Manrope, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
   margin: 0;
   color: #000000;
 }
 
 .fil-price {
-  font: 800 16px Manrope, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
   color: #000000;
   white-space: nowrap;
 }
 
 .fil-desc {
   font-size: 12px;
-  color: #333333;
+  color: #222222;
   line-height: 1.5;
   margin: 6px 0 10px;
+  min-height: 36px;
 }
 
 .fil-tags {
@@ -243,7 +292,7 @@
   background: #fff7ed;
   color: #000000;
   border: 1px solid #fed7aa;
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 4px;
 }
 
@@ -255,6 +304,11 @@
   font-size: 12px;
   margin-bottom: 8px;
   color: #000000;
+}
+
+.fil-selected-row .in-text {
+  color: #ea580c;
+  font-weight: 700;
 }
 
 .fil-selected-row .oos-text {
@@ -271,8 +325,8 @@
 
 .fil-swatch {
   position: relative;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid #d4d4d4;
   padding: 0;
@@ -291,7 +345,7 @@
   transform: scale(1.08);
 }
 
-/* Crossed-out style for Out-of-Stock colors (always clearly visible!) */
+/* Crossed-out style for Out-of-Stock colors (always clearly visible) */
 .fil-swatch.oos {
   opacity: 0.55;
   border-color: #ef4444;
@@ -327,11 +381,12 @@
   border: 1px solid #fed7aa;
   background: #ffffff;
   color: #000000;
-  padding: 6px 8px;
-  border-radius: 4px;
+  padding: 7px 8px;
+  border-radius: 6px;
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .fil-variant-btn.active {
@@ -342,6 +397,8 @@
 
 .fil-buy-row {
   margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f5e5d5;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -350,9 +407,10 @@
 .fil-qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #d4d4d4;
-  border-radius: 4px;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
   overflow: hidden;
+  background: #ffffff;
 }
 
 .fil-qty button {
@@ -363,6 +421,11 @@
   height: 36px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.fil-qty button:hover {
+  background: #ffedd5;
+  color: #ea580c;
 }
 
 .fil-qty span {
@@ -380,10 +443,11 @@
   color: #ffffff;
   height: 36px;
   padding: 0 14px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .fil-add-btn:hover:not(:disabled) {
@@ -392,7 +456,7 @@
 
 .fil-add-btn:disabled {
   background: #e5e5e5;
-  color: #666666;
+  color: #555555;
   cursor: not-allowed;
 }
 
@@ -401,7 +465,7 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
-  z-index: 90;
+  z-index: 110;
   display: none;
   align-items: center;
   justify-content: center;
@@ -434,7 +498,8 @@
 }
 
 .fil-modal-head h3 {
-  font: 800 18px Manrope, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
   margin: 0;
   color: #000000;
 }
@@ -466,6 +531,7 @@
   object-fit: contain;
   background: #ffffff;
   border-radius: 4px;
+  mix-blend-mode: multiply;
 }
 
 @media (max-width: 1024px) {
@@ -475,13 +541,20 @@
 }
 
 @media (max-width: 640px) {
+  .fil-hero {
+    padding: 32px 16px 24px;
+  }
+  .fil-controls-wrap {
+    padding: 18px 16px 10px;
+  }
+  .fil-search {
+    width: 100%;
+  }
+  .fil-search-controls {
+    width: 100%;
+  }
   .fil-grid {
     grid-template-columns: 1fr;
-    padding: 8px 14px 0;
-  }
-  .fil-controls-wrap,
-  .fil-hero {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding: 10px 16px 0;
   }
 }

@@ -22,23 +22,33 @@
 
 <section class="fil-hero">
   <div class="fil-hero-inner">
-    <div style="font-size:12px;color:#333;margin-bottom:8px"><a href="index.html" style="color:#ea580c;font-weight:700">Home</a> &nbsp;›&nbsp; <a href="store.html" style="color:#ea580c;font-weight:700">Store</a> &nbsp;›&nbsp; Filament Collection</div>
+    <div class="fil-crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="store.html">Store</a> &nbsp;›&nbsp; Filament</div>
     <h1>Bambu Lab 3D Printer Filament</h1>
-    <p>Browse every PLA, PETG, ABS / ASA, and TPU material and color. Click any color swatch to preview it before adding to cart—crossed-out swatches indicate currently out-of-stock colors.</p>
+    <p>Browse every PLA, PETG, ABS / ASA, and TPU material and color. Click any color swatch to preview stock and add to cart—crossed-out swatches indicate out-of-stock colors.</p>
   </div>
 </section>
 
 <section class="fil-controls-wrap">
-  <div class="fil-tabs" id="family-tabs" role="tablist" aria-label="Filament families"></div>
-  <div class="fil-toolbar">
-    <input id="search" class="fil-search" type="search" placeholder="Search filament type or color (e.g. Jade White, PETG HF, ASA, TPU for AMS)…" aria-label="Search filament">
-    <div class="fil-legend">
-      <span class="fil-legend-item"><span class="fil-swatch" style="background:#f97316;width:16px;height:16px;pointer-events:none"></span> In Stock</span>
-      <span class="fil-legend-item"><span class="fil-swatch oos" style="background:#94a3b8;width:16px;height:16px;pointer-events:none"></span> Out of Stock (Crossed Out)</span>
-      <label class="fil-toggle-label"><input type="checkbox" id="in-stock-only"> Hide types with zero stock</label>
+  <div class="fil-top-row">
+    <div class="fil-tabs" id="family-tabs" role="tablist" aria-label="Filament families"></div>
+    <div class="fil-search-controls">
+      <input id="search" class="fil-search" type="search" placeholder="Search filament or color…" aria-label="Search filament">
+      <select id="fil-sort" class="fil-sort" aria-label="Sort filaments">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
     </div>
   </div>
-  <div id="fil-count" style="font-size:12.5px;color:#333;font-weight:600"></div>
+  <div class="fil-meta-bar">
+    <div id="fil-count" style="font-weight:700;color:#000"></div>
+    <div class="fil-legend">
+      <span class="fil-legend-item"><span class="fil-swatch" style="background:#f97316;width:15px;height:15px;pointer-events:none"></span> In Stock</span>
+      <span class="fil-legend-item"><span class="fil-swatch oos" style="background:#94a3b8;width:15px;height:15px;pointer-events:none"></span> Out of Stock</span>
+      <label class="fil-toggle-label"><input type="checkbox" id="in-stock-only"> Hide out-of-stock types</label>
+    </div>
+  </div>
 </section>
 
 <main class="fil-grid" id="fil-grid" aria-label="Filament catalog"></main>
@@ -206,7 +216,7 @@
       '    <div class="fil-tags">' + fil.tags.map(function (t) { return '<span class="fil-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '    <div class="fil-selected-row">' +
       '      <span>Color: <strong>' + esc(col.name) + '</strong></span>' +
-      (inStock ? '<span style="color:#15803d;font-weight:700">' + stockQty + ' spools left</span>' : '<span class="oos-text">Out of Stock (0)</span>') +
+      (inStock ? '<span class="in-text">' + stockQty + ' spools left</span>' : '<span class="oos-text">Out of Stock (0)</span>') +
       '    </div>' +
       '    <div class="fil-swatches">' + swatchesHtml + '</div>' +
       variantsHtml +
@@ -246,9 +256,14 @@
       return true;
     });
 
+    var sortVal = (document.querySelector('#fil-sort') || {}).value || 'featured';
+    if (sortVal === 'low') list.sort(function (a, b) { return a.price - b.price; });
+    if (sortVal === 'high') list.sort(function (a, b) { return b.price - a.price; });
+    if (sortVal === 'az') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
     var totalColors = list.reduce(function (sum, f) { return sum + f.colors.length; }, 0);
     document.querySelector('#fil-count').textContent =
-      'Showing ' + list.length + ' filament type(s) · ' + totalColors + ' total colors (all colors displayed; crossed-out colors are out of stock)';
+      list.length + ' filament types · ' + totalColors + ' colors';
 
     var grid = document.querySelector('#fil-grid');
     grid.innerHTML =
@@ -329,6 +344,7 @@
     renderGrid();
   });
   document.querySelector('#in-stock-only').addEventListener('change', renderGrid);
+  document.querySelector('#fil-sort').addEventListener('change', renderGrid);
 
   renderTabs();
   renderGrid();
