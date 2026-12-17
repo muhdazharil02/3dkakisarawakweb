@@ -8,12 +8,12 @@
 <meta name="description" content="Shop all Bambu Lab PLA, PETG, ABS, ASA, and TPU filaments with live color swatches and availability at 3DKaki Sarawak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="filament.css">
-<link rel="stylesheet" href="footer.css">
-<link rel="stylesheet" href="theme.css">
-<script src="nav.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css?v=20261217b">
+<link rel="stylesheet" href="filament.css?v=20261217b">
+<link rel="stylesheet" href="footer.css?v=20261217b">
+<link rel="stylesheet" href="theme.css?v=20261217b">
+<script src="nav.js?v=20261217b" defer></script>
 </head>
 <body>
 <div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
@@ -105,7 +105,7 @@
 
 <div class="toast" id="toast" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-left:4px solid #f97316;padding:11px 18px;border-radius:4px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:95"></div>
 
-<script src="filament-data.js"></script>
+<script src="filament-data.js?v=20261217b"></script>
 <script>
 (function () {
   'use strict';
@@ -211,9 +211,9 @@
       '  </div>' +
       '  <div class="fil-body">' +
       '    <div class="fil-family">' + esc(fil.family) + ' · ' + inStockCount + '/' + fil.colors.length + ' colors · ' + totalSpools + ' spools</div>' +
-      '    <div class="fil-title-row"><h2>' + esc(fil.name) + '</h2><span class="fil-price">RM ' + unitPrice + '</span></div>' +
+      '    <div class="fil-title-row"><h2>' + esc(fil.name) + '</h2><span class="fil-price">RM ' + unitPrice.toLocaleString('en-MY', { minimumFractionDigits: 2 }) + '</span></div>' +
       '    <p class="fil-desc">' + esc(fil.desc) + '</p>' +
-      '    <div class="fil-tags">' + fil.tags.map(function (t) { return '<span class="fil-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '    <div class="fil-specs">' + fil.tags.map(esc).join(' · ') + '</div>' +
       '    <div class="fil-selected-row">' +
       '      <span>Color: <strong>' + esc(col.name) + '</strong></span>' +
       (inStock ? '<span class="in-text">' + stockQty + ' spools left</span>' : '<span class="oos-text">Out of Stock (0)</span>') +

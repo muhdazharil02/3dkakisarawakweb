@@ -1,55 +1,54 @@
 /* Bambu Lab Filament Storefront & Color Picker Modal Styles
-   Aligned 100% with Store, Printers, and Info Page Design System
-   (White #ffffff + Soft Orange #fff7ed + Orange #f97316/#ea580c + Black #000000) */
+   Aligned 100% with store.html, printers.html, and a-series.html Design System
+   (White #ffffff + Soft Orange Hero #fff7ed + Studio Photo #f4f4f2 + Orange #f97316/#ea580c + Black #000000) */
 
 .fil-hero {
   background: #fff7ed;
   border-bottom: 1px solid #fed7aa;
-  padding: 46px 6% 32px;
+  padding: 48px 6% 28px;
 }
 
 .fil-hero-inner {
-  max-width: 1340px;
+  max-width: 1500px;
   margin: 0 auto;
 }
 
 .fil-crumb {
-  font-size: 12px;
-  color: #333333;
-  margin-bottom: 12px;
+  font-size: 11px;
+  color: #444444;
+  margin-bottom: 14px;
 }
 
 .fil-crumb a {
-  color: #ea580c;
-  font-weight: 600;
+  color: #444444;
   text-decoration: none;
 }
 
 .fil-crumb a:hover {
-  text-decoration: underline;
+  color: #ea580c;
 }
 
 .fil-hero h1 {
-  font-size: clamp(28px, 3.8vw, 44px);
+  font-size: clamp(32px, 4vw, 47px);
   font-weight: 800;
-  letter-spacing: -1.3px;
-  margin: 0 0 8px;
+  letter-spacing: -1.6px;
+  margin: 0 0 6px;
   color: #000000;
-  line-height: 1.12;
+  line-height: 1.1;
 }
 
 .fil-hero p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   color: #222222;
-  max-width: 700px;
-  line-height: 1.6;
+  max-width: 720px;
+  line-height: 1.55;
 }
 
 .fil-controls-wrap {
-  max-width: 1340px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 26px 6% 14px;
+  padding: 28px 6% 0;
 }
 
 .fil-top-row {
@@ -58,7 +57,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .fil-tabs {
@@ -71,9 +70,9 @@
   border: 1.5px solid #fed7aa;
   background: #ffffff;
   color: #000000;
-  padding: 9px 15px;
+  padding: 9px 14px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -95,16 +94,16 @@
 
 .fil-search,
 .fil-sort {
-  border: 1px solid #d4d4d4;
-  border-radius: 6px;
-  padding: 9px 12px;
-  font-size: 12.5px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 12px;
   color: #000000;
   background: #ffffff;
 }
 
 .fil-search {
-  width: 240px;
+  width: 220px;
 }
 
 .fil-search:focus,
@@ -113,24 +112,24 @@
   border-color: #f97316;
 }
 
+/* Clean count & legend row — matches store.html's uncluttered count bar */
 .fil-meta-bar {
   display: flex;
   gap: 14px;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  padding: 10px 14px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  border-radius: 6px;
+  padding: 0 0 15px;
+  background: transparent;
+  border: 0;
   font-size: 12px;
-  color: #222222;
+  color: #333333;
 }
 
 .fil-legend {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -138,8 +137,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
-  color: #000000;
+  font-weight: 500;
+  color: #333333;
 }
 
 .fil-toggle-label {
@@ -152,41 +151,46 @@
   cursor: pointer;
 }
 
+.fil-toggle-label input {
+  accent-color: #f97316;
+}
+
 .fil-grid {
-  max-width: 1340px;
-  margin: 0 auto 72px;
-  padding: 12px 6% 0;
+  max-width: 1500px;
+  margin: 0 auto 75px;
+  padding: 0 6%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* Card structure mirrors store.html .product & printers.html .card */
+/* Card mirrors store.html article.product & a-series.html .card */
 .fil-card {
   background: #ffffff;
   border: 1px solid #fed7aa;
   border-radius: 8px;
-  padding: 12px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .fil-card:hover {
-  box-shadow: 0 10px 26px rgba(249, 115, 22, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   transform: translateY(-2px);
 }
 
+/* Seamless neutral studio photo frame — matches store.html .art & a-series.html .photo */
 .fil-stage {
   position: relative;
-  height: 220px;
-  background: #fff7ed;
+  height: 230px;
+  background: #f4f4f2;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 8px;
+  padding: 0;
 }
 
 .fil-stage img {
@@ -194,7 +198,6 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: multiply;
 }
 
 .fil-stage-badge {
@@ -202,24 +205,23 @@
   top: 10px;
   left: 10px;
   background: #ffffff;
-  color: #ea580c;
-  border: 1px solid #fed7aa;
-  font-size: 10px;
-  font-weight: 700;
+  color: #222222;
+  font-size: 9px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 5px 8px;
+  border-radius: 3px;
 }
 
 .fil-stock-pill {
   position: absolute;
   top: 10px;
   right: 10px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .fil-stock-pill.in {
@@ -235,19 +237,19 @@
 }
 
 .fil-body {
-  padding: 14px 4px 2px;
+  padding: 14px 3px 2px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .fil-family {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #ea580c;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .fil-title-row {
@@ -258,42 +260,34 @@
 }
 
 .fil-title-row h2 {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   margin: 0;
   color: #000000;
 }
 
 .fil-price {
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
   color: #000000;
   white-space: nowrap;
 }
 
 .fil-desc {
-  font-size: 12px;
-  color: #222222;
-  line-height: 1.5;
-  margin: 6px 0 10px;
-  min-height: 36px;
+  font-size: 11.5px;
+  color: #333333;
+  line-height: 1.48;
+  margin: 5px 0 8px;
+  min-height: 34px;
 }
 
-.fil-tags {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.fil-tag {
-  font-size: 10.5px;
-  font-weight: 600;
-  background: #fff7ed;
-  color: #000000;
-  border: 1px solid #fed7aa;
-  padding: 3px 8px;
-  border-radius: 4px;
+/* Clean inline spec line instead of busy boxed pills */
+.fil-specs {
+  font-size: 11px;
+  color: #555555;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f2f2f0;
 }
 
 .fil-selected-row {
@@ -309,30 +303,32 @@
 .fil-selected-row .in-text {
   color: #ea580c;
   font-weight: 700;
+  font-size: 11.5px;
 }
 
 .fil-selected-row .oos-text {
   color: #b91c1c;
   font-weight: 700;
+  font-size: 11.5px;
 }
 
 .fil-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 14px;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
 .fil-swatch {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2px solid #d4d4d4;
+  border: 1.5px solid #d4d4d4;
   padding: 0;
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.12s ease;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
 }
 
 .fil-swatch:hover {
@@ -341,11 +337,11 @@
 
 .fil-swatch.selected {
   border-color: #f97316;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #f97316;
-  transform: scale(1.08);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #f97316;
+  transform: scale(1.06);
 }
 
-/* Crossed-out style for Out-of-Stock colors (always clearly visible) */
+/* Crossed-out style for Out-of-Stock colors */
 .fil-swatch.oos {
   opacity: 0.55;
   border-color: #ef4444;
@@ -367,7 +363,7 @@
 }
 
 .fil-swatch.oos.selected {
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #dc2626;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #dc2626;
 }
 
 .fil-variants {
@@ -378,13 +374,13 @@
 
 .fil-variant-btn {
   flex: 1;
-  border: 1px solid #fed7aa;
-  background: #ffffff;
-  color: #000000;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  color: #333333;
   padding: 7px 8px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: 700;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -393,45 +389,47 @@
   background: #fff7ed;
   border-color: #f97316;
   color: #ea580c;
+  font-weight: 700;
 }
 
 .fil-buy-row {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #f5e5d5;
+  border-top: 1px solid #f2f2f0;
   display: flex;
   gap: 8px;
   align-items: center;
+  justify-content: space-between;
 }
 
 .fil-qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #fed7aa;
-  border-radius: 6px;
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
   overflow: hidden;
   background: #ffffff;
 }
 
 .fil-qty button {
   border: 0;
-  background: #fff7ed;
+  background: #f6f6f5;
   color: #000000;
   width: 28px;
-  height: 36px;
+  height: 34px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .fil-qty button:hover {
-  background: #ffedd5;
+  background: #fff7ed;
   color: #ea580c;
 }
 
 .fil-qty span {
-  min-width: 28px;
+  min-width: 26px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #000000;
 }
@@ -441,10 +439,10 @@
   border: 0;
   background: #f97316;
   color: #ffffff;
-  height: 36px;
+  height: 34px;
   padding: 0 14px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -519,8 +517,8 @@
   gap: 14px;
   align-items: center;
   margin-bottom: 14px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
+  background: #f4f4f2;
+  border: 1px solid #e5e5e5;
   border-radius: 6px;
   padding: 10px;
 }
@@ -529,9 +527,8 @@
   width: 110px;
   height: 96px;
   object-fit: contain;
-  background: #ffffff;
+  background: #f4f4f2;
   border-radius: 4px;
-  mix-blend-mode: multiply;
 }
 
 @media (max-width: 1024px) {
@@ -542,10 +539,10 @@
 
 @media (max-width: 640px) {
   .fil-hero {
-    padding: 32px 16px 24px;
+    padding: 34px 16px 24px;
   }
   .fil-controls-wrap {
-    padding: 18px 16px 10px;
+    padding: 20px 16px 0;
   }
   .fil-search {
     width: 100%;
@@ -555,6 +552,6 @@
   }
   .fil-grid {
     grid-template-columns: 1fr;
-    padding: 10px 16px 0;
+    padding: 0 16px;
   }
 }
