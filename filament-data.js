@@ -621,6 +621,15 @@
     },
   ];
 
+  // Ensure every filament color across all 26 types uses a studio 3D-printed twisted-ball photo
+  FilamentCatalog.FILAMENTS.forEach(function (fil) {
+    fil.colors.forEach(function (col) {
+      if (!col.image) {
+        col.image = 'assets/filaments/' + fil.id + '/' + col.id + '.jpg';
+      }
+    });
+  });
+
   // Stock override map: { "pla-basic::gold": false, ... }
   FilamentCatalog.colorKey = function (filamentId, colorId) {
     return filamentId + '::' + colorId;
