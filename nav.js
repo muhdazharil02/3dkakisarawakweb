@@ -395,10 +395,13 @@
     buildLinks(companyCol, 'Company', 'company');
 
     // If current page is an existing policy/company page with admin-edited content, apply override
-    var currentFile = (window.location.pathname.split('/').pop() || '').toLowerCase();
-    if (currentFile && currentFile !== 'info.html') {
+    // Works with both .html URLs (Firebase/GitHub) and clean URLs without .html (Cloudflare Pages)
+    var currentSlug = (window.location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');
+    if (currentSlug && currentSlug !== 'info') {
       var match = pagesData.items.find(function (p) {
-        return p.url && p.url.toLowerCase() === currentFile && p.customOverride;
+        var urlSlug = String(p.url || '').toLowerCase().replace(/\.html$/, '');
+        var pSlug = String(p.slug || '').toLowerCase();
+        return p.customOverride && (urlSlug === currentSlug || pSlug === currentSlug);
       });
       if (match) {
         var h1 = document.querySelector('.info-hero h1');
