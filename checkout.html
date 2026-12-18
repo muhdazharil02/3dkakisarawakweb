@@ -8,64 +8,80 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261218">
 <link rel="shortcut icon" href="favicon.ico?v=20261218">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261218">
-<meta name="description" content="Complete your 3DKaki Sarawak order with verified postcode-based shipping.">
+<meta name="description" content="Complete your 3DKaki Sarawak order with Self-Pickup in Kuching or Bus Asia Cargo shipping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#10a957;--ink:#111;--muted:#666;--paper:#f6f6f5}
+:root{--green:#f97316;--ink:#111;--muted:#555;--paper:#fff7ed}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fafafa}
+body{margin:0;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;background:#fafafa}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-.topnote{height:31px;background:#101010;color:#e4e4e4;font-size:11px;display:flex;justify-content:center;align-items:center}
-.topnote a{color:#78d99b;margin-left:5px}
-.page-head{padding:36px 6% 24px;background:#fff;border-bottom:1px solid #eee}
-.crumb{font-size:11.5px;color:#777;margin-bottom:10px}
-.crumb a:hover{color:var(--green)}
-.page-head h1{font:700 clamp(26px,3.2vw,38px) Manrope,sans-serif;letter-spacing:-1.2px;margin:0 0 6px}
-.page-head p{margin:0;color:var(--muted);font-size:13.5px}
+.topnote{height:31px;background:#f97316;color:#fff;font-size:11px;display:flex;justify-content:center;align-items:center}
+.page-head{padding:36px 6% 24px;background:#fff7ed;border-bottom:1px solid #fed7aa}
+.crumb{font-size:11.5px;color:#555;margin-bottom:10px}
+.crumb a:hover{color:#ea580c}
+.page-head h1{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-1.2px;margin:0 0 6px}
+.page-head p{margin:0;color:#222;font-size:13.5px}
 .wrap{max-width:1200px;margin:28px auto 72px;padding:0 6%;display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:start}
-.panel{background:#fff;border:1px solid #eaeaea;border-radius:6px;padding:24px}
-.panel h2{font:700 18px Manrope,sans-serif;margin:0 0 14px;letter-spacing:-.4px}
+.panel{background:#fff;border:1px solid #fed7aa;border-radius:8px;padding:24px;min-width:0}
+.panel h2{font-size:18px;font-weight:800;margin:0 0 14px;letter-spacing:-.3px}
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
 .field.full{grid-column:1/-1}
-.field label{font-size:12px;font-weight:600;color:#333}
-.field input,.field textarea{border:1px solid #d5d5d5;border-radius:4px;padding:10px 12px;font-size:13px;background:#fff;color:#111}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.field label{font-size:12px;font-weight:700;color:#000}
+.field input,.field textarea,.field select{width:100%;max-width:100%;min-width:0;border:1px solid #d5d5d5;border-radius:6px;padding:10px 12px;font-size:13px;background:#fff;color:#000}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#f97316}
+.deliv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.deliv-opt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid #e5e5e5;border-radius:8px;padding:14px;cursor:pointer;background:#fff;transition:all .15s ease}
+.deliv-opt:hover{border-color:#f97316}
+.deliv-opt.active{border-color:#f97316;background:#fff7ed}
+.deliv-opt input{margin-top:3px;accent-color:#f97316}
+.deliv-opt strong{display:block;font-size:13.5px;color:#000;margin-bottom:2px}
+.deliv-opt small{display:block;font-size:11.5px;color:#444;line-height:1.4}
+.deliv-fee-tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;color:#ea580c}
+.sub-box{background:#fafafa;border:1px solid #ece8e2;border-radius:8px;padding:16px;margin-bottom:6px;min-width:0;overflow:hidden}
+.sub-box h3{margin:0 0 10px;font-size:13.5px;font-weight:800;color:#000}
+.pickup-list{display:grid;gap:10px}
+.pickup-opt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid #e5e5e5;border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;transition:all .15s ease}
+.pickup-opt.active{border-color:#f97316;background:#fff7ed}
+.pickup-opt input{margin-top:3px;accent-color:#f97316}
+.pickup-opt strong{display:block;font-size:13px;color:#000;margin-bottom:3px}
+.pickup-opt span{display:block;font-size:12px;color:#333;line-height:1.48}
+.cargo-breakdown{margin-top:12px;padding:12px;border-radius:6px;background:#fff;border:1px solid #fed7aa;font-size:12px;line-height:1.55;color:#111}
+.cargo-breakdown .cb-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #f3e6d8}
+.cargo-breakdown .cb-row:last-child{border-bottom:0}
+.cargo-notice{margin-top:10px;font-size:11.5px;color:#444;line-height:1.5}
 .order-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
-.order-item small{display:block;color:#777;margin-top:2px;font-size:11.5px}
-.btn-primary{width:100%;border:0;background:#111;color:#fff;padding:13px 18px;border-radius:4px;font-size:13.5px;font-weight:600;cursor:pointer}
-.btn-primary:hover:not(:disabled){background:var(--green)}
+.order-item small{display:block;color:#555;margin-top:2px;font-size:11.5px}
+.btn-primary{width:100%;border:0;background:#f97316;color:#fff;padding:13px 18px;border-radius:6px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn-primary:hover:not(:disabled){background:#ea580c}
 .btn-primary:disabled{background:#bdbdbd;cursor:not-allowed}
-.btn-secondary{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd;background:#fff;color:#111;padding:9px 14px;border-radius:4px;font-size:12.5px;font-weight:600}
-.btn-secondary:hover{border-color:#111}
-.test-note{margin-top:12px;padding:10px 12px;border-radius:4px;background:#f5f5f3;color:#555;font-size:11.5px;line-height:1.45}
-.empty-box{max-width:560px;margin:56px auto;text-align:center;background:#fff;border:1px solid #eaeaea;border-radius:6px;padding:42px 28px}
-.empty-box h2{font:700 22px Manrope,sans-serif;margin:0 0 8px}
-.empty-box p{color:#666;font-size:13.5px;margin:0 0 20px}
-.confirm-box{margin-top:16px;padding:16px;border-radius:5px;background:#f1fbf5;border:1px solid #bce8cd;color:#14532d;font-size:13px;line-height:1.55}
-.confirm-box h3{margin:0 0 6px;font:700 16px Manrope,sans-serif}
-.footer{background:#0d0d0d;color:#ddd;padding:34px 6% 22px;font-size:11px}
-.footbottom{max-width:1200px;margin:auto;display:flex;justify-content:space-between;color:#888;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:0 16px}.field-grid{grid-template-columns:1fr}.page-head{padding:26px 16px 20px}}
+.btn-secondary{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #fed7aa;background:#fff;color:#000;padding:9px 14px;border-radius:6px;font-size:12.5px;font-weight:700}
+.btn-secondary:hover{border-color:#f97316;color:#ea580c;background:#fff7ed}
+.empty-box{max-width:560px;margin:56px auto;text-align:center;background:#fff;border:1px solid #fed7aa;border-radius:8px;padding:42px 28px}
+.empty-box h2{font-size:22px;font-weight:800;margin:0 0 8px}
+.empty-box p{color:#444;font-size:13.5px;margin:0 0 20px}
+.confirm-box{margin-top:16px;padding:18px;border-radius:8px;background:#fff7ed;border:1.5px solid #f97316;color:#000;font-size:13px;line-height:1.6}
+.confirm-box h3{margin:0 0 8px;font-size:17px;font-weight:800;color:#ea580c}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:0 16px}.field-grid,.deliv-grid{grid-template-columns:1fr}.page-head{padding:26px 16px 20px}}
 </style>
-<link rel="stylesheet" href="nav.css">
-<link rel="stylesheet" href="shipping/shipping.css">
-<script src="nav.js" defer></script>
-<link rel="stylesheet" href="footer.css">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css?v=20261218">
+<link rel="stylesheet" href="shipping/shipping.css?v=20261218">
+<script src="nav.js?v=20261218" defer></script>
+<link rel="stylesheet" href="footer.css?v=20261218">
+<link rel="stylesheet" href="theme.css?v=20261218">
 </head>
 <body>
-<div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
-<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="printers.html">All 3D Printers</a><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="store.html?filament=PLA#products">Filament</a><div class="submenu"><div class="nested-parent"><a href="store.html?filament=PLA#products">PLA</a><div class="submenu nested-menu"><a href="pla-basic.html">PLA Basic</a><a href="pla-matte.html">PLA Matte</a><a href="pla-silk-plus.html">PLA Silk+</a></div></div><div class="nested-parent"><a href="store.html?filament=PETG#products">PETG</a><div class="submenu nested-menu"><a href="petg-basic.html">PETG Basic</a></div></div><a href="abs.html">ABS</a><a href="tpu-95a-hf.html">TPU 95A HF</a><a href="filament-guide.html">Filament Guide</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="index.html#footer">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart">♧ <span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
-<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="printers.html">All 3D Printers</a><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="pla-basic.html">PLA Basic</a><a href="pla-matte.html">PLA Matte</a><a href="pla-silk-plus.html">PLA Silk+</a><a href="petg-basic.html">PETG Basic</a><a href="abs.html">ABS</a><a href="tpu-95a-hf.html">TPU 95A HF</a><a href="filament-guide.html">Filament Guide</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="index.html#footer">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
+<div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
+<header class="nav"><a class="brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img class="bambu" src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a><nav class="navlinks" aria-label="Main navigation"><div class="navitem"><a href="printers.html">3D Printers</a><div class="submenu"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose Quiz</a></div></div><div class="navitem"><a href="laser-combo-printers.html">Laser &amp; Crafting</a><div class="submenu"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></div><div class="navitem"><a href="s1-3d-scanner.html">Scanner</a><div class="submenu"><a href="s1-3d-scanner.html">S1 3D Scanner</a></div></div><div class="navitem"><a href="ams.html">AMS</a><div class="submenu"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></div><div class="navitem"><a href="filament.html">Filament</a><div class="submenu"><a href="filament.html">All Filaments</a></div></div><a href="store.html?category=Accessories#products">Accessories</a><div class="navitem"><a href="learning-guides.html">Support</a><div class="submenu"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Your Order</a><a href="printing-service.html">Custom 3D Printing Service</a><a href="contact-us.html">Contact Us</a></div></div></nav><div class="navtools"><button class="search" type="button" aria-label="Search products">⌕</button><button class="cartbtn" type="button" aria-label="Shopping cart"><span id="cart-count">0</span></button><a class="pill" href="store.html">Shop</a><button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button></div></header>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation"><details class="m-group"><summary>3D Printers</summary><div class="m-sub"><a href="a-series.html">A Series Printers</a><a href="p-series.html">P Series Printers</a><a href="x-series.html">X Series Printers</a><a href="h-series.html">H Series Printers</a><a href="compare-printers.html">Compare Printers</a><a href="printer-quiz.html">Help Me Choose Quiz</a></div></details><details class="m-group"><summary>Laser &amp; Crafting</summary><div class="m-sub"><a href="laser-combo-printers.html">Diode Laser</a><a href="co2-laser.html">CO₂ Laser</a></div></details><a href="s1-3d-scanner.html">S1 3D Scanner</a><details class="m-group"><summary>AMS</summary><div class="m-sub"><a href="ams.html">All AMS</a><a href="ams.html#ams-2-pro">AMS 2 Pro</a><a href="ams.html#ams-ht">AMS HT</a><a href="ams.html#ams-lite">AMS Lite</a></div></details><details class="m-group"><summary>Filament</summary><div class="m-sub"><a href="filament.html">All Filaments</a></div></details><a href="store.html?category=Accessories#products">Accessories</a><details class="m-group"><summary>Support</summary><div class="m-sub"><a href="learning-guides.html">Learning Guides</a><a href="filament-guide.html">Filament Guide</a><a href="track-order.html">Track Your Order</a><a href="printing-service.html">Custom 3D Printing Service</a><a href="contact-us.html">Contact Us</a></div></details><a href="store.html">Shop All Products</a></nav>
 
 <section class="page-head">
   <div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; <a href="store.html#cart">Cart</a> &nbsp;›&nbsp; Checkout</div>
   <h1>Checkout</h1>
-  <p>Review your verified shipping method and order summary before confirming.</p>
+  <p>Choose your delivery option (Kuching Self-Pickup or Bus Asia Cargo) and review your order summary before submitting.</p>
 </section>
 
 <main id="checkout-root"></main>
@@ -73,64 +89,31 @@ button,input,select{font:inherit}
 <footer class="site-footer" id="footer">
   <div class="sf-grid">
     <div>
-      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home">
-        <img src="assets/3dkaki-logo.png" alt="3DKaki">
-        <img src="assets/bambu-lab-logo.png" alt="Bambu Lab">
-      </a>
+      <a class="sf-brand" href="index.html" aria-label="3DKaki Sarawak home"><img src="assets/3dkaki-logo.png" alt="3DKaki"><img src="assets/bambu-lab-logo.png" alt="Bambu Lab"></a>
       <p class="sf-desc">Your local partner in Sarawak for Bambu Lab 3D printers, laser cutters, 3D scanners, filaments, and maker supplies.</p>
       <p class="sf-meta">Kuching, Sarawak · Serving Sarawak &amp; Malaysia</p>
       <a class="sf-cta" href="contact-us.html">Contact Our Team →</a>
     </div>
-    <div class="sf-col">
-      <h3>Shop</h3>
-      <a href="printers.html">3D Printers</a>
-      <a href="laser-combo-printers.html">Laser &amp; Crafting</a>
-      <a href="s1-3d-scanner.html">S1 3D Scanner</a>
-      <a href="ams.html">AMS Systems</a>
-      <a href="store.html?filament=PLA#products">Filament</a>
-      <a href="learning-guides.html">Learning Guides</a>
-    </div>
-    <div class="sf-col">
-      <h3>Terms &amp; Policies</h3>
-      <a href="return-refund-policy.html">Return &amp; Refund Policy</a>
-      <a href="shipping-policy.html">Shipping Policy</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms-of-service.html">Terms of Service</a>
-      <a href="contact-information.html">Contact Information</a>
-    </div>
-    <div class="sf-col">
-      <h3>Company</h3>
-      <a href="about-us.html">About Us</a>
-      <a href="contact-us.html">Contact Us</a>
-      <a href="careers.html">Career with Us</a>
-      <a href="financing-options.html">Financing Options</a>
-      <a href="news-insights.html">News &amp; Insights</a>
-      <a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a>
-    </div>
+    <div class="sf-col"><h3>Shop</h3><a href="printers.html">3D Printers</a><a href="laser-combo-printers.html">Laser &amp; Crafting</a><a href="s1-3d-scanner.html">S1 3D Scanner</a><a href="ams.html">AMS Systems</a><a href="filament.html">Filament</a><a href="learning-guides.html">Learning Guides</a></div>
+    <div class="sf-col"><h3>Terms &amp; Policies</h3><a href="return-refund-policy.html">Return &amp; Refund Policy</a><a href="shipping-policy.html">Shipping Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="contact-information.html">Contact Information</a></div>
+    <div class="sf-col"><h3>Company</h3><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="careers.html">Career with Us</a><a href="financing-options.html">Financing Options</a><a href="news-insights.html">News &amp; Insights</a><a href="kol-b2b-portal.html">🤝 KOL &amp; B2B Portal</a></div>
   </div>
   <div class="sf-bottom">
     <span>© 2026 3DKaki Sarawak. All rights reserved.</span>
-    <div class="sf-bottom-links">
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="terms-of-service.html">Terms</a>
-      <a href="shipping-policy.html">Shipping</a>
-      <a href="admin.html">Admin Portal</a>
-    </div>
+    <div class="sf-bottom-links"><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="shipping-policy.html">Shipping</a><a href="admin.html">Admin Portal</a></div>
     <span>Malaysia · RM MYR</span>
   </div>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="store-data.js"></script>
-<script src="shipping/shipping-rates.config.js"></script>
-<script src="shipping/postcode-coverage.config.js"></script>
-<script src="shipping/shipping-eligibility.js"></script>
-<script src="shipping/shipping-calculator.js"></script>
-<script src="shipping/shipping-state.js"></script>
-<script src="shipping/whatsapp.js"></script>
-<script src="shipping/shipping-ui.js"></script>
+<script src="firebase-config.js?v=20261218"></script>
+<script src="store-data.js?v=20261218"></script>
+<script src="shipping/shipping-rates.config.js?v=20261218"></script>
+<script src="shipping/postcode-coverage.config.js?v=20261218"></script>
+<script src="shipping/shipping-eligibility.js?v=20261218"></script>
+<script src="shipping/shipping-calculator.js?v=20261218"></script>
+<script src="shipping/whatsapp.js?v=20261218"></script>
 <script>
 (function () {
   'use strict';
@@ -148,6 +131,12 @@ button,input,select{font:inherit}
 
   function fmt(n) {
     return 'RM ' + (Number(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2 });
+  }
+
+  function cleanWaPhone(p) {
+    var d = String(p || '').replace(/\D/g, '');
+    if (d.indexOf('0') === 0) return '60' + d.slice(1);
+    return d;
   }
 
   function getCartItems() {
@@ -170,40 +159,49 @@ button,input,select{font:inherit}
     root.innerHTML =
       '<div class="empty-box">' +
       '<h2>Your cart is empty</h2>' +
-      '<p>Add products to your cart and verify your postcode before proceeding to checkout.</p>' +
+      '<p>Add products to your cart before proceeding to checkout.</p>' +
       '<a class="btn-secondary" href="store.html">← Browse Store</a>' +
       '</div>';
     return;
   }
 
+  var subtotal = Math.round(
+    items.reduce(function (sum, it) { return sum + (Number(it.price) || 0) * (Number(it.qty) || 0); }, 0) * 100
+  ) / 100;
+
+  var pickupLocations = Shipping.PICKUP_LOCATIONS || [];
+  var selectedDelivery = 'pickup'; // 'pickup' | 'bus_asia'
+  var selectedPickupId = pickupLocations[0] ? pickupLocations[0].id : 'droneskaki-soho188';
+  var terminals = Shipping.getBusAsiaTerminals();
+  var selectedTerminalPostcode = terminals[0] ? terminals[0].postcode : '96000';
+
   root.innerHTML =
     '<div class="wrap">' +
     '  <section class="panel">' +
     '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
-    '      <h2 style="margin:0">1. Shipping &amp; Postcode Verification</h2>' +
+    '      <h2 style="margin:0">1. Choose Delivery Option</h2>' +
     '      <a class="btn-secondary" href="store.html#cart">← Edit Cart</a>' +
     '    </div>' +
-    '    <div id="checkout-shipping"></div>' +
-    '    <hr style="border:0;border-top:1px solid #eee;margin:20px 0">' +
+    '    <div id="delivery-selector"></div>' +
+    '    <hr style="border:0;border-top:1px solid #f0e4d7;margin:20px 0">' +
     '    <h2>2. Customer Contact Details</h2>' +
-    '    <p style="margin:-6px 0 14px;font-size:12.5px;color:#333">Please provide your name, phone number, and email address so our team can contact you to confirm your order and pickup/shipping details. No account login required.</p>' +
+    '    <p style="margin:-6px 0 14px;font-size:12.5px;color:#333">Provide your name, phone number, and email address so our Kuching staff can contact you to arrange payment and pickup/cargo collection. No account login required.</p>' +
     '    <form id="checkout-form">' +
     '      <div class="field-grid">' +
     '        <div class="field"><label for="cust-name">Full Name *</label><input id="cust-name" type="text" required placeholder="e.g. Ahmad Razak"></div>' +
     '        <div class="field"><label for="cust-phone">Phone / WhatsApp Number *</label><input id="cust-phone" type="tel" required placeholder="e.g. 012-345 6789"></div>' +
     '        <div class="field full"><label for="cust-email">Email Address *</label><input id="cust-email" type="email" required placeholder="you@example.com"></div>' +
-    '        <div class="field full" id="delivery-address-wrap" style="display:none"><label for="cust-address">Delivery Address</label><textarea id="cust-address" rows="2" placeholder="Street address, city, state"></textarea></div>' +
     '        <div class="field full"><label for="cust-notes">Order Notes (optional)</label><input id="cust-notes" type="text" placeholder="Preferred pickup time or collection notes"></div>' +
     '      </div>' +
     '      <div class="manual-pay-box" style="margin:6px 0 14px;padding:13px 14px;border-radius:6px;background:#fff7ed;border:1.5px solid #fed7aa;color:#000;font-size:12.5px;line-height:1.55">' +
     '        <div style="font-weight:800;color:#ea580c;margin-bottom:4px">Manual Payment (Online Bank Transfer / DuitNow QR)</div>' +
-    '        <div>For the time being, we are using <strong>manual payment</strong> while our HitPay online payment gateway application is being finalized. After you review your cart and submit your order below, our Kuching staff will contact you via <strong>WhatsApp or phone (018-2868038)</strong> with our official Online Bank Transfer / DuitNow QR payment details.</div>' +
+    '        <div>For the time being, we are using <strong>manual payment</strong> while our HitPay payment gateway is being finalized. Once you submit your order, your order details will be emailed to our team and our staff will contact you via <strong>WhatsApp or phone</strong> to proceed with Online Bank Transfer / DuitNow QR payment.</div>' +
     '      </div>' +
     '      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#111;margin:0 0 14px;cursor:pointer;line-height:1.45">' +
     '        <input type="checkbox" id="cust-agree" required style="margin-top:2px;accent-color:#f97316">' +
     '        <span>I have reviewed my cart and agree to the <a href="terms-of-service.html" target="_blank" style="color:#ea580c;font-weight:700;text-decoration:underline">Terms of Service</a> and <a href="return-refund-policy.html" target="_blank" style="color:#ea580c;font-weight:700;text-decoration:underline">Return &amp; Refund Policy</a>.</span>' +
     '      </label>' +
-    '      <button type="submit" class="btn-primary" id="place-order-btn" disabled>Verify postcode to send order</button>' +
+    '      <button type="submit" class="btn-primary" id="place-order-btn">Submit Order</button>' +
     '    </form>' +
     '    <div id="order-confirm"></div>' +
     '  </section>' +
@@ -216,10 +214,8 @@ button,input,select{font:inherit}
 
   var itemsEl = document.querySelector('#checkout-items');
   var summaryEl = document.querySelector('#checkout-summary');
-  var shippingEl = document.querySelector('#checkout-shipping');
+  var delivEl = document.querySelector('#delivery-selector');
   var placeOrderBtn = document.querySelector('#place-order-btn');
-  var addressWrap = document.querySelector('#delivery-address-wrap');
-  var addressInput = document.querySelector('#cust-address');
   var form = document.querySelector('#checkout-form');
   var confirmEl = document.querySelector('#order-confirm');
 
@@ -234,71 +230,201 @@ button,input,select{font:inherit}
     })
     .join('');
 
-  var checkoutShippingUI = Shipping.mountCartCalculator({
-    container: shippingEl,
-    summaryContainer: summaryEl,
-    checkoutBtn: placeOrderBtn,
-    getCartItems: getCartItems,
-    onCheckout: function () {
-      // Handled by checkout form submit
-    },
-  });
-
-  function syncCheckoutFormState() {
-    var result = checkoutShippingUI.getResult();
-    var canSubmit = !!(result && result.canCheckout);
-    placeOrderBtn.disabled = !canSubmit;
-    if (canSubmit) {
-      if (result.category === Shipping.CATEGORIES.KUCHING_PICKUP) {
-        placeOrderBtn.textContent = 'Submit Self-Pickup Order (Manual Payment)';
-      } else if (result.category === Shipping.CATEGORIES.GDEX_DOORSTEP) {
-        placeOrderBtn.textContent = 'Submit GDEX Doorstep Order (Manual Payment)';
-      } else {
-        placeOrderBtn.textContent = 'Submit Bus Asia Cargo Order (Manual Payment)';
-      }
-    } else if (result && result.status === 'MANUAL_REQUIRED') {
-      placeOrderBtn.textContent = 'Manual Shipping Required — Use WhatsApp Above';
-    } else {
-      placeOrderBtn.textContent = 'Verify postcode to send order';
-    }
-
-    // Self-pickup and Bus Asia collection-point customers do not need a doorstep delivery address;
-    // GDEX Doorstep light-parcel customers DO enter a delivery address.
-    var needsAddress = !!(result && result.requiresDeliveryAddress && result.canCheckout);
-    addressWrap.style.display = needsAddress ? 'flex' : 'none';
-    addressInput.required = needsAddress;
+  function getSelectedPickup() {
+    return pickupLocations.find(function (p) { return p.id === selectedPickupId; }) || pickupLocations[0];
   }
 
-  // Re-sync whenever postcode input, check form, or shipping method switcher updates
-  shippingEl.addEventListener('input', syncCheckoutFormState);
-  shippingEl.addEventListener('shipping-changed', syncCheckoutFormState);
-  shippingEl.addEventListener('submit', function () {
-    setTimeout(syncCheckoutFormState, 0);
-  });
-  syncCheckoutFormState();
+  function getSelectedTerminal() {
+    return terminals.find(function (t) { return t.postcode === selectedTerminalPostcode; }) || terminals[0];
+  }
+
+  function computeCurrentShipping() {
+    if (selectedDelivery === 'pickup') {
+      var loc = getSelectedPickup();
+      return {
+        canCheckout: true,
+        needsManualQuote: false,
+        category: Shipping.CATEGORIES.KUCHING_PICKUP,
+        methodLabel: 'Self-Pickup (' + loc.name + ')',
+        pickupLocationName: loc.name,
+        pickupLocationAddress: loc.address,
+        collectionDestination: loc.name + ' — ' + loc.address,
+        postcode: loc.postcode,
+        locationLabel: loc.city,
+        subtotal: subtotal,
+        totalWeightKg: 0,
+        shippingFee: 0,
+        shippingFeeDisplay: 'FREE (RM 0.00)',
+        grandTotal: subtotal,
+        grandTotalDisplay: fmt(subtotal),
+        itemBreakdown: [],
+        unconfiguredProducts: [],
+      };
+    }
+    var term = getSelectedTerminal();
+    return Shipping.calculateBusAsiaCargo(items, term);
+  }
+
+  function renderDeliveryUI() {
+    var cargoPreview = Shipping.calculateBusAsiaCargo(items, getSelectedTerminal());
+    var current = computeCurrentShipping();
+
+    var pickupHtml =
+      '<div class="sub-box">' +
+      '  <h3>Select Your Kuching Pickup Location *</h3>' +
+      '  <div class="pickup-list">' +
+      pickupLocations.map(function (loc) {
+        var active = loc.id === selectedPickupId;
+        return (
+          '<label class="pickup-opt' + (active ? ' active' : '') + '">' +
+          '  <input type="radio" name="pickup_location" value="' + esc(loc.id) + '"' + (active ? ' checked' : '') + '>' +
+          '  <div><strong>' + esc(loc.name) + '</strong><span>' + esc(loc.address) + '</span></div>' +
+          '</label>'
+        );
+      }).join('') +
+      '  </div>' +
+      '</div>';
+
+    var termOptions = terminals.map(function (t) {
+      return (
+        '<option value="' + esc(t.postcode) + '"' + (t.postcode === selectedTerminalPostcode ? ' selected' : '') + '>' +
+        esc(t.city + ' (' + t.postcode + ') — ' + t.collectionDestination) +
+        '</option>'
+      );
+    }).join('');
+
+    var cargoDetailsHtml = '';
+    if (cargoPreview.needsManualQuote) {
+      var gdexUrl = Shipping.getGdexWhatsAppUrl({
+        postcode: cargoPreview.postcode,
+        cartItems: items,
+        totalWeightKg: cargoPreview.totalWeightKg,
+        subtotal: subtotal,
+        unconfiguredProducts: cargoPreview.unconfiguredProducts,
+      });
+      cargoDetailsHtml =
+        '<div class="ship-card manual" style="margin-top:12px" role="status">' +
+        '  <div class="ship-card-head">Manual Shipping Quotation Required</div>' +
+        '  <p>One or more items in your cart (' + esc(cargoPreview.unconfiguredProducts.join(', ')) + ') do not have a fixed Bus Asia Cargo rate on our <a href="shipping-policy.html" style="color:#ea580c;font-weight:700;text-decoration:underline">Shipping Policy</a>. Please contact us on WhatsApp for a custom shipping quotation.</p>' +
+        '  <a class="ship-wa-link" href="' + esc(gdexUrl) + '" target="_blank" rel="noopener">Contact Us for Shipping Quote (WhatsApp)</a>' +
+        '</div>';
+    } else {
+      cargoDetailsHtml =
+        '<div class="cargo-breakdown">' +
+        '  <div style="font-weight:800;color:#ea580c;margin-bottom:6px">Automatic Bus Asia Cargo Fee Breakdown (<a href="shipping-policy.html" target="_blank" style="text-decoration:underline">Shipping Policy Rates</a>)</div>' +
+        cargoPreview.itemBreakdown.map(function (b) {
+          return (
+            '<div class="cb-row">' +
+            '  <span>' + b.qty + ' × ' + esc(b.name) + ' (' + b.weightKg.toFixed(2) + ' kg)</span>' +
+            '  <strong>' + fmt(b.cargoFee) + '</strong>' +
+            '</div>'
+          );
+        }).join('') +
+        '  <div class="cb-row" style="margin-top:4px;padding-top:6px;border-top:1px solid #fed7aa;font-weight:800">' +
+        '    <span>Total Shipment Weight: ' + cargoPreview.totalWeightKg.toFixed(2) + ' kg</span>' +
+        '    <span style="color:#ea580c">Cargo Fee: ' + fmt(cargoPreview.shippingFee) + '</span>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="cargo-notice"><strong>Collection-point delivery:</strong> Your order will be dispatched via Bus Asia Cargo to <strong>' + esc(cargoPreview.collectionDestination) + '</strong> for self-collection (not doorstep delivery). Need delivery outside Sarawak Bus Asia routes (Lawas, Sabah, West Malaysia)? <a href="https://wa.me/60182868038" target="_blank" rel="noopener" style="color:#ea580c;font-weight:700;text-decoration:underline">WhatsApp 018-2868038</a> for a GDEX quote.</div>';
+    }
+
+    var busAsiaHtml =
+      '<div class="sub-box">' +
+      '  <h3>Select Bus Asia Cargo Collection Terminal *</h3>' +
+      '  <div class="field" style="margin-bottom:0">' +
+      '    <label for="bus-asia-terminal">Destination Terminal (Sarawak)</label>' +
+      '    <select id="bus-asia-terminal">' + termOptions + '</select>' +
+      '  </div>' +
+      cargoDetailsHtml +
+      '</div>';
+
+    delivEl.innerHTML =
+      '<div class="deliv-grid">' +
+      '  <label class="deliv-opt' + (selectedDelivery === 'pickup' ? ' active' : '') + '">' +
+      '    <input type="radio" name="delivery_option" value="pickup"' + (selectedDelivery === 'pickup' ? ' checked' : '') + '>' +
+      '    <div>' +
+      '      <strong>Self-Pickup (Kuching)</strong>' +
+      '      <small>Collect from Droneskaki Sarawak (Soho 188) or 3DKaki Sarawak (Pines Square).</small>' +
+      '      <span class="deliv-fee-tag">FREE (RM 0.00)</span>' +
+      '    </div>' +
+      '  </label>' +
+      '  <label class="deliv-opt' + (selectedDelivery === 'bus_asia' ? ' active' : '') + '">' +
+      '    <input type="radio" name="delivery_option" value="bus_asia"' + (selectedDelivery === 'bus_asia' ? ' checked' : '') + '>' +
+      '    <div>' +
+      '      <strong>Bus Asia Cargo</strong>' +
+      '      <small>Sarawak terminal collection (Sibu, Bintulu, Miri, Sarikei, Sri Aman, Serian, Mukah).</small>' +
+      '      <span class="deliv-fee-tag">' + (cargoPreview.needsManualQuote ? 'Pending quotation' : esc(cargoPreview.shippingFeeDisplay)) + '</span>' +
+      '    </div>' +
+      '  </label>' +
+      '</div>' +
+      (selectedDelivery === 'pickup' ? pickupHtml : busAsiaHtml);
+
+    // Bind delivery option events
+    delivEl.querySelectorAll('input[name="delivery_option"]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        selectedDelivery = inp.value;
+        renderDeliveryUI();
+      });
+    });
+    delivEl.querySelectorAll('input[name="pickup_location"]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        selectedPickupId = inp.value;
+        renderDeliveryUI();
+      });
+    });
+    var termSel = delivEl.querySelector('#bus-asia-terminal');
+    if (termSel) {
+      termSel.addEventListener('change', function () {
+        selectedTerminalPostcode = termSel.value;
+        renderDeliveryUI();
+      });
+    }
+
+    // Update Order Summary
+    var feeClass = current.category === Shipping.CATEGORIES.KUCHING_PICKUP
+      ? 'free-badge'
+      : (current.needsManualQuote ? 'pending-badge' : '');
+
+    summaryEl.innerHTML =
+      '<div class="summary-rows">' +
+      '  <div class="summary-row"><span>Product subtotal</span><span>' + fmt(subtotal) + '</span></div>' +
+      '  <div class="summary-row"><span>Delivery option</span><span>' + esc(current.methodLabel) + '</span></div>' +
+      (current.totalWeightKg > 0 ? '  <div class="summary-row"><span>Total shipment weight</span><span>' + current.totalWeightKg.toFixed(2) + ' kg</span></div>' : '') +
+      '  <div class="summary-row"><span>Shipping fee</span><span class="' + feeClass + '">' + esc(current.shippingFeeDisplay) + '</span></div>' +
+      '  <div class="summary-row grand"><span>Grand total</span><span class="' + (current.needsManualQuote ? 'pending-badge' : '') + '">' + esc(current.grandTotalDisplay) + '</span></div>' +
+      '</div>';
+
+    // Sync Submit button
+    placeOrderBtn.disabled = !current.canCheckout;
+    if (!current.canCheckout) {
+      placeOrderBtn.textContent = 'Manual Shipping Quote Required — Use WhatsApp Above';
+    } else if (selectedDelivery === 'pickup') {
+      placeOrderBtn.textContent = 'Submit Self-Pickup Order (' + fmt(current.grandTotal) + ')';
+    } else {
+      placeOrderBtn.textContent = 'Submit Bus Asia Cargo Order (' + fmt(current.grandTotal) + ')';
+    }
+  }
+
+  renderDeliveryUI();
   Shipping.loadLiveConfig().then(function () {
-    checkoutShippingUI.refresh();
-    syncCheckoutFormState();
+    terminals = Shipping.getBusAsiaTerminals();
+    if (terminals.length && !terminals.some(function (t) { return t.postcode === selectedTerminalPostcode; })) {
+      selectedTerminalPostcode = terminals[0].postcode;
+    }
+    renderDeliveryUI();
   }).catch(function () {});
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var result = checkoutShippingUI.getResult();
-    if (!result || !result.canCheckout) {
-      syncCheckoutFormState();
-      return;
-    }
+    var result = computeCurrentShipping();
+    if (!result || !result.canCheckout) return;
 
     var ref = '3DK-' + String(Date.now()).slice(-6);
     var name = document.querySelector('#cust-name').value.trim();
     var phone = document.querySelector('#cust-phone').value.trim();
     var email = document.querySelector('#cust-email').value.trim();
-    var address = document.querySelector('#cust-address').value.trim();
     var notes = document.querySelector('#cust-notes').value.trim();
-
-    if (!name || !phone || !email) {
-      return;
-    }
+    if (!name || !phone || !email) return;
 
     var orderRecord = {
       id: ref,
@@ -309,7 +435,7 @@ button,input,select{font:inherit}
         name: name,
         phone: phone,
         email: email,
-        address: address || null,
+        address: null,
         notes: notes || '',
       },
       shipping: {
@@ -317,6 +443,8 @@ button,input,select{font:inherit}
         locationLabel: result.locationLabel || '',
         category: result.category,
         methodLabel: result.methodLabel,
+        pickupLocationName: result.pickupLocationName || null,
+        pickupLocationAddress: result.pickupLocationAddress || null,
         collectionDestination: result.collectionDestination || null,
         totalWeightKg: result.totalWeightKg || 0,
         shippingFee: Number(result.shippingFee) || 0,
@@ -332,19 +460,20 @@ button,input,select{font:inherit}
     placeOrderBtn.textContent = 'Submitting order…';
     try {
       await StoreData.addOrder(orderRecord);
-      // Also notify 3dkakisarawak@gmail.com of the new customer order
-      StoreData.sendEmailToAdmin({
-        _subject: '[3DKaki Order] ' + ref + ' — ' + name + ' (' + result.grandTotalDisplay + ')',
+      var waCustomerLink = cleanWaPhone(phone) ? 'https://wa.me/' + cleanWaPhone(phone) : '-';
+      await StoreData.sendEmailToAdmin({
+        _subject: '[3DKaki New Order] ' + ref + ' — ' + name + ' (' + result.grandTotalDisplay + ')',
         _replyto: email,
         OrderID: ref,
+        PaymentStatus: 'Pending Manual Payment (Staff to contact customer for Online Transfer / DuitNow QR)',
         CustomerName: name,
         CustomerPhone: phone,
+        ContactCustomerWhatsApp: waCustomerLink,
         CustomerEmail: email,
-        Postcode: result.postcode + ' (' + (result.locationLabel || '') + ')',
-        ShippingMethod: result.methodLabel,
-        DeliveryAddress: address || '-',
-        CollectionPoint: result.collectionDestination || '-',
-        Items: items.map(function (it) { return it.qty + 'x ' + it.name; }).join(', '),
+        DeliveryOption: result.methodLabel,
+        PickupOrCargoLocation: result.collectionDestination || '-',
+        TotalWeight: result.totalWeightKg > 0 ? result.totalWeightKg.toFixed(2) + ' kg' : '-',
+        Items: items.map(function (it) { return it.qty + 'x ' + it.name + ' (' + fmt(it.price * it.qty) + ')'; }).join(' | '),
         Subtotal: fmt(result.subtotal),
         ShippingFee: result.shippingFeeDisplay,
         GrandTotal: result.grandTotalDisplay,
@@ -352,9 +481,9 @@ button,input,select{font:inherit}
       }).catch(function () {});
     } catch (err) {
       placeOrderBtn.disabled = false;
-      syncCheckoutFormState();
+      renderDeliveryUI();
       confirmEl.innerHTML =
-        '<div class="ship-error" role="alert" style="margin-top:12px">Could not save order to Firebase: ' +
+        '<div class="ship-error" role="alert" style="margin-top:12px">Could not submit order: ' +
         esc(err && err.message ? err.message : String(err)) +
         '</div>';
       return;
@@ -364,43 +493,17 @@ button,input,select{font:inherit}
     localStorage.setItem('3dkaki-cart-prices', JSON.stringify({}));
     placeOrderBtn.textContent = 'Order Submitted (' + ref + ')';
 
-    var addrLine = address
-      ? '<div><strong>Delivery Address:</strong> ' + esc(address) + '</div>'
-      : '';
-    var destLine = result.collectionDestination
-      ? '<div><strong>Collection Point:</strong> ' + esc(result.collectionDestination) + '</div>'
-      : '';
-    var weightLine =
-      result.category === Shipping.CATEGORIES.BUS_ASIA_CARGO ||
-      result.category === Shipping.CATEGORIES.GDEX_DOORSTEP
-        ? '<div><strong>Total Shipment Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>'
-        : '';
-
-    var waOrderMsg =
-      'Hi 3DKaki Sarawak, I just submitted Order ' + ref + '.\n\n' +
-      'Name: ' + name + '\n' +
-      'Phone: ' + phone + '\n' +
-      'Shipping: ' + result.methodLabel + ' (' + result.postcode + ' ' + (result.locationLabel || '') + ')\n' +
-      'Items:\n' + items.map(function (it) { return '- ' + it.qty + 'x ' + it.name; }).join('\n') + '\n' +
-      'Grand Total: ' + result.grandTotalDisplay + '\n\n' +
-      'Please send me the Online Bank Transfer / DuitNow QR details to complete payment. Thank you!';
-    var waOrderUrl = 'https://wa.me/60182868038?text=' + encodeURIComponent(waOrderMsg);
-
     confirmEl.innerHTML =
       '<div class="confirm-box" role="status">' +
       '  <h3>Order Received (' + esc(ref) + ')</h3>' +
-      '  <p style="margin:0 0 8px">Thank you, <strong>' + esc(name) + '</strong>! Because we are currently using <strong>manual payment (Online Bank Transfer / DuitNow QR)</strong>, our Kuching staff will contact you via <strong>' + esc(phone) + '</strong> (WhatsApp/Phone) or <strong>' + esc(email) + '</strong> shortly with payment details.</p>' +
-      '  <div><strong>Payment Method:</strong> Manual Online Transfer / DuitNow QR (Pending Payment)</div>' +
-      '  <div><strong>Postcode:</strong> ' + esc(result.postcode) + ' (' + esc(result.locationLabel) + ')</div>' +
-      '  <div><strong>Shipping Method:</strong> ' + esc(result.methodLabel) + '</div>' +
-      addrLine +
-      destLine +
-      weightLine +
+      '  <p style="margin:0 0 10px">Thank you, <strong>' + esc(name) + '</strong>! Your order details have been sent via email to our Kuching team. Because we are currently using <strong>manual payment (Online Bank Transfer / DuitNow QR)</strong>, our staff will contact you shortly via <strong>' + esc(phone) + '</strong> (WhatsApp / Phone) or <strong>' + esc(email) + '</strong> to complete payment.</p>' +
+      '  <div><strong>Delivery Option:</strong> ' + esc(result.methodLabel) + '</div>' +
+      '  <div><strong>' + (selectedDelivery === 'pickup' ? 'Pickup Address:' : 'Bus Asia Terminal:') + '</strong> ' + esc(result.collectionDestination) + '</div>' +
+      (result.totalWeightKg > 0 ? '  <div><strong>Total Shipment Weight:</strong> ' + result.totalWeightKg.toFixed(2) + ' kg</div>' : '') +
       '  <div><strong>Shipping Fee:</strong> ' + esc(result.shippingFeeDisplay) + '</div>' +
       '  <div><strong>Grand Total:</strong> ' + esc(result.grandTotalDisplay) + '</div>' +
       '  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
-      '    <a class="btn-secondary" style="background:#f97316;border-color:#f97316;color:#fff" href="' + esc(waOrderUrl) + '" target="_blank" rel="noopener">Send Order on WhatsApp for QR / Bank Details →</a>' +
-      '    <a class="btn-secondary" href="track-order.html?id=' + encodeURIComponent(ref) + '">Track Order Status</a>' +
+      '    <a class="btn-secondary" style="background:#f97316;border-color:#f97316;color:#fff" href="track-order.html?id=' + encodeURIComponent(ref) + '">Track Order Status →</a>' +
       '    <a class="btn-secondary" href="store.html">← Continue Shopping</a>' +
       '  </div>' +
       '</div>';

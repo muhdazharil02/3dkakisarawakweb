@@ -9,6 +9,8 @@
  */
 
 const ALLOWED_ORIGINS = [
+  'https://www.3dkakisarawak.com',
+  'https://3dkakisarawak.com',
   'https://dkakisarawak.web.app',
   'https://dkakisarawak.firebaseapp.com',
   'https://muhdazharil02.github.io',

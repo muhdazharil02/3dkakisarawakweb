@@ -308,4 +308,83 @@
       error: null,
     };
   };
+
+  /**
+   * Direct Bus Asia Cargo calculator for checkout delivery-option selection.
+   * Uses the exact fixed rates in shipping-rates.config.js (matching /shipping-policy).
+   */
+  Shipping.calculateBusAsiaCargo = function (cartItems, terminalEntry) {
+    var items = Array.isArray(cartItems)
+      ? cartItems.filter(function (it) { return it && Number(it.qty) > 0; })
+      : [];
+    var subtotal = round2(
+      items.reduce(function (sum, item) {
+        return sum + (Number(item.price) || 0) * (Number(item.qty) || 0);
+      }, 0)
+    );
+    var totalWeightKg = 0;
+    var totalCargoFee = 0;
+    var unconfiguredProducts = [];
+    var itemBreakdown = items.map(function (item) {
+      var qty = Number(item.qty) || 0;
+      var rate = Shipping.findProductRate(item.sku || item.name);
+      if (!rate) {
+        unconfiguredProducts.push(item.name);
+        return { name: item.name, qty: qty, configured: false, weightKg: null, cargoFee: null };
+      }
+      var lw = round2(rate.weightKg * qty);
+      var lf = round2(rate.cargoFee * qty);
+      totalWeightKg = round2(totalWeightKg + lw);
+      totalCargoFee = round2(totalCargoFee + lf);
+      return {
+        name: item.name,
+        qty: qty,
+        configured: true,
+        rateLabel: rate.label,
+        unitWeightKg: rate.weightKg,
+        unitCargoFee: rate.cargoFee,
+        weightKg: lw,
+        cargoFee: lf,
+      };
+    });
+
+    if (unconfiguredProducts.length > 0) {
+      return {
+        canCheckout: false,
+        needsManualQuote: true,
+        category: Shipping.CATEGORIES.MANUAL_GDEX,
+        methodLabel: 'Bus Asia Cargo — Manual Quotation Required',
+        postcode: (terminalEntry && terminalEntry.postcode) || '',
+        locationLabel: terminalEntry ? (terminalEntry.city + ', ' + terminalEntry.state) : 'Sarawak',
+        collectionDestination: (terminalEntry && terminalEntry.collectionDestination) || null,
+        subtotal: subtotal,
+        totalWeightKg: totalWeightKg,
+        shippingFee: null,
+        shippingFeeDisplay: 'Pending quotation',
+        grandTotal: null,
+        grandTotalDisplay: 'Pending quotation',
+        unconfiguredProducts: unconfiguredProducts,
+        itemBreakdown: itemBreakdown,
+      };
+    }
+
+    var grandTotal = round2(subtotal + totalCargoFee);
+    return {
+      canCheckout: true,
+      needsManualQuote: false,
+      category: Shipping.CATEGORIES.BUS_ASIA_CARGO,
+      methodLabel: 'Bus Asia Cargo (Collection Point)',
+      postcode: (terminalEntry && terminalEntry.postcode) || '',
+      locationLabel: terminalEntry ? (terminalEntry.city + ', ' + terminalEntry.state) : 'Sarawak',
+      collectionDestination: (terminalEntry && terminalEntry.collectionDestination) || 'Bus Asia Cargo Terminal',
+      subtotal: subtotal,
+      totalWeightKg: totalWeightKg,
+      shippingFee: totalCargoFee,
+      shippingFeeDisplay: 'RM ' + totalCargoFee.toLocaleString('en-MY', { minimumFractionDigits: 2 }),
+      grandTotal: grandTotal,
+      grandTotalDisplay: 'RM ' + grandTotal.toLocaleString('en-MY', { minimumFractionDigits: 2 }),
+      unconfiguredProducts: [],
+      itemBreakdown: itemBreakdown,
+    };
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

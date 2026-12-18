@@ -19,10 +19,42 @@
 
   Shipping.BUSINESS_CONFIG = {
     storeName: '3DKaki Sarawak',
-    pickupLocation: '3DKaki Sarawak Store, Kuching, Sarawak',
+    pickupLocation: '3DKaki Sarawak (Pines Square Parade) / Droneskaki Sarawak (Soho 188), Kuching',
     contactPhone: '018-2868038',
     whatsappNumber: '60182868038',
     supportEmail: 'hello@3dkaki.com',
+  };
+
+  /**
+   * Official Kuching Self-Pickup Locations (FREE — RM 0.00)
+   */
+  Shipping.PICKUP_LOCATIONS = [
+    {
+      id: 'droneskaki-soho188',
+      name: 'Droneskaki Sarawak',
+      address: 'SE2H, Lot 18474, Block 11, Soho 188 (MTLD Soho 188 East), Lorong 5, Jalan Wan Alwi, 93350 Kuching',
+      postcode: '93350',
+      city: 'Kuching, Sarawak',
+    },
+    {
+      id: '3dkaki-pines-square',
+      name: '3DKaki Sarawak',
+      address: 'No. 34, Lot 6732, Block 225, Pines Square Parade, 93250, Kuching, Sarawak',
+      postcode: '93250',
+      city: 'Kuching, Sarawak',
+    },
+  ];
+
+  Shipping.getBusAsiaTerminals = function () {
+    var cov = Shipping.POSTCODE_COVERAGE || Shipping.DEFAULT_POSTCODE_COVERAGE;
+    return Object.keys(cov)
+      .map(function (pc) { return cov[pc]; })
+      .filter(function (entry) {
+        return entry && entry.category === Shipping.CATEGORIES.BUS_ASIA_CARGO;
+      })
+      .sort(function (a, b) {
+        return String(a.city || '').localeCompare(String(b.city || ''));
+      });
   };
 
   /**
