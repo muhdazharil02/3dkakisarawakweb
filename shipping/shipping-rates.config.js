@@ -10,6 +10,19 @@
   var Shipping = (global.Shipping = global.Shipping || {});
 
   /**
+   * Tiered Bus Asia Cargo filament shipping rules:
+   * - Purchased WITH a printer: first 3 filaments FREE, then +RM 6.00 per extra filament.
+   * - Purchased WITHOUT a printer (filaments only): 1st filament RM 11.50, then +RM 6.00 per extra filament.
+   */
+  Shipping.FILAMENT_SHIPPING_RULES = {
+    freeWithPrinterCount: 3,
+    extraWithPrinterFee: 6.0,
+    firstFilamentOnlyFee: 11.5,
+    extraFilamentOnlyFee: 6.0,
+    unitWeightKg: 1.5,
+  };
+
+  /**
    * Fixed Bus Asia Cargo rates per product SKU/key.
    * matchers are evaluated in order (more specific variants first).
    */
@@ -67,7 +80,7 @@
       sku: 'FILAMENT',
       label: 'Filament',
       weightKg: 1.5,
-      cargoFee: 11.4,
+      cargoFee: 11.5,
       exactNames: [
         'filament',
         'pla basic filament',

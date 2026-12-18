@@ -109,11 +109,11 @@ button,input,select{font:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=20261218"></script>
 <script src="store-data.js?v=20261218"></script>
-<script src="shipping/shipping-rates.config.js?v=20261218"></script>
-<script src="shipping/postcode-coverage.config.js?v=20261218"></script>
-<script src="shipping/shipping-eligibility.js?v=20261218"></script>
-<script src="shipping/shipping-calculator.js?v=20261218"></script>
-<script src="shipping/whatsapp.js?v=20261218"></script>
+<script src="shipping/shipping-rates.config.js?v=20261218b"></script>
+<script src="shipping/postcode-coverage.config.js?v=20261218b"></script>
+<script src="shipping/shipping-eligibility.js?v=20261218b"></script>
+<script src="shipping/shipping-calculator.js?v=20261218b"></script>
+<script src="shipping/whatsapp.js?v=20261218b"></script>
 <script>
 (function () {
   'use strict';
@@ -309,17 +309,30 @@ button,input,select{font:inherit}
         '  <a class="ship-wa-link" href="' + esc(gdexUrl) + '" target="_blank" rel="noopener">Contact Us for Shipping Quote (WhatsApp)</a>' +
         '</div>';
     } else {
+      var printerRowsHtml = (cargoPreview.printerBreakdown || []).map(function (b) {
+        return (
+          '<div class="cb-row">' +
+          '  <span>' + b.qty + ' × ' + esc(b.name) + ' (' + b.weightKg.toFixed(2) + ' kg)</span>' +
+          '  <strong>' + fmt(b.cargoFee) + '</strong>' +
+          '</div>'
+        );
+      }).join('');
+
+      var filRowHtml = '';
+      if (cargoPreview.filamentSummary) {
+        var fs = cargoPreview.filamentSummary;
+        filRowHtml =
+          '<div class="cb-row">' +
+          '  <span>' + fs.totalQty + ' × Filament' + (fs.totalQty > 1 ? 's' : '') + ' (' + fs.weightKg.toFixed(2) + ' kg) · <em style="color:#555;font-style:normal">' + esc(fs.ruleText) + '</em></span>' +
+          '  <strong style="' + (fs.fee === 0 ? 'color:#ea580c' : '') + '">' + (fs.fee === 0 ? 'FREE' : fmt(fs.fee)) + '</strong>' +
+          '</div>';
+      }
+
       cargoDetailsHtml =
         '<div class="cargo-breakdown">' +
         '  <div style="font-weight:800;color:#ea580c;margin-bottom:6px">Automatic Bus Asia Cargo Fee Breakdown (<a href="shipping-policy.html" target="_blank" style="text-decoration:underline">Shipping Policy Rates</a>)</div>' +
-        cargoPreview.itemBreakdown.map(function (b) {
-          return (
-            '<div class="cb-row">' +
-            '  <span>' + b.qty + ' × ' + esc(b.name) + ' (' + b.weightKg.toFixed(2) + ' kg)</span>' +
-            '  <strong>' + fmt(b.cargoFee) + '</strong>' +
-            '</div>'
-          );
-        }).join('') +
+        printerRowsHtml +
+        filRowHtml +
         '  <div class="cb-row" style="margin-top:4px;padding-top:6px;border-top:1px solid #fed7aa;font-weight:800">' +
         '    <span>Total Shipment Weight: ' + cargoPreview.totalWeightKg.toFixed(2) + ' kg</span>' +
         '    <span style="color:#ea580c">Cargo Fee: ' + fmt(cargoPreview.shippingFee) + '</span>' +

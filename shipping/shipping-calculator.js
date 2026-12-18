@@ -24,6 +24,149 @@
   }
 
   /**
+   * Computes Bus Asia Cargo breakdown with tiered filament shipping rules:
+   * - With printer: first 3 filaments FREE, then +RM 6.00 per extra filament.
+   * - Filaments only: 1st filament RM 11.50, then +RM 6.00 per extra filament.
+   */
+  function computeCargoBreakdown(items) {
+    var filRules = Object.assign(
+      {
+        freeWithPrinterCount: 3,
+        extraWithPrinterFee: 6.0,
+        firstFilamentOnlyFee: 11.5,
+        extraFilamentOnlyFee: 6.0,
+        unitWeightKg: 1.5,
+      },
+      Shipping.FILAMENT_SHIPPING_RULES || {}
+    );
+
+    var totalWeightKg = 0;
+    var printerCargoFee = 0;
+    var printerCount = 0;
+    var filamentQty = 0;
+    var filamentWeightKg = 0;
+    var unconfiguredProducts = [];
+    var hasBulkyItem = false;
+    var printerBreakdown = [];
+    var filamentItems = [];
+
+    var itemBreakdown = items.map(function (item) {
+      var qty = Number(item.qty) || 0;
+      var rate = Shipping.findProductRate(item.sku || item.name);
+      if (!rate) {
+        unconfiguredProducts.push(item.name);
+        hasBulkyItem = true;
+        return {
+          name: item.name,
+          qty: qty,
+          price: Number(item.price) || 0,
+          configured: false,
+          isFilament: false,
+          weightKg: null,
+          cargoFee: null,
+        };
+      }
+      var lineWeight = round2(rate.weightKg * qty);
+      totalWeightKg = round2(totalWeightKg + lineWeight);
+
+      if (rate.sku === 'FILAMENT') {
+        filamentQty += qty;
+        filamentWeightKg = round2(filamentWeightKg + lineWeight);
+        filamentItems.push({ name: item.name, qty: qty, weightKg: lineWeight });
+        return {
+          name: item.name,
+          qty: qty,
+          price: Number(item.price) || 0,
+          configured: true,
+          isFilament: true,
+          rateSku: rate.sku,
+          rateLabel: rate.label,
+          unitWeightKg: rate.weightKg,
+          weightKg: lineWeight,
+          cargoFee: null, // Computed at order tier level
+        };
+      }
+
+      hasBulkyItem = true;
+      printerCount += qty;
+      var lineCargoFee = round2(rate.cargoFee * qty);
+      printerCargoFee = round2(printerCargoFee + lineCargoFee);
+      var entry = {
+        name: item.name,
+        qty: qty,
+        price: Number(item.price) || 0,
+        configured: true,
+        isFilament: false,
+        rateSku: rate.sku,
+        rateLabel: rate.label,
+        unitWeightKg: rate.weightKg,
+        unitCargoFee: rate.cargoFee,
+        weightKg: lineWeight,
+        cargoFee: lineCargoFee,
+      };
+      printerBreakdown.push(entry);
+      return entry;
+    });
+
+    var hasPrinter = printerCount > 0;
+    var filamentFee = 0;
+    var filamentSummary = null;
+
+    if (filamentQty > 0) {
+      if (hasPrinter) {
+        var freeQty = Math.min(filamentQty, filRules.freeWithPrinterCount);
+        var extraQty = Math.max(0, filamentQty - filRules.freeWithPrinterCount);
+        filamentFee = round2(extraQty * filRules.extraWithPrinterFee);
+        filamentSummary = {
+          totalQty: filamentQty,
+          weightKg: filamentWeightKg,
+          hasPrinter: true,
+          freeQty: freeQty,
+          extraQty: extraQty,
+          fee: filamentFee,
+          ruleText:
+            extraQty === 0
+              ? 'First ' + filRules.freeWithPrinterCount + ' filaments FREE with printer'
+              : 'First ' + freeQty + ' FREE with printer + ' + extraQty + ' × RM ' + filRules.extraWithPrinterFee.toFixed(2),
+          items: filamentItems,
+        };
+      } else {
+        var extraOnlyQty = Math.max(0, filamentQty - 1);
+        filamentFee = round2(
+          filRules.firstFilamentOnlyFee + extraOnlyQty * filRules.extraFilamentOnlyFee
+        );
+        filamentSummary = {
+          totalQty: filamentQty,
+          weightKg: filamentWeightKg,
+          hasPrinter: false,
+          freeQty: 0,
+          extraQty: extraOnlyQty,
+          fee: filamentFee,
+          ruleText:
+            filamentQty === 1
+              ? '1st filament RM ' + filRules.firstFilamentOnlyFee.toFixed(2)
+              : '1st RM ' + filRules.firstFilamentOnlyFee.toFixed(2) + ' + ' + extraOnlyQty + ' × RM ' + filRules.extraFilamentOnlyFee.toFixed(2),
+          items: filamentItems,
+        };
+      }
+    }
+
+    var totalCargoFee = round2(printerCargoFee + filamentFee);
+    return {
+      totalWeightKg: totalWeightKg,
+      totalCargoFee: totalCargoFee,
+      printerCargoFee: printerCargoFee,
+      filamentFee: filamentFee,
+      hasPrinter: hasPrinter,
+      hasBulkyItem: hasBulkyItem,
+      unconfiguredProducts: unconfiguredProducts,
+      itemBreakdown: itemBreakdown,
+      printerBreakdown: printerBreakdown,
+      filamentSummary: filamentSummary,
+    };
+  }
+
+  /**
    * Evaluates shipping method, weight, fee, eligible options, checkout eligibility, and copy.
    * preferredMethod: optional ('GDEX_DOORSTEP' | 'BUS_ASIA_CARGO') when both options are offered.
    */
@@ -41,45 +184,12 @@
     );
     var discountedSubtotal = Math.max(0, round2(subtotal - discount));
 
-    var totalWeightKg = 0;
-    var totalCargoFee = 0;
-    var unconfiguredProducts = [];
-    var hasBulkyItem = false;
-
-    var itemBreakdown = items.map(function (item) {
-      var qty = Number(item.qty) || 0;
-      var rate = Shipping.findProductRate(item.sku || item.name);
-      if (!rate) {
-        unconfiguredProducts.push(item.name);
-        hasBulkyItem = true;
-        return {
-          name: item.name,
-          qty: qty,
-          price: Number(item.price) || 0,
-          configured: false,
-          weightKg: null,
-          cargoFee: null,
-        };
-      }
-      if (rate.sku !== 'FILAMENT') {
-        hasBulkyItem = true;
-      }
-      var lineWeight = round2(rate.weightKg * qty);
-      var lineCargoFee = round2(rate.cargoFee * qty);
-      totalWeightKg = round2(totalWeightKg + lineWeight);
-      totalCargoFee = round2(totalCargoFee + lineCargoFee);
-      return {
-        name: item.name,
-        qty: qty,
-        price: Number(item.price) || 0,
-        configured: true,
-        rateSku: rate.sku,
-        unitWeightKg: rate.weightKg,
-        unitCargoFee: rate.cargoFee,
-        weightKg: lineWeight,
-        cargoFee: lineCargoFee,
-      };
-    });
+    var cargo = computeCargoBreakdown(items);
+    var totalWeightKg = cargo.totalWeightKg;
+    var totalCargoFee = cargo.totalCargoFee;
+    var unconfiguredProducts = cargo.unconfiguredProducts;
+    var hasBulkyItem = cargo.hasBulkyItem;
+    var itemBreakdown = cargo.itemBreakdown;
 
     if (items.length === 0) {
       return {
@@ -311,7 +421,9 @@
 
   /**
    * Direct Bus Asia Cargo calculator for checkout delivery-option selection.
-   * Uses the exact fixed rates in shipping-rates.config.js (matching /shipping-policy).
+   * Uses tiered filament rules:
+   * - With printer: first 3 filaments FREE, then +RM 6.00 each extra filament.
+   * - Filaments only: 1st filament RM 11.50, then +RM 6.00 each extra filament.
    */
   Shipping.calculateBusAsiaCargo = function (cartItems, terminalEntry) {
     var items = Array.isArray(cartItems)
@@ -322,33 +434,9 @@
         return sum + (Number(item.price) || 0) * (Number(item.qty) || 0);
       }, 0)
     );
-    var totalWeightKg = 0;
-    var totalCargoFee = 0;
-    var unconfiguredProducts = [];
-    var itemBreakdown = items.map(function (item) {
-      var qty = Number(item.qty) || 0;
-      var rate = Shipping.findProductRate(item.sku || item.name);
-      if (!rate) {
-        unconfiguredProducts.push(item.name);
-        return { name: item.name, qty: qty, configured: false, weightKg: null, cargoFee: null };
-      }
-      var lw = round2(rate.weightKg * qty);
-      var lf = round2(rate.cargoFee * qty);
-      totalWeightKg = round2(totalWeightKg + lw);
-      totalCargoFee = round2(totalCargoFee + lf);
-      return {
-        name: item.name,
-        qty: qty,
-        configured: true,
-        rateLabel: rate.label,
-        unitWeightKg: rate.weightKg,
-        unitCargoFee: rate.cargoFee,
-        weightKg: lw,
-        cargoFee: lf,
-      };
-    });
+    var cargo = computeCargoBreakdown(items);
 
-    if (unconfiguredProducts.length > 0) {
+    if (cargo.unconfiguredProducts.length > 0) {
       return {
         canCheckout: false,
         needsManualQuote: true,
@@ -358,17 +446,19 @@
         locationLabel: terminalEntry ? (terminalEntry.city + ', ' + terminalEntry.state) : 'Sarawak',
         collectionDestination: (terminalEntry && terminalEntry.collectionDestination) || null,
         subtotal: subtotal,
-        totalWeightKg: totalWeightKg,
+        totalWeightKg: cargo.totalWeightKg,
         shippingFee: null,
         shippingFeeDisplay: 'Pending quotation',
         grandTotal: null,
         grandTotalDisplay: 'Pending quotation',
-        unconfiguredProducts: unconfiguredProducts,
-        itemBreakdown: itemBreakdown,
+        unconfiguredProducts: cargo.unconfiguredProducts,
+        itemBreakdown: cargo.itemBreakdown,
+        printerBreakdown: cargo.printerBreakdown,
+        filamentSummary: cargo.filamentSummary,
       };
     }
 
-    var grandTotal = round2(subtotal + totalCargoFee);
+    var grandTotal = round2(subtotal + cargo.totalCargoFee);
     return {
       canCheckout: true,
       needsManualQuote: false,
@@ -378,13 +468,15 @@
       locationLabel: terminalEntry ? (terminalEntry.city + ', ' + terminalEntry.state) : 'Sarawak',
       collectionDestination: (terminalEntry && terminalEntry.collectionDestination) || 'Bus Asia Cargo Terminal',
       subtotal: subtotal,
-      totalWeightKg: totalWeightKg,
-      shippingFee: totalCargoFee,
-      shippingFeeDisplay: 'RM ' + totalCargoFee.toLocaleString('en-MY', { minimumFractionDigits: 2 }),
+      totalWeightKg: cargo.totalWeightKg,
+      shippingFee: cargo.totalCargoFee,
+      shippingFeeDisplay: 'RM ' + cargo.totalCargoFee.toLocaleString('en-MY', { minimumFractionDigits: 2 }),
       grandTotal: grandTotal,
       grandTotalDisplay: 'RM ' + grandTotal.toLocaleString('en-MY', { minimumFractionDigits: 2 }),
       unconfiguredProducts: [],
-      itemBreakdown: itemBreakdown,
+      itemBreakdown: cargo.itemBreakdown,
+      printerBreakdown: cargo.printerBreakdown,
+      filamentSummary: cargo.filamentSummary,
     };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
