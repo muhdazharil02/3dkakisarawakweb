@@ -47,9 +47,15 @@
         global.firebase.apps && global.firebase.apps.length
           ? global.firebase.app()
           : global.firebase.initializeApp(FIREBASE_CONFIG);
-      AppFirebase.db = global.firebase.firestore();
-      AppFirebase.auth = global.firebase.auth();
-      AppFirebase.enabled = true;
+      AppFirebase.db =
+        typeof global.firebase.firestore === 'function'
+          ? global.firebase.firestore()
+          : null;
+      AppFirebase.auth =
+        typeof global.firebase.auth === 'function'
+          ? global.firebase.auth()
+          : null;
+      AppFirebase.enabled = !!AppFirebase.db;
     } catch (err) {
       AppFirebase.initError = err && err.message ? err.message : String(err);
       AppFirebase.enabled = false;

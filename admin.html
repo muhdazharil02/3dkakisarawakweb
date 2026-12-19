@@ -591,7 +591,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=20261219"></script>
+<script src="firebase-config.js?v=20261219c"></script>
 <script src="store-data.js?v=20261219"></script>
 <script src="filament-data.js"></script>
 <script src="shipping/postcode-coverage.config.js"></script>
@@ -749,8 +749,22 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         renderPromoProductSelect();
         renderPromotionsTable();
       }
-      if (target === 'orders') renderOrders();
-      if (target === 'reports') renderReport();
+      if (target === 'orders') {
+        renderOrders();
+        StoreData.loadOrders().then(function (fresh) {
+          cachedOrders = fresh || [];
+          renderOrders();
+          renderReport();
+        }).catch(function () {});
+      }
+      if (target === 'reports') {
+        renderReport();
+        StoreData.loadOrders().then(function (fresh) {
+          cachedOrders = fresh || [];
+          renderOrders();
+          renderReport();
+        }).catch(function () {});
+      }
       if (target === 'hero') renderHeroTable();
       if (target === 'shipping') renderPostcodesTable();
       if (target === 'filaments') renderFilamentStockManager();
