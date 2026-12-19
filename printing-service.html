@@ -27,7 +27,8 @@
   <div class="info-hero-inner">
     <div class="info-crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Services &nbsp;›&nbsp; Custom 3D Printing Service</div>
     <h1>Custom 3D Printing Service</h1>
-    <p>Need a prototype, replacement bracket, architectural scale model, or custom multi-color gift printed in Kuching? Send your <strong>.STL</strong>, <strong>.3MF</strong>, or <strong>.STEP</strong> file for a fast quote.</p>
+    <p>Need a prototype, replacement bracket, architectural scale model, or custom multi-color gift printed in Kuching? Send your <strong>.STL</strong>, <strong>.3MF</strong>, or <strong>.STEP</strong> file — <strong>get your printing quote within 1 to 2 working days</strong>.</p>
+    <div style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #f97316;color:#ea580c;font-size:12.5px;font-weight:800">⏱ Get your printing quote within 1 to 2 working days</div>
   </div>
 </section>
 
@@ -52,6 +53,7 @@
 
   <section class="info-section">
     <h2>Request a Custom 3D Print Quote</h2>
+    <p style="margin:-6px 0 18px;font-size:13.5px;color:#333">Fill in your project details below to <strong>get your printing quote within 1 to 2 working days</strong>.</p>
     <form id="print-quote-form" class="info-form">
       <div class="info-field"><label for="pq-name">Full Name *</label><input id="pq-name" type="text" required placeholder="Your name"></div>
       <div class="info-field"><label for="pq-phone">Phone / WhatsApp *</label><input id="pq-phone" type="tel" required placeholder="e.g. 018-2868038"></div>
@@ -175,7 +177,7 @@
       });
       var waUrl = buildWaQuoteUrl();
       statusEl.innerHTML =
-        'Thank you, <strong>' + name.replace(/</g, '&lt;') + '</strong>! Your custom 3D printing quote request has been sent to our Kuching team (3dkakisarawak@gmail.com). We will reply via WhatsApp (' + phone.replace(/</g, '&lt;') + ') or email shortly. ' +
+        'Thank you, <strong>' + name.replace(/</g, '&lt;') + '</strong>! Your custom 3D printing quote request has been sent to our Kuching team (3dkakisarawak@gmail.com). You will receive your printing quote within <strong>1 to 2 working days</strong> via WhatsApp (' + phone.replace(/</g, '&lt;') + ') or email. ' +
         '<a href="' + waUrl + '" target="_blank" rel="noopener" style="color:#ea580c;font-weight:700;text-decoration:underline;margin-left:6px">Attach STL/3MF on WhatsApp →</a>';
       this.reset();
     } catch (err) {
