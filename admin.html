@@ -140,6 +140,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 
   <nav class="tabs" aria-label="Admin sections">
     <button type="button" class="tab active" data-tab="products">Manage Products</button>
+    <button type="button" class="tab" data-tab="promotions">Promotions (<span id="promos-tab-count">0</span>)</button>
     <button type="button" class="tab" data-tab="filaments">Filament Stock</button>
     <button type="button" class="tab" data-tab="orders">Check Orders (<span id="orders-tab-count">0</span>)</button>
     <button type="button" class="tab" data-tab="reports">Generate Report</button>
@@ -515,6 +516,73 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
         </div>
       </div>
     </section>
+
+    <!-- TAB 9: PROMOTIONS -->
+    <section id="tab-promotions" class="hidden-view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="promo-form-title" style="margin:0">Create New Promotion</h2>
+          <button type="button" class="btn-outline" id="promo-cancel-edit" style="display:none">Cancel Edit</button>
+        </div>
+        <p style="margin:-4px 0 14px;font-size:12.5px;color:#333">Create timed promotions with a start date, end date, active toggle, and discounted prices for your current selling products. Active promotions automatically display on the Store and Home pages.</p>
+        <form id="promo-form" class="form-grid">
+          <input type="hidden" id="promo-edit-index" value="-1">
+          <div class="field"><label for="promo-name">Promotion Name *</label><input id="promo-name" type="text" required placeholder="e.g. Sarawak Year-End Maker Sale"></div>
+          <div class="field"><label for="promo-badge">Badge Label</label><input id="promo-badge" type="text" value="PROMO" placeholder="e.g. PROMO, FLASH SALE, HOT DEAL"></div>
+          <div class="field"><label for="promo-start">Start Date *</label><input id="promo-start" type="date" required></div>
+          <div class="field"><label for="promo-end">End Date *</label><input id="promo-end" type="date" required></div>
+          <div class="field">
+            <label>Active Status</label>
+            <div style="display:flex;align-items:center;gap:10px;height:40px">
+              <button type="button" id="promo-active-toggle" class="btn-orange" data-active="true" style="min-width:170px">● Active Promotion: ON</button>
+              <small style="color:#444;font-size:11.5px">Click to toggle ON / OFF</small>
+            </div>
+          </div>
+          <div class="field"><label for="promo-subtitle">Short Promo Description (optional)</label><input id="promo-subtitle" type="text" placeholder="e.g. Limited-time discounts on selected Bambu Lab printers &amp; filaments."></div>
+
+          <div class="field full" style="border-top:1px solid #f0e4d7;padding-top:14px;margin-top:4px">
+            <label style="font-size:13px;color:#ea580c">Manage Promotion Items (Current Selling Products)</label>
+            <div style="display:grid;grid-template-columns:1.8fr 1fr auto;gap:10px;align-items:end;margin-top:6px">
+              <div class="field" style="margin:0">
+                <label for="promo-item-select">Select Current Product</label>
+                <select id="promo-item-select"></select>
+              </div>
+              <div class="field" style="margin:0">
+                <label for="promo-item-price">Promo Price (RM)</label>
+                <input id="promo-item-price" type="number" step="0.01" min="0" placeholder="e.g. 1699">
+              </div>
+              <button type="button" class="btn-outline" id="promo-add-item-btn" style="height:40px;white-space:nowrap">+ Add Item</button>
+            </div>
+            <div id="promo-item-preview" style="font-size:11.5px;color:#ea580c;font-weight:700;margin-top:6px;min-height:16px"></div>
+
+            <div class="table-wrap" style="margin-top:10px">
+              <table>
+                <thead><tr><th>Product</th><th>Regular Price</th><th>Promo Price (RM)</th><th>Savings</th><th>Action</th></tr></thead>
+                <tbody id="promo-items-tbody">
+                  <tr><td colspan="5" style="text-align:center;color:#555;padding:16px">No promotion items added yet. Select a product above and click "+ Add Item".</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            <button type="submit" class="btn-orange" id="promo-save-btn">Save Promotion</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0">All Promotions (<span id="promos-count">0</span>)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Promotion Name</th><th>Schedule</th><th>Live Status</th><th>Promotion Items</th><th>Toggle Active</th><th>Actions</th></tr></thead>
+            <tbody id="promos-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -523,8 +591,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="store-data.js"></script>
+<script src="firebase-config.js?v=20261219"></script>
+<script src="store-data.js?v=20261219"></script>
 <script src="filament-data.js"></script>
 <script src="shipping/postcode-coverage.config.js"></script>
 <script src="admin-auth.js"></script>
@@ -538,6 +606,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
   var cachedHeroSlides = [];
   var cachedFilamentStock = {};
   var cachedPages = [];
+  var cachedPromotions = [];
+  var draftPromoItems = [];
   var cachedShippingConfig = { postcodes: {}, gdexLight: {} };
 
   function esc(s) {
@@ -599,6 +669,7 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       cachedHeroSlides = await StoreData.loadHeroSlides();
       cachedFilamentStock = await StoreData.loadFilamentStock();
       cachedPages = await StoreData.loadSitePages();
+      cachedPromotions = await StoreData.loadPromotions();
       cachedShippingConfig = await StoreData.loadShippingConfig();
       var siteSettings = await StoreData.loadSiteSettings();
       populateTopnoteForm(siteSettings);
@@ -610,6 +681,8 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       renderFilamentStockManager();
       renderPagesTable();
       renderPostcodesTable();
+      renderPromoProductSelect();
+      renderPromotionsTable();
     } catch (err) {
       toast('Error loading data: ' + (err && err.message ? err.message : err));
     }
@@ -669,9 +742,13 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       document.querySelectorAll('.tab').forEach(function (t) {
         t.classList.toggle('active', t === btn);
       });
-      ['products', 'filaments', 'orders', 'reports', 'hero', 'shipping', 'pages', 'settings'].forEach(function (name) {
+      ['products', 'promotions', 'filaments', 'orders', 'reports', 'hero', 'shipping', 'pages', 'settings'].forEach(function (name) {
         document.querySelector('#tab-' + name).classList.toggle('hidden-view', name !== target);
       });
+      if (target === 'promotions') {
+        renderPromoProductSelect();
+        renderPromotionsTable();
+      }
       if (target === 'orders') renderOrders();
       if (target === 'reports') renderReport();
       if (target === 'hero') renderHeroTable();
@@ -1639,6 +1716,302 @@ th{background:#fff7ed;font-weight:700;font-size:11.5px;text-transform:uppercase;
       };
     });
   }
+
+  // ---------------- TAB 9: PROMOTIONS ----------------
+  var promoForm = document.querySelector('#promo-form');
+  var promoEditIdx = document.querySelector('#promo-edit-index');
+  var promoFormTitle = document.querySelector('#promo-form-title');
+  var promoCancelBtn = document.querySelector('#promo-cancel-edit');
+  var promoActiveToggle = document.querySelector('#promo-active-toggle');
+  var promoItemSelect = document.querySelector('#promo-item-select');
+  var promoItemPrice = document.querySelector('#promo-item-price');
+  var promoItemPreview = document.querySelector('#promo-item-preview');
+
+  function setPromoToggleVisual(isActive) {
+    promoActiveToggle.dataset.active = isActive ? 'true' : 'false';
+    if (isActive) {
+      promoActiveToggle.className = 'btn-orange';
+      promoActiveToggle.textContent = '● Active Promotion: ON';
+    } else {
+      promoActiveToggle.className = 'btn-outline';
+      promoActiveToggle.textContent = '○ Active Promotion: OFF';
+    }
+  }
+
+  promoActiveToggle.addEventListener('click', function () {
+    setPromoToggleVisual(promoActiveToggle.dataset.active !== 'true');
+  });
+
+  function renderPromoProductSelect() {
+    var selling = cachedProducts.filter(function (p) { return p.active !== false; });
+    promoItemSelect.innerHTML = selling
+      .map(function (p) {
+        return (
+          '<option value="' + esc(p.id) + '" data-price="' + Number(p.price || 0) + '" data-name="' + esc(p.name) + '">' +
+          esc(p.name) + ' — ' + fmt(p.price) +
+          '</option>'
+        );
+      })
+      .join('');
+    updatePromoItemPreview();
+  }
+
+  function updatePromoItemPreview() {
+    var opt = promoItemSelect.options[promoItemSelect.selectedIndex];
+    if (!opt) { promoItemPreview.textContent = ''; return; }
+    var reg = Number(opt.dataset.price || 0);
+    var val = Number(promoItemPrice.value);
+    if (!promoItemPrice.value || isNaN(val)) {
+      promoItemPreview.textContent = 'Regular selling price: ' + fmt(reg);
+      return;
+    }
+    var save = reg - val;
+    var pct = reg > 0 ? Math.round((save / reg) * 100) : 0;
+    if (save > 0) {
+      promoItemPreview.textContent = 'Customer saves ' + fmt(save) + ' (' + pct + '% OFF regular ' + fmt(reg) + ')';
+    } else if (save === 0) {
+      promoItemPreview.textContent = 'Same as regular price (' + fmt(reg) + ')';
+    } else {
+      promoItemPreview.textContent = 'Note: Promo price is higher than regular price (' + fmt(reg) + ')';
+    }
+  }
+
+  promoItemSelect.addEventListener('change', function () {
+    var opt = promoItemSelect.options[promoItemSelect.selectedIndex];
+    if (opt && !promoItemPrice.value) {
+      var suggested = Math.max(1, Math.round(Number(opt.dataset.price || 0) * 0.9));
+      promoItemPrice.placeholder = 'e.g. ' + suggested;
+    }
+    updatePromoItemPreview();
+  });
+  promoItemPrice.addEventListener('input', updatePromoItemPreview);
+
+  function renderDraftPromoItems() {
+    var tbody = document.querySelector('#promo-items-tbody');
+    if (!draftPromoItems.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#555;padding:16px">No promotion items added yet. Select a product above and click "+ Add Item".</td></tr>';
+      return;
+    }
+    tbody.innerHTML = draftPromoItems.map(function (it, idx) {
+      var save = Math.max(0, Number(it.originalPrice || 0) - Number(it.promoPrice || 0));
+      var pct = it.originalPrice > 0 ? Math.round((save / it.originalPrice) * 100) : 0;
+      return (
+        '<tr>' +
+        '<td><strong>' + esc(it.productName) + '</strong></td>' +
+        '<td>' + fmt(it.originalPrice) + '</td>' +
+        '<td><input type="number" step="0.01" min="0" data-draft-price="' + idx + '" value="' + Number(it.promoPrice).toFixed(2) + '" style="width:110px;padding:5px 7px;border:1px solid #d4d4d4;border-radius:4px;font-size:12px"></td>' +
+        '<td style="color:#ea580c;font-weight:700">' + (save > 0 ? 'Save ' + fmt(save) + ' (' + pct + '%)' : '-') + '</td>' +
+        '<td><button type="button" class="btn-danger" data-draft-del="' + idx + '">Remove</button></td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    tbody.querySelectorAll('[data-draft-price]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var i = Number(inp.dataset.draftPrice);
+        var nv = Number(inp.value);
+        if (!isNaN(nv) && nv >= 0 && draftPromoItems[i]) {
+          draftPromoItems[i].promoPrice = nv;
+          renderDraftPromoItems();
+        }
+      });
+    });
+
+    tbody.querySelectorAll('[data-draft-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        draftPromoItems.splice(Number(btn.dataset.draftDel), 1);
+        renderDraftPromoItems();
+      });
+    });
+  }
+
+  document.querySelector('#promo-add-item-btn').addEventListener('click', function () {
+    var opt = promoItemSelect.options[promoItemSelect.selectedIndex];
+    if (!opt) return;
+    var prodId = opt.value;
+    var prodName = opt.dataset.name;
+    var origPrice = Number(opt.dataset.price || 0);
+    var pPrice = Number(promoItemPrice.value);
+    if (promoItemPrice.value === '' || isNaN(pPrice) || pPrice < 0) {
+      toast('Enter a valid Promo Price (RM) first');
+      promoItemPrice.focus();
+      return;
+    }
+    var existingIdx = draftPromoItems.findIndex(function (x) { return x.productId === prodId; });
+    if (existingIdx >= 0) {
+      draftPromoItems[existingIdx].promoPrice = pPrice;
+      draftPromoItems[existingIdx].originalPrice = origPrice;
+      toast('Updated promo price for ' + prodName);
+    } else {
+      draftPromoItems.push({
+        productId: prodId,
+        productName: prodName,
+        originalPrice: origPrice,
+        promoPrice: pPrice,
+      });
+    }
+    promoItemPrice.value = '';
+    updatePromoItemPreview();
+    renderDraftPromoItems();
+  });
+
+  function resetPromoForm() {
+    promoForm.reset();
+    promoEditIdx.value = '-1';
+    promoFormTitle.textContent = 'Create New Promotion';
+    promoCancelBtn.style.display = 'none';
+    document.querySelector('#promo-badge').value = 'PROMO';
+    var today = StoreData.getTodayIso();
+    document.querySelector('#promo-start').value = today;
+    setPromoToggleVisual(true);
+    draftPromoItems = [];
+    renderDraftPromoItems();
+    updatePromoItemPreview();
+  }
+
+  promoCancelBtn.addEventListener('click', resetPromoForm);
+
+  promoForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name = document.querySelector('#promo-name').value.trim();
+    var badge = document.querySelector('#promo-badge').value.trim() || 'PROMO';
+    var startDate = document.querySelector('#promo-start').value;
+    var endDate = document.querySelector('#promo-end').value;
+    var subtitle = document.querySelector('#promo-subtitle').value.trim();
+    var active = promoActiveToggle.dataset.active === 'true';
+
+    if (!name || !startDate || !endDate) {
+      toast('Please fill in Promotion Name, Start Date, and End Date');
+      return;
+    }
+    if (endDate < startDate) {
+      toast('End Date cannot be earlier than Start Date');
+      return;
+    }
+    if (!draftPromoItems.length) {
+      toast('Please add at least 1 selling product to this promotion');
+      return;
+    }
+
+    var idx = Number(promoEditIdx.value);
+    var existing = idx >= 0 ? cachedPromotions[idx] : null;
+    var record = {
+      id: existing ? existing.id : ('promo-' + Date.now()),
+      name: name,
+      badge: badge,
+      subtitle: subtitle,
+      startDate: startDate,
+      endDate: endDate,
+      active: active,
+      items: draftPromoItems.slice(),
+    };
+
+    var next = cachedPromotions.slice();
+    if (idx >= 0 && next[idx]) {
+      next[idx] = record;
+    } else {
+      next.unshift(record);
+    }
+
+    try {
+      cachedPromotions = await StoreData.savePromotions(next);
+      resetPromoForm();
+      renderPromotionsTable();
+      toast('Promotion "' + record.name + '" saved!');
+    } catch (err) {
+      toast('Save promotion failed: ' + (err && err.message ? err.message : err));
+    }
+  });
+
+  function renderPromotionsTable() {
+    var today = StoreData.getTodayIso();
+    var liveCount = StoreData.getActivePromotions(cachedPromotions, today).length;
+    document.querySelector('#promos-tab-count').textContent = String(liveCount);
+    document.querySelector('#promos-count').textContent = String(cachedPromotions.length);
+
+    document.querySelector('#promos-tbody').innerHTML = cachedPromotions.map(function (p, idx) {
+      var st = StoreData.getPromotionStatus(p, today);
+      var stStyle = st === 'LIVE'
+        ? 'background:#fff7ed;color:#ea580c;border:1px solid #f97316'
+        : (st === 'SCHEDULED'
+          ? 'background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd'
+          : (st === 'EXPIRED'
+            ? 'background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5'
+            : 'background:#f5f5f5;color:#555;border:1px solid #d4d4d4'));
+      var stLabel = st === 'LIVE' ? '● LIVE NOW' : st;
+      var itemsPreview = (p.items || []).map(function (it) {
+        return '<div style="font-size:11.5px"><strong>' + esc(it.productName) + '</strong>: <span style="text-decoration:line-through;color:#777">' + fmt(it.originalPrice) + '</span> → <strong style="color:#ea580c">' + fmt(it.promoPrice) + '</strong></div>';
+      }).join('') || '<span style="color:#777">No items</span>';
+
+      return (
+        '<tr>' +
+        '<td><strong>' + esc(p.name) + '</strong><div style="margin-top:3px"><span class="pill-tag">' + esc(p.badge || 'PROMO') + '</span></div>' + (p.subtitle ? '<div style="font-size:11px;color:#444;margin-top:4px">' + esc(p.subtitle) + '</div>' : '') + '</td>' +
+        '<td style="white-space:nowrap;font-size:12px"><div><strong>Start:</strong> ' + esc(p.startDate || '-') + '</div><div><strong>End:</strong> ' + esc(p.endDate || '-') + '</div></td>' +
+        '<td><span style="display:inline-block;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;' + stStyle + '">' + stLabel + '</span></td>' +
+        '<td>' + itemsPreview + '</td>' +
+        '<td style="white-space:nowrap">' +
+        '  <button type="button" class="' + (p.active ? 'btn-orange' : 'btn-outline') + '" data-promo-toggle="' + idx + '" style="padding:6px 10px;font-size:11.5px">' + (p.active ? 'ON · Click to Pause' : 'OFF · Click to Activate') + '</button>' +
+        '</td>' +
+        '<td style="white-space:nowrap">' +
+        '  <button type="button" class="btn-outline" data-promo-edit="' + idx + '">Edit</button> ' +
+        '  <button type="button" class="btn-danger" data-promo-del="' + idx + '">Delete</button>' +
+        '</td>' +
+        '</tr>'
+      );
+    }).join('') || '<tr><td colspan="6" style="text-align:center;padding:28px;color:#555">No promotions created yet. Use the form above to add your first promotion!</td></tr>';
+
+    document.querySelectorAll('[data-promo-toggle]').forEach(function (btn) {
+      btn.onclick = async function () {
+        var i = Number(btn.dataset.promoToggle);
+        if (!cachedPromotions[i]) return;
+        var next = cachedPromotions.slice();
+        next[i] = Object.assign({}, next[i], { active: !next[i].active });
+        try {
+          cachedPromotions = await StoreData.savePromotions(next);
+          renderPromotionsTable();
+          toast('Promotion "' + next[i].name + '" is now ' + (next[i].active ? 'ACTIVE' : 'PAUSED'));
+        } catch (err) {
+          toast('Toggle failed: ' + (err && err.message ? err.message : err));
+        }
+      };
+    });
+
+    document.querySelectorAll('[data-promo-edit]').forEach(function (btn) {
+      btn.onclick = function () {
+        var i = Number(btn.dataset.promoEdit);
+        var p = cachedPromotions[i];
+        if (!p) return;
+        promoEditIdx.value = String(i);
+        promoFormTitle.textContent = 'Edit Promotion: ' + p.name;
+        promoCancelBtn.style.display = 'inline-block';
+        document.querySelector('#promo-name').value = p.name || '';
+        document.querySelector('#promo-badge').value = p.badge || 'PROMO';
+        document.querySelector('#promo-start').value = p.startDate || '';
+        document.querySelector('#promo-end').value = p.endDate || '';
+        document.querySelector('#promo-subtitle').value = p.subtitle || '';
+        setPromoToggleVisual(!!p.active);
+        draftPromoItems = (p.items || []).map(function (it) { return Object.assign({}, it); });
+        renderDraftPromoItems();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    document.querySelectorAll('[data-promo-del]').forEach(function (btn) {
+      btn.onclick = async function () {
+        var i = Number(btn.dataset.promoDel);
+        var next = cachedPromotions.filter(function (_, idx) { return idx !== i; });
+        try {
+          cachedPromotions = await StoreData.savePromotions(next);
+          renderPromotionsTable();
+          toast('Promotion deleted');
+        } catch (err) {
+          toast('Delete failed: ' + (err && err.message ? err.message : err));
+        }
+      };
+    });
+  }
+
+  resetPromoForm();
 })();
 </script>
 </body>

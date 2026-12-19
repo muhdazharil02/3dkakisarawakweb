@@ -635,4 +635,111 @@
     if (global.Shipping && global.Shipping.applyLiveConfig) global.Shipping.applyLiveConfig(payload);
     return payload;
   };
+
+  // ---------------- PROMOTIONS (settings/promotions) ----------------
+  var PROMOS_KEY = '3dkaki-promotions';
+
+  StoreData.getTodayIso = function () {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  };
+
+  StoreData.getPromotionStatus = function (promo, todayIso) {
+    if (!promo || !promo.active) return 'PAUSED';
+    var today = todayIso || StoreData.getTodayIso();
+    if (promo.startDate && today < promo.startDate) return 'SCHEDULED';
+    if (promo.endDate && today > promo.endDate) return 'EXPIRED';
+    return 'LIVE';
+  };
+
+  StoreData.getPromotions = function () {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(PROMOS_KEY) || 'null');
+      if (parsed && Array.isArray(parsed.items)) return parsed.items;
+      if (Array.isArray(parsed)) return parsed;
+    } catch (e) {}
+    return [];
+  };
+
+  StoreData.loadPromotions = async function () {
+    var db = getDb();
+    if (db) {
+      try {
+        var doc = await db.collection('settings').doc('promotions').get();
+        if (doc.exists && Array.isArray(doc.data().items)) {
+          var items = doc.data().items;
+          try { localStorage.setItem(PROMOS_KEY, JSON.stringify({ items: items })); } catch (e) {}
+          return items;
+        }
+      } catch (e) {}
+    } else if (global.AppFirestorePublic && global.AppFirestorePublic.fetchSettingsDoc) {
+      try {
+        var pubDoc = await global.AppFirestorePublic.fetchSettingsDoc('promotions');
+        if (pubDoc && Array.isArray(pubDoc.items)) {
+          try { localStorage.setItem(PROMOS_KEY, JSON.stringify({ items: pubDoc.items })); } catch (e) {}
+          return pubDoc.items;
+        }
+      } catch (e) {}
+    }
+    return StoreData.getPromotions();
+  };
+
+  StoreData.savePromotions = async function (items) {
+    var payload = {
+      items: Array.isArray(items) ? items : [],
+      updatedAt: new Date().toISOString(),
+    };
+    var db = getDb();
+    if (db) {
+      await db.collection('settings').doc('promotions').set(payload);
+    }
+    try { localStorage.setItem(PROMOS_KEY, JSON.stringify(payload)); } catch (e) {}
+    return payload.items;
+  };
+
+  StoreData.getActivePromotions = function (list, todayIso) {
+    var promos = Array.isArray(list) ? list : StoreData.getPromotions();
+    var today = todayIso || StoreData.getTodayIso();
+    return promos.filter(function (p) {
+      return StoreData.getPromotionStatus(p, today) === 'LIVE';
+    });
+  };
+
+  StoreData.getPromoForProduct = function (product, list, todayIso) {
+    if (!product) return null;
+    var activePromos = StoreData.getActivePromotions(list, todayIso);
+    var pId = String(product.id || '').toLowerCase();
+    var pName = String(product.name || product).trim().toLowerCase();
+    var best = null;
+
+    activePromos.forEach(function (promo) {
+      (promo.items || []).forEach(function (item) {
+        var matchId = pId && item.productId && String(item.productId).toLowerCase() === pId;
+        var matchName = pName && item.productName && String(item.productName).trim().toLowerCase() === pName;
+        if (!matchId && !matchName) return;
+        var promoPrice = Number(item.promoPrice);
+        var origPrice = Number(product.price || item.originalPrice || 0);
+        if (!(promoPrice >= 0)) return;
+        if (!best || promoPrice < best.promoPrice) {
+          var savings = Math.max(0, origPrice - promoPrice);
+          var pct = origPrice > 0 ? Math.round((savings / origPrice) * 100) : 0;
+          best = {
+            promoId: promo.id,
+            promoName: promo.name,
+            badge: promo.badge || 'PROMO',
+            startDate: promo.startDate || '',
+            endDate: promo.endDate || '',
+            originalPrice: origPrice,
+            promoPrice: promoPrice,
+            savings: savings,
+            discountPct: pct,
+          };
+        }
+      });
+    });
+    return best;
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
