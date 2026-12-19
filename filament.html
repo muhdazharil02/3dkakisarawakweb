@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="filament.css?v=20261217b">
 <link rel="stylesheet" href="footer.css?v=20261217b">
 <link rel="stylesheet" href="theme.css?v=20261217b">
-<script src="nav.js?v=20261217b" defer></script>
+<script src="nav.js?v=20261219b" defer></script>
 </head>
 <body>
 <div class="topnote" id="site-topnote"><span class="topnote-text">Kuching Self-Pickup FREE · Bus Asia Cargo &amp; GDEX available</span> <a class="topnote-link" href="store.html">Shop now →</a></div>
@@ -169,6 +169,24 @@
     });
   }
 
+  function getFilPricing(fil) {
+    var baseSpool = Number(fil.price) || 0;
+    var baseRefill = Number(fil.refillPrice) || 0;
+    var diff = Math.max(0, baseSpool - baseRefill);
+    if (window.AppPricing && typeof window.AppPricing.resolve === 'function') {
+      var spoolInfo = window.AppPricing.resolve('Bambu Lab ' + fil.name, baseSpool);
+      var adjRefillBase = Math.max(0, Math.round((spoolInfo.regularPrice - diff) * 100) / 100);
+      var refillInfo = fil.hasRefill
+        ? window.AppPricing.resolve('Bambu Lab ' + fil.name + ' (Refill)', adjRefillBase)
+        : spoolInfo;
+      return { spool: spoolInfo, refill: refillInfo };
+    }
+    return {
+      spool: { price: baseSpool, regularPrice: baseSpool, hasPromo: false, badge: '', savings: 0 },
+      refill: { price: baseRefill, regularPrice: baseRefill, hasPromo: false, badge: '', savings: 0 },
+    };
+  }
+
   function renderCardHtml(fil) {
     var st = getCardState(fil);
     var col = fil.colors[st.colorIdx] || fil.colors[0];
@@ -181,7 +199,9 @@
     var totalSpools = fil.colors.reduce(function (sum, c) {
       return sum + FilamentCatalog.getColorStockQty(fil.id, c, stockOverrides);
     }, 0);
-    var unitPrice = st.variant === 'refill' && fil.hasRefill ? fil.refillPrice : fil.price;
+    var pricing = getFilPricing(fil);
+    var activeInfo = st.variant === 'refill' && fil.hasRefill ? pricing.refill : pricing.spool;
+    var unitPrice = activeInfo.price;
     var imgSrc = col.image || FilamentCatalog.spoolSvgDataUri(col.hex, fil.name + ' · ' + col.name);
 
     var swatchesHtml = fil.colors
@@ -200,21 +220,29 @@
 
     var variantsHtml = fil.hasRefill
       ? '<div class="fil-variants">' +
-        '<button type="button" class="fil-variant-btn ' + (st.variant === 'spool' ? 'active' : '') + '" data-var-fil="' + esc(fil.id) + '" data-var="spool">With Spool · RM ' + fil.price + '</button>' +
-        '<button type="button" class="fil-variant-btn ' + (st.variant === 'refill' ? 'active' : '') + '" data-var-fil="' + esc(fil.id) + '" data-var="refill">Refill · RM ' + fil.refillPrice + '</button>' +
+        '<button type="button" class="fil-variant-btn ' + (st.variant === 'spool' ? 'active' : '') + '" data-var-fil="' + esc(fil.id) + '" data-var="spool">With Spool · RM ' + pricing.spool.price.toLocaleString('en-MY', { minimumFractionDigits: pricing.spool.price % 1 === 0 ? 0 : 2 }) + '</button>' +
+        '<button type="button" class="fil-variant-btn ' + (st.variant === 'refill' ? 'active' : '') + '" data-var-fil="' + esc(fil.id) + '" data-var="refill">Refill · RM ' + pricing.refill.price.toLocaleString('en-MY', { minimumFractionDigits: pricing.refill.price % 1 === 0 ? 0 : 2 }) + '</button>' +
         '</div>'
       : '';
+
+    var stageBadgeHtml = activeInfo.hasPromo
+      ? '<span class="fil-stage-badge" style="background:#f97316;color:#fff;border-color:#f97316">' + esc(activeInfo.badge || 'PROMO') + '</span>'
+      : '<span class="fil-stage-badge">' + esc(fil.badge) + '</span>';
+
+    var priceHtml = activeInfo.hasPromo
+      ? '<span class="fil-price" style="color:#ea580c">RM ' + unitPrice.toLocaleString('en-MY', { minimumFractionDigits: 2 }) + ' <span style="font-size:11px;color:#777;text-decoration:line-through;font-weight:500">RM ' + activeInfo.regularPrice.toLocaleString('en-MY', { minimumFractionDigits: 2 }) + '</span></span>'
+      : '<span class="fil-price">RM ' + unitPrice.toLocaleString('en-MY', { minimumFractionDigits: 2 }) + '</span>';
 
     return (
       '<article class="fil-card" id="card-' + esc(fil.id) + '">' +
       '  <div class="fil-stage">' +
       '    <img src="' + esc(imgSrc) + '" alt="' + esc(fil.name + ' - ' + col.name) + '" loading="lazy">' +
-      '    <span class="fil-stage-badge">' + esc(fil.badge) + '</span>' +
+      '    ' + stageBadgeHtml +
       '    <span class="fil-stock-pill ' + (inStock ? 'in' : 'out') + '">' + (inStock ? stockQty + ' in stock' : 'Out of Stock (0)') + '</span>' +
       '  </div>' +
       '  <div class="fil-body">' +
       '    <div class="fil-family">' + esc(fil.family) + ' · ' + inStockCount + '/' + fil.colors.length + ' colors · ' + totalSpools + ' spools</div>' +
-      '    <div class="fil-title-row"><h2>' + esc(fil.name) + '</h2><span class="fil-price">RM ' + unitPrice.toLocaleString('en-MY', { minimumFractionDigits: 2 }) + '</span></div>' +
+      '    <div class="fil-title-row"><h2>' + esc(fil.name) + '</h2>' + priceHtml + '</div>' +
       '    <p class="fil-desc">' + esc(fil.desc) + '</p>' +
       '    <div class="fil-specs">' + fil.tags.map(esc).join(' · ') + '</div>' +
       '    <div class="fil-selected-row">' +
@@ -260,8 +288,8 @@
     });
 
     var sortVal = (document.querySelector('#fil-sort') || {}).value || 'featured';
-    if (sortVal === 'low') list.sort(function (a, b) { return a.price - b.price; });
-    if (sortVal === 'high') list.sort(function (a, b) { return b.price - a.price; });
+    if (sortVal === 'low') list.sort(function (a, b) { return getFilPricing(a).spool.price - getFilPricing(b).spool.price; });
+    if (sortVal === 'high') list.sort(function (a, b) { return getFilPricing(b).spool.price - getFilPricing(a).spool.price; });
     if (sortVal === 'az') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
 
     var totalColors = list.reduce(function (sum, f) { return sum + f.colors.length; }, 0);
@@ -327,7 +355,8 @@
         var st = getCardState(fil);
         var col = fil.colors[st.colorIdx];
         if (!col || !FilamentCatalog.isColorInStock(fil.id, col, stockOverrides)) return;
-        var unitPrice = st.variant === 'refill' && fil.hasRefill ? fil.refillPrice : fil.price;
+        var pricing = getFilPricing(fil);
+        var unitPrice = st.variant === 'refill' && fil.hasRefill ? pricing.refill.price : pricing.spool.price;
         var suffix = fil.hasRefill && st.variant === 'refill' ? ' (Refill)' : '';
         var skuName = 'Bambu Lab ' + fil.name + ' - ' + col.name + suffix;
 
@@ -356,6 +385,13 @@
   FilamentCatalog.loadLiveStock().then(function (live) {
     stockOverrides = live || {};
     renderGrid();
+  });
+
+  // Sync live Admin product prices & active promotions
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AppPricing && typeof window.AppPricing.onChange === 'function') {
+      window.AppPricing.onChange(renderGrid);
+    }
   });
 })();
 </script>

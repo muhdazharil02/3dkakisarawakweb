@@ -10,8 +10,11 @@
 
   var SETTINGS_KEY = '3dkaki-site-settings';
   var PAGES_KEY = '3dkaki-site-pages';
-  var FIRESTORE_BASE =
-    'https://firestore.googleapis.com/v1/projects/dkakisarawak/databases/(default)/documents/settings/';
+  var PRODUCTS_KEY = '3dkaki-products';
+  var PROMOS_KEY = '3dkaki-promotions';
+  var FIRESTORE_ROOT =
+    'https://firestore.googleapis.com/v1/projects/dkakisarawak/databases/(default)/documents/';
+  var FIRESTORE_BASE = FIRESTORE_ROOT + 'settings/';
 
   var CART_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -35,9 +38,27 @@
   }
 
   var origSetItem = Storage.prototype.setItem;
+  var __syncingCartPrices = false;
   Storage.prototype.setItem = function (key, value) {
+    if (!__syncingCartPrices && key === '3dkaki-cart-prices' && window.AppPricing && window.AppPricing.normalizeCartPrices) {
+      try {
+        var parsedPrices = JSON.parse(value || '{}');
+        var normalized = window.AppPricing.normalizeCartPrices(parsedPrices);
+        value = JSON.stringify(normalized);
+        arguments[1] = value;
+      } catch (e) {}
+    }
     origSetItem.apply(this, arguments);
-    if (key === '3dkaki-cart') updateCartBadge();
+    if (key === '3dkaki-cart') {
+      updateCartBadge();
+      if (!__syncingCartPrices && window.AppPricing && window.AppPricing.ensureCartHasLivePrices) {
+        __syncingCartPrices = true;
+        try {
+          window.AppPricing.ensureCartHasLivePrices();
+        } catch (e) {}
+        __syncingCartPrices = false;
+      }
+    }
   };
   window.addEventListener('storage', function (e) {
     if (e.key === '3dkaki-cart') updateCartBadge();
@@ -86,7 +107,349 @@
           return null;
         });
     },
+    fetchCollection: function (colName) {
+      if (typeof fetch !== 'function') return Promise.resolve(null);
+      return fetch(FIRESTORE_ROOT + encodeURIComponent(colName) + '?pageSize=200')
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.documents)) return null;
+          return data.documents.map(function (doc) {
+            var decoded = decodeFsDoc(doc) || {};
+            if (!decoded.id && doc.name) {
+              decoded.id = doc.name.split('/').pop();
+            }
+            return decoded;
+          });
+        })
+        .catch(function () {
+          return null;
+        });
+    },
   };
+
+  // ---------------- SITE-WIDE LIVE PRICE & PROMOTION SYNC ----------------
+  (function () {
+    var liveProducts = [];
+    var livePromotions = [];
+    var changeListeners = [];
+    var applyingDom = false;
+
+    function todayIso() {
+      var d = new Date();
+      return (
+        d.getFullYear() +
+        '-' +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(d.getDate()).padStart(2, '0')
+      );
+    }
+
+    function fmtRM(n, decimals) {
+      var num = Number(n) || 0;
+      return 'RM ' + num.toLocaleString('en-MY', {
+        minimumFractionDigits: decimals ? 2 : (num % 1 === 0 ? 0 : 2),
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function normKey(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[–—]/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function candidateKeys(rawName) {
+      var k = normKey(rawName);
+      if (!k) return [];
+      var keys = [k];
+      if (k.indexOf('bambu lab ') === 0) {
+        keys.push(k.slice(10).trim());
+      } else {
+        keys.push('bambu lab ' + k);
+      }
+      // Map filament color SKUs (e.g. "Bambu Lab PLA Basic - Jade White (Refill)") to their catalog product
+      var base = k.replace(/\s*\(refill\)\s*$/i, '').replace(/\s*\(spool\)\s*$/i, '').trim();
+      var dashIdx = base.indexOf(' - ');
+      if (dashIdx !== -1) base = base.slice(0, dashIdx).trim();
+      var baseNoBrand = base.indexOf('bambu lab ') === 0 ? base.slice(10).trim() : base;
+      if (baseNoBrand && keys.indexOf(baseNoBrand) === -1) keys.push(baseNoBrand);
+      if (baseNoBrand && keys.indexOf(baseNoBrand + ' filament') === -1) keys.push(baseNoBrand + ' filament');
+      return keys;
+    }
+
+    function hydrateFromCache() {
+      try {
+        var cp = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || 'null');
+        if (Array.isArray(cp) && cp.length) liveProducts = cp;
+      } catch (e) {}
+      try {
+        var cpr = JSON.parse(localStorage.getItem(PROMOS_KEY) || 'null');
+        if (cpr && Array.isArray(cpr.items)) livePromotions = cpr.items;
+        else if (Array.isArray(cpr)) livePromotions = cpr;
+      } catch (e) {}
+    }
+
+    function getActivePromos() {
+      var today = todayIso();
+      return livePromotions.filter(function (p) {
+        if (!p || !p.active) return false;
+        if (p.startDate && today < p.startDate) return false;
+        if (p.endDate && today > p.endDate) return false;
+        return true;
+      });
+    }
+
+    function findProductRecord(name) {
+      var cands = candidateKeys(name);
+      for (var i = 0; i < liveProducts.length; i++) {
+        var p = liveProducts[i];
+        var pk = normKey(p.name);
+        if (cands.indexOf(pk) !== -1) return p;
+      }
+      return null;
+    }
+
+    function resolve(name, fallbackPrice) {
+      var isRefill = /\(refill\)/i.test(String(name || ''));
+      var prod = findProductRecord(name);
+      var reg =
+        !isRefill && prod && typeof Number(prod.price) === 'number' && !isNaN(Number(prod.price)) && Number(prod.price) > 0
+          ? Number(prod.price)
+          : (typeof fallbackPrice === 'number' && !isNaN(fallbackPrice) ? fallbackPrice : 0);
+
+      var cands = candidateKeys(name);
+      var prodId = prod && prod.id ? String(prod.id).toLowerCase() : '';
+      var activePromos = getActivePromos();
+      var bestPromo = null;
+
+      activePromos.forEach(function (promo) {
+        (promo.items || []).forEach(function (it) {
+          var matchId = prodId && it.productId && String(it.productId).toLowerCase() === prodId;
+          var itKey = normKey(it.productName);
+          var matchName = itKey && cands.indexOf(itKey) !== -1;
+          if (!matchId && !matchName) return;
+          var pPrice = Number(it.promoPrice);
+          if (!(pPrice >= 0)) return;
+          var baseOrig = Number(prod ? prod.price : it.originalPrice) || reg;
+          // If it's a Refill spool, preserve the spool-vs-refill price savings proportionally
+          var effectivePromoPrice = isRefill && baseOrig > pPrice && reg > 0
+            ? Math.max(0, Math.round((reg - (baseOrig - pPrice)) * 100) / 100)
+            : pPrice;
+          if (!bestPromo || effectivePromoPrice < bestPromo.price) {
+            bestPromo = {
+              price: effectivePromoPrice,
+              regularPrice: reg || baseOrig,
+              badge: promo.badge || 'PROMO',
+              promoName: promo.name || 'Promotion',
+              endDate: promo.endDate || '',
+            };
+          }
+        });
+      });
+
+      if (bestPromo) {
+        var savings = Math.max(0, Math.round((bestPromo.regularPrice - bestPromo.price) * 100) / 100);
+        return {
+          price: bestPromo.price,
+          regularPrice: bestPromo.regularPrice,
+          hasPromo: bestPromo.price < bestPromo.regularPrice,
+          badge: bestPromo.badge,
+          promoName: bestPromo.promoName,
+          endDate: bestPromo.endDate,
+          savings: savings,
+        };
+      }
+
+      return {
+        price: reg,
+        regularPrice: reg,
+        hasPromo: false,
+        badge: '',
+        promoName: '',
+        endDate: '',
+        savings: 0,
+      };
+    }
+
+    function parsePriceNumber(text) {
+      var m = String(text || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function applyPriceToElement(priceEl, resolved, containerForBadge) {
+      if (!priceEl || !resolved || !(resolved.price > 0)) return;
+      if (resolved.hasPromo) {
+        priceEl.innerHTML =
+          '<span style="color:#ea580c;font-weight:800">' + fmtRM(resolved.price) + '</span> ' +
+          '<span style="font-size:11px;color:#777;text-decoration:line-through;font-weight:500">' + fmtRM(resolved.regularPrice) + '</span>';
+        if (containerForBadge) {
+          if (getComputedStyle(containerForBadge).position === 'static') {
+            containerForBadge.style.position = 'relative';
+          }
+          var pill = containerForBadge.querySelector('.app-promo-pill');
+          if (!pill) {
+            pill = document.createElement('span');
+            pill.className = 'app-promo-pill';
+            pill.style.cssText =
+              'position:absolute;top:10px;left:10px;background:#f97316;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:4px;letter-spacing:.4px;text-transform:uppercase;z-index:3';
+            containerForBadge.appendChild(pill);
+          }
+          pill.textContent = resolved.badge + (resolved.savings > 0 ? ' · SAVE ' + fmtRM(resolved.savings) : '');
+        }
+      } else {
+        if (containerForBadge) {
+          var oldPill = containerForBadge.querySelector('.app-promo-pill');
+          if (oldPill) oldPill.remove();
+        }
+        // Only update text when we actually matched a live product override
+        priceEl.textContent = fmtRM(resolved.price);
+      }
+    }
+
+    function applyToDom() {
+      if (applyingDom) return;
+      applyingDom = true;
+      try {
+        // 1. Standard product cards across printers.html, a-series, p-series, x-series, h-series, ams, laser, co2, pla-*, petg-*, abs, tpu-*
+        document.querySelectorAll('article.card').forEach(function (card) {
+          var addBtn = card.querySelector('[data-add]');
+          var titleEl = card.querySelector('.name, h3, h2');
+          var priceEl = card.querySelector('.price');
+          if (!priceEl) return;
+          var name = (addBtn && addBtn.dataset.add) || (titleEl && titleEl.textContent.trim()) || '';
+          if (!name) return;
+          var fallback = (addBtn && Number(addBtn.dataset.price)) || Number(priceEl.dataset.basePrice) || parsePriceNumber(priceEl.textContent);
+          if (!priceEl.dataset.basePrice && fallback > 0) priceEl.dataset.basePrice = String(fallback);
+          var hasMatch = !!findProductRecord(name) || resolve(name, fallback).hasPromo;
+          if (!hasMatch) return;
+          var res = resolve(name, Number(priceEl.dataset.basePrice) || fallback);
+          var photoWrap = card.querySelector('.art, .photo');
+          applyPriceToElement(priceEl, res, photoWrap);
+          if (addBtn && addBtn.hasAttribute('data-price')) {
+            addBtn.dataset.price = String(res.price);
+          }
+        });
+
+        // 2. Store Featured Printers cards
+        document.querySelectorAll('.featured-card').forEach(function (fc) {
+          if (fc.closest('#promotions')) return;
+          var h3 = fc.querySelector('h3');
+          var strong = fc.querySelector('strong');
+          if (!h3 || !strong) return;
+          var name = h3.textContent.trim();
+          var fallback = Number(strong.dataset.basePrice) || parsePriceNumber(strong.textContent);
+          if (!strong.dataset.basePrice && fallback > 0) strong.dataset.basePrice = String(fallback);
+          var res = resolve(name, Number(strong.dataset.basePrice) || fallback);
+          if (!findProductRecord(name) && !res.hasPromo) return;
+          applyPriceToElement(strong, res, null);
+        });
+
+        // 3. Dedicated single-product detail pages (e.g. s1-3d-scanner.html)
+        var detailMain = document.querySelector('main.product .details');
+        if (detailMain) {
+          var h1 = detailMain.querySelector('h1');
+          var pEl = detailMain.querySelector('.price');
+          if (h1 && pEl) {
+            var pName = h1.textContent.trim();
+            var fb = Number(pEl.dataset.basePrice) || parsePriceNumber(pEl.textContent);
+            if (!pEl.dataset.basePrice && fb > 0) pEl.dataset.basePrice = String(fb);
+            var r = resolve(pName, Number(pEl.dataset.basePrice) || fb);
+            if (findProductRecord(pName) || r.hasPromo) {
+              applyPriceToElement(pEl, r, document.querySelector('main.product .main-image'));
+            }
+          }
+        }
+      } finally {
+        applyingDom = false;
+      }
+    }
+
+    function normalizeCartPrices(pricesMap) {
+      var out = Object.assign({}, pricesMap || {});
+      Object.keys(out).forEach(function (sku) {
+        var res = resolve(sku, Number(out[sku]) || 0);
+        if ((findProductRecord(sku) || res.hasPromo) && res.price > 0) {
+          out[sku] = res.price;
+        }
+      });
+      return out;
+    }
+
+    function ensureCartHasLivePrices() {
+      var cart = JSON.parse(localStorage.getItem('3dkaki-cart') || '{}');
+      var prices = JSON.parse(localStorage.getItem('3dkaki-cart-prices') || '{}');
+      var changed = false;
+      Object.keys(cart).forEach(function (sku) {
+        if (!(Number(cart[sku]) > 0)) return;
+        var res = resolve(sku, Number(prices[sku]) || 0);
+        if ((findProductRecord(sku) || res.hasPromo) && res.price > 0 && prices[sku] !== res.price) {
+          prices[sku] = res.price;
+          changed = true;
+        }
+      });
+      if (changed) {
+        origSetItem.call(localStorage, '3dkaki-cart-prices', JSON.stringify(prices));
+      }
+    }
+
+    function notifyAll() {
+      applyToDom();
+      changeListeners.forEach(function (fn) {
+        try { fn(); } catch (e) {}
+      });
+    }
+
+    hydrateFromCache();
+
+    window.AppPricing = {
+      resolve: resolve,
+      fmtRM: fmtRM,
+      applyToDom: applyToDom,
+      normalizeCartPrices: normalizeCartPrices,
+      ensureCartHasLivePrices: ensureCartHasLivePrices,
+      getProducts: function () { return liveProducts.slice(); },
+      getPromotions: function () { return livePromotions.slice(); },
+      onChange: function (fn) {
+        if (typeof fn === 'function') {
+          changeListeners.push(fn);
+          fn();
+        }
+      },
+      refresh: function () {
+        hydrateFromCache();
+        notifyAll();
+        Promise.all([
+          window.AppFirestorePublic.fetchCollection('products'),
+          window.AppFirestorePublic.fetchSettingsDoc('promotions'),
+        ]).then(function (results) {
+          var fetchedProds = results[0];
+          var fetchedPromos = results[1];
+          var updated = false;
+          if (Array.isArray(fetchedProds) && fetchedProds.length) {
+            liveProducts = fetchedProds;
+            try { origSetItem.call(localStorage, PRODUCTS_KEY, JSON.stringify(fetchedProds)); } catch (e) {}
+            updated = true;
+          }
+          if (fetchedPromos && Array.isArray(fetchedPromos.items)) {
+            livePromotions = fetchedPromos.items;
+            try { origSetItem.call(localStorage, PROMOS_KEY, JSON.stringify({ items: fetchedPromos.items })); } catch (e) {}
+            updated = true;
+          }
+          if (updated) {
+            __syncingCartPrices = true;
+            try { ensureCartHasLivePrices(); } catch (e) {}
+            __syncingCartPrices = false;
+            notifyAll();
+          }
+        });
+      },
+    };
+  })();
 
   function applyTopnote(cfg) {
     var bar = document.querySelector('#site-topnote') || document.querySelector('.topnote');
@@ -437,6 +800,19 @@
     updateCartBadge();
     loadTopnote();
     loadDynamicPages();
+    if (window.AppPricing) {
+      window.AppPricing.refresh();
+      var gridEl = document.querySelector('#grid');
+      if (gridEl && typeof MutationObserver !== 'undefined') {
+        var gridObsTimer = null;
+        new MutationObserver(function () {
+          clearTimeout(gridObsTimer);
+          gridObsTimer = setTimeout(function () {
+            window.AppPricing.applyToDom();
+          }, 30);
+        }).observe(gridEl, { childList: true });
+      }
+    }
 
     var searchBtn = document.querySelector('header.nav .search');
     if (searchBtn) {

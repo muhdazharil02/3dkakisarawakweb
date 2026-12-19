@@ -69,7 +69,7 @@ button,input,select{font:inherit}
 </style>
 <link rel="stylesheet" href="nav.css?v=20261218">
 <link rel="stylesheet" href="shipping/shipping.css?v=20261218">
-<script src="nav.js?v=20261218" defer></script>
+<script src="nav.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="footer.css?v=20261218">
 <link rel="stylesheet" href="theme.css?v=20261218">
 </head>
@@ -108,7 +108,7 @@ button,input,select{font:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=20261218"></script>
-<script src="store-data.js?v=20261218"></script>
+<script src="store-data.js?v=20261219b"></script>
 <script src="shipping/shipping-rates.config.js?v=20261218b"></script>
 <script src="shipping/postcode-coverage.config.js?v=20261218b"></script>
 <script src="shipping/shipping-eligibility.js?v=20261218b"></script>
@@ -118,10 +118,8 @@ button,input,select{font:inherit}
 (function () {
   'use strict';
 
-  var CATALOG_PRICES = {};
-  StoreData.getProducts().forEach(function (p) {
-    CATALOG_PRICES[p.name.toLowerCase()] = Number(p.price) || 0;
-  });
+  var liveProducts = StoreData.getProducts();
+  var livePromotions = StoreData.getPromotions();
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -139,17 +137,63 @@ button,input,select{font:inherit}
     return d;
   }
 
+  function resolveLiveItem(name, storedPrice) {
+    var fallback = typeof storedPrice === 'number' && storedPrice > 0 ? storedPrice : 0;
+    var norm = String(name || '').trim().toLowerCase();
+    var noBrand = norm.indexOf('bambu lab ') === 0 ? norm.slice(10).trim() : norm;
+    var isRefill = /\(refill\)/i.test(norm);
+    var baseFil = noBrand.replace(/\s*\(refill\)\s*$/i, '').replace(/\s*\(spool\)\s*$/i, '');
+    var dashIdx = baseFil.indexOf(' - ');
+    if (dashIdx !== -1) baseFil = baseFil.slice(0, dashIdx).trim();
+
+    var prod = liveProducts.find(function (p) {
+      var pk = String(p.name || '').trim().toLowerCase();
+      var pkNoBrand = pk.indexOf('bambu lab ') === 0 ? pk.slice(10).trim() : pk;
+      return pk === norm || pk === noBrand || pkNoBrand === noBrand || (baseFil && (pk === baseFil + ' filament' || pk === baseFil));
+    });
+
+    var reg = (!isRefill && prod && Number(prod.price) > 0) ? Number(prod.price) : fallback;
+    var promo = prod ? StoreData.getPromoForProduct(prod, livePromotions) : null;
+    if (promo) {
+      var baseOrig = Number(prod.price) || reg;
+      var pPrice = isRefill && baseOrig > promo.promoPrice && reg > 0
+        ? Math.max(0, Math.round((reg - (baseOrig - promo.promoPrice)) * 100) / 100)
+        : promo.promoPrice;
+      return { price: pPrice, regularPrice: reg || baseOrig, hasPromo: pPrice < (reg || baseOrig), badge: promo.badge || 'PROMO' };
+    }
+    if (window.AppPricing && typeof window.AppPricing.resolve === 'function') {
+      var r = window.AppPricing.resolve(name, reg);
+      if (r && r.price > 0) return r;
+    }
+    return { price: reg, regularPrice: reg, hasPromo: false, badge: '' };
+  }
+
   function getCartItems() {
     var cart = JSON.parse(localStorage.getItem('3dkaki-cart') || '{}');
     var cartPrices = JSON.parse(localStorage.getItem('3dkaki-cart-prices') || '{}');
-    return Object.keys(cart)
+    var pricesUpdated = false;
+    var list = Object.keys(cart)
       .filter(function (k) { return Number(cart[k]) > 0; })
       .map(function (name) {
-        var price = typeof cartPrices[name] === 'number'
-          ? cartPrices[name]
-          : (CATALOG_PRICES[name.toLowerCase()] || 0);
-        return { name: name, qty: Number(cart[name]), price: price };
+        var resolved = resolveLiveItem(name, cartPrices[name]);
+        var price = resolved.price;
+        if (price > 0 && cartPrices[name] !== price) {
+          cartPrices[name] = price;
+          pricesUpdated = true;
+        }
+        return {
+          name: name,
+          qty: Number(cart[name]),
+          price: price,
+          regularPrice: resolved.regularPrice,
+          hasPromo: resolved.hasPromo,
+          badge: resolved.badge,
+        };
       });
+    if (pricesUpdated) {
+      try { localStorage.setItem('3dkaki-cart-prices', JSON.stringify(cartPrices)); } catch (e) {}
+    }
+    return list;
   }
 
   var root = document.querySelector('#checkout-root');
@@ -219,16 +263,29 @@ button,input,select{font:inherit}
   var form = document.querySelector('#checkout-form');
   var confirmEl = document.querySelector('#order-confirm');
 
-  itemsEl.innerHTML = items
-    .map(function (item) {
-      return (
-        '<div class="order-item">' +
-        '  <div><strong>' + esc(item.name) + '</strong><small>Qty: ' + item.qty + ' × ' + fmt(item.price) + '</small></div>' +
-        '  <strong>' + fmt(item.price * item.qty) + '</strong>' +
-        '</div>'
-      );
-    })
-    .join('');
+  function renderOrderItems() {
+    subtotal = Math.round(
+      items.reduce(function (sum, it) { return sum + (Number(it.price) || 0) * (Number(it.qty) || 0); }, 0) * 100
+    ) / 100;
+    itemsEl.innerHTML = items
+      .map(function (item) {
+        var promoTag = item.hasPromo
+          ? ' <span style="display:inline-block;background:#f97316;color:#fff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:4px;vertical-align:middle">' + esc(item.badge || 'PROMO') + '</span>'
+          : '';
+        var unitHtml = item.hasPromo
+          ? '<span style="color:#ea580c;font-weight:700">' + fmt(item.price) + '</span> <span style="text-decoration:line-through;color:#888">' + fmt(item.regularPrice) + '</span>'
+          : fmt(item.price);
+        return (
+          '<div class="order-item">' +
+          '  <div><strong>' + esc(item.name) + promoTag + '</strong><small>Qty: ' + item.qty + ' × ' + unitHtml + '</small></div>' +
+          '  <strong>' + fmt(item.price * item.qty) + '</strong>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  renderOrderItems();
 
   function getSelectedPickup() {
     return pickupLocations.find(function (p) { return p.id === selectedPickupId; }) || pickupLocations[0];
@@ -426,6 +483,27 @@ button,input,select{font:inherit}
     }
     renderDeliveryUI();
   }).catch(function () {});
+
+  function refreshLiveCheckoutPricing() {
+    items = getCartItems();
+    renderOrderItems();
+    renderDeliveryUI();
+  }
+
+  Promise.all([
+    StoreData.loadProducts().catch(function () { return liveProducts; }),
+    StoreData.loadPromotions().catch(function () { return livePromotions; }),
+  ]).then(function (res) {
+    if (Array.isArray(res[0]) && res[0].length) liveProducts = res[0];
+    if (Array.isArray(res[1])) livePromotions = res[1];
+    refreshLiveCheckoutPricing();
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AppPricing && typeof window.AppPricing.onChange === 'function') {
+      window.AppPricing.onChange(refreshLiveCheckoutPricing);
+    }
+  });
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();

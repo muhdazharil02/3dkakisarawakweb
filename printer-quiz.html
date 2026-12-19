@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="page.css?v=20261218">
 <link rel="stylesheet" href="footer.css?v=20261218">
 <link rel="stylesheet" href="theme.css?v=20261218">
-<script src="nav.js?v=20261218" defer></script>
+<script src="nav.js?v=20261219b" defer></script>
 <style>
 .quiz-wrap{max-width:960px;margin:28px auto 72px;padding:0 24px}
 .quiz-card{background:#fff;border:1.5px solid #fed7aa;border-radius:10px;padding:28px}
@@ -148,6 +148,21 @@
     localStorage.setItem('3dkaki-cart-prices', JSON.stringify(p));
   }
 
+  function getPriceInfo(name, fallback) {
+    if (window.AppPricing && typeof window.AppPricing.resolve === 'function') {
+      return window.AppPricing.resolve(name, fallback);
+    }
+    return { price: fallback, regularPrice: fallback, hasPromo: false, badge: '', savings: 0 };
+  }
+
+  function applyLivePrice(item) {
+    if (!item) return item;
+    var info = getPriceInfo(item.name, item.price);
+    item.priceInfo = info;
+    item.price = info.price;
+    return item;
+  }
+
   function pickRecommendation() {
     var wantCombo = answers.color === 'yes';
     var primary, runnerUp, starterFil;
@@ -242,7 +257,11 @@
       }
     }
 
-    return { primary: primary, runnerUp: runnerUp, starterFil: starterFil };
+    return {
+      primary: applyLivePrice(primary),
+      runnerUp: applyLivePrice(runnerUp),
+      starterFil: applyLivePrice(starterFil),
+    };
   }
 
   function render() {
@@ -283,7 +302,18 @@
     }
 
     var rec = pickRecommendation();
-    var bundlePrice = rec.primary.price + rec.starterFil.price;
+    var bundlePrice = Math.round((rec.primary.price + rec.starterFil.price) * 100) / 100;
+    var fmtPrice = function (n) {
+      return 'RM ' + Number(n).toLocaleString('en-MY', { minimumFractionDigits: Number(n) % 1 === 0 ? 0 : 2 });
+    };
+    var primaryPriceHtml = rec.primary.priceInfo && rec.primary.priceInfo.hasPromo
+      ? fmtPrice(rec.primary.price) +
+        ' <span style="font-size:14px;color:#777;text-decoration:line-through;font-weight:500">' + fmtPrice(rec.primary.priceInfo.regularPrice) + '</span>' +
+        ' <span style="display:inline-block;background:#f97316;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;vertical-align:middle;margin-left:4px">' + (rec.primary.priceInfo.badge || 'PROMO') + '</span>'
+      : fmtPrice(rec.primary.price);
+    var runnerUpPriceHtml = rec.runnerUp.priceInfo && rec.runnerUp.priceInfo.hasPromo
+      ? '<span style="color:#ea580c">' + fmtPrice(rec.runnerUp.price) + '</span> <span style="font-size:12px;color:#777;text-decoration:line-through;font-weight:500">' + fmtPrice(rec.runnerUp.priceInfo.regularPrice) + '</span>'
+      : fmtPrice(rec.runnerUp.price);
     var waMsg =
       'Hi 3DKaki Sarawak! I took the Help Me Choose quiz:\n' +
       '- Use: ' + answers.use + '\n' +
@@ -301,11 +331,11 @@
       '  <div>' +
       '    <span class="rec-badge">★ #1 Best Match For You</span>' +
       '    <h2 class="rec-title">' + rec.primary.name + '</h2>' +
-      '    <div class="rec-price">RM ' + rec.primary.price.toLocaleString('en-MY') + '</div>' +
+      '    <div class="rec-price">' + primaryPriceHtml + '</div>' +
       '    <ul class="rec-reasons">' + rec.primary.reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
       '    <div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '      <button type="button" class="info-btn" id="rec-add-printer">Add Printer to Cart</button>' +
-      '      <button type="button" class="info-btn outline" id="rec-add-bundle">Add Printer + Starter Spool (RM ' + bundlePrice.toLocaleString('en-MY') + ')</button>' +
+      '      <button type="button" class="info-btn outline" id="rec-add-bundle">Add Printer + Starter Spool (' + fmtPrice(bundlePrice) + ')</button>' +
       '      <a class="info-btn outline" href="' + rec.primary.url + '">View Specs</a>' +
       '    </div>' +
       '  </div>' +
@@ -313,13 +343,13 @@
       '<div class="rec-subgrid">' +
       '  <div class="rec-mini">' +
       '    <small>Recommended Starter Filament</small>' +
-      '    <h3>' + rec.starterFil.name + '</h3>' +
+      '    <h3>' + rec.starterFil.name + ' (' + fmtPrice(rec.starterFil.price) + ')</h3>' +
       '    <p>' + rec.starterFil.desc + '</p>' +
       '    <a href="filament.html" style="font-size:12.5px;font-weight:700;color:#ea580c">Browse all 219 filament colors →</a>' +
       '  </div>' +
       '  <div class="rec-mini">' +
       '    <small>Strong Runner-Up</small>' +
-      '    <h3>' + rec.runnerUp.name + ' (RM ' + rec.runnerUp.price.toLocaleString('en-MY') + ')</h3>' +
+      '    <h3>' + rec.runnerUp.name + ' (' + runnerUpPriceHtml + ')</h3>' +
       '    <p>' + rec.runnerUp.desc + '</p>' +
       '    <a href="compare-printers.html" style="font-size:12.5px;font-weight:700;color:#ea580c">Compare side-by-side →</a>' +
       '  </div>' +
@@ -346,6 +376,11 @@
   }
 
   render();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AppPricing && typeof window.AppPricing.onChange === 'function') {
+      window.AppPricing.onChange(render);
+    }
+  });
 })();
 </script>
 </body>

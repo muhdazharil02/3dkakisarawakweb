@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="page.css?v=20261218">
 <link rel="stylesheet" href="footer.css?v=20261218">
 <link rel="stylesheet" href="theme.css?v=20261218">
-<script src="nav.js?v=20261218" defer></script>
+<script src="nav.js?v=20261219b" defer></script>
 <style>
 .cmp-wrap{max-width:1400px;margin:28px auto 72px;padding:0 6%}
 .cmp-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
@@ -294,7 +294,14 @@
   var selectedIds = ['a1-mini', 'a1', 'a2l', 'p2s'];
 
   function fmt(n) {
-    return 'RM ' + Number(n).toLocaleString('en-MY');
+    return 'RM ' + Number(n).toLocaleString('en-MY', { minimumFractionDigits: Number(n) % 1 === 0 ? 0 : 2 });
+  }
+
+  function getPriceInfo(name, fallback) {
+    if (window.AppPricing && typeof window.AppPricing.resolve === 'function') {
+      return window.AppPricing.resolve(name, fallback);
+    }
+    return { price: fallback, regularPrice: fallback, hasPromo: false, badge: '', savings: 0 };
   }
 
   function showToast(msg) {
@@ -347,16 +354,30 @@
     var thead =
       '<thead><tr><th class="cmp-spec-col">Model Overview</th>' +
       cols.map(function (pr) {
+        var baseInfo = getPriceInfo(pr.name, pr.price);
+        var comboInfo = pr.comboPrice ? getPriceInfo(pr.comboName, pr.comboPrice) : null;
+        var priceHtml = baseInfo.hasPromo
+          ? '<span style="color:#ea580c">' + fmt(baseInfo.price) + '</span> <span style="font-size:11.5px;color:#777;text-decoration:line-through;font-weight:500">' + fmt(baseInfo.regularPrice) + '</span>'
+          : fmt(baseInfo.price);
+        var comboHtml = comboInfo
+          ? (comboInfo.hasPromo
+              ? 'Combo: <strong style="color:#ea580c">' + fmt(comboInfo.price) + '</strong> <span style="text-decoration:line-through;color:#888">' + fmt(comboInfo.regularPrice) + '</span>'
+              : 'Combo: <strong>' + fmt(comboInfo.price) + '</strong>')
+          : 'Includes AMS Combo';
+        var promoTag = (baseInfo.hasPromo || (comboInfo && comboInfo.hasPromo))
+          ? '<span style="display:inline-block;background:#f97316;color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;text-transform:uppercase;margin-bottom:4px">' + ((baseInfo.hasPromo ? baseInfo.badge : comboInfo.badge) || 'PROMO') + '</span><br>'
+          : '';
         return (
           '<th>' +
           '  <div class="cmp-img-box"><img src="' + pr.image + '" alt="' + pr.name + '"></div>' +
+          '  ' + promoTag +
           '  <div class="cmp-badge">' + pr.series + ' · ' + pr.badge + '</div>' +
           '  <h2 class="cmp-name">' + pr.name + '</h2>' +
-          '  <div class="cmp-price">' + fmt(pr.price) + '</div>' +
-          (pr.comboPrice ? '  <div class="cmp-combo">Combo: <strong>' + fmt(pr.comboPrice) + '</strong></div>' : '  <div class="cmp-combo">Includes AMS Combo</div>') +
+          '  <div class="cmp-price">' + priceHtml + '</div>' +
+          '  <div class="cmp-combo">' + comboHtml + '</div>' +
           '  <div class="cmp-actions">' +
-          '    <button type="button" class="cmp-btn" data-add-name="' + pr.name + '" data-add-price="' + pr.price + '">Add to Cart · ' + fmt(pr.price) + '</button>' +
-          (pr.comboPrice ? '    <button type="button" class="cmp-btn outline" data-add-name="' + pr.comboName + '" data-add-price="' + pr.comboPrice + '">Add Combo · ' + fmt(pr.comboPrice) + '</button>' : '') +
+          '    <button type="button" class="cmp-btn" data-add-name="' + pr.name + '" data-add-price="' + baseInfo.price + '">Add to Cart · ' + fmt(baseInfo.price) + '</button>' +
+          (comboInfo ? '    <button type="button" class="cmp-btn outline" data-add-name="' + pr.comboName + '" data-add-price="' + comboInfo.price + '">Add Combo · ' + fmt(comboInfo.price) + '</button>' : '') +
           '    <a class="cmp-btn outline" href="' + pr.url + '">Full Details →</a>' +
           '  </div>' +
           '</th>'
@@ -411,6 +432,11 @@
 
   renderPicker();
   renderTable();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AppPricing && typeof window.AppPricing.onChange === 'function') {
+      window.AppPricing.onChange(renderTable);
+    }
+  });
 })();
 </script>
 </body>
